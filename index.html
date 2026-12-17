@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BCD – Border Control Department · Government of Avena</title>
+<meta name="theme-color" content="#0d1b2e">
+<meta name="robots" content="noindex,nofollow">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js"></script>
+<style>
+:root{--bg:#0c1118;--pn:#151c26;--in:#0e141c;--ink:#e8edf2;--mu:#93a0b0;--ln:#2a3441;--rd:#c8202f;--gn:#138a4b;--bl:#1747a6;--am:#d98a00}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.4 'Barlow Semi Condensed',system-ui,Arial,sans-serif;padding-bottom:env(safe-area-inset-bottom,0)}
+button,input,select{font:inherit;color:inherit}
+header{background:#0d1b2e;position:relative;padding-top:env(safe-area-inset-top,0)}
+header::after{content:'';position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,var(--rd) 33%,var(--gn) 0 66%,var(--bl) 0)}
+.hw{max-width:1200px;margin:auto;padding:14px 20px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.hw svg{width:62px;height:41px;border-radius:3px}
+.hw h1{margin:0;font-size:22px;letter-spacing:4px}.hw p{margin:0;font-size:12px;letter-spacing:2px;opacity:.75;text-transform:uppercase}
+.sp{flex:1}
+.btn{border:1px solid var(--ln);background:#1b2634;padding:8px 14px;border-radius:7px;cursor:pointer;font-weight:600;letter-spacing:.5px}
+.btn:hover{border-color:var(--bl)}.btn.pr{background:var(--bl);border-color:var(--bl);color:#fff}.btn.sm{padding:4px 9px;font-size:13px}.btn.dg{color:#ff8a8a}
+.chip{padding:3px 11px;border-radius:99px;font-size:12px;font-weight:700;letter-spacing:1px;background:#5b6573;color:#fff;white-space:nowrap}
+main{max-width:1200px;margin:auto;padding:20px;display:grid;gap:18px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+.pnl{background:var(--pn);border:1px solid var(--ln);border-radius:12px;padding:18px}
+.pnl h2{margin:0 0 12px;font-size:14px;letter-spacing:3px;text-transform:uppercase;color:var(--mu)}
+.full{grid-column:1/-1}
+.lab{font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--mu);margin-bottom:3px}
+input[type=text],input[type=password],select{width:100%;background:var(--in);border:1px solid var(--ln);border-radius:7px;padding:10px 12px}
+input:focus,select:focus{outline:2px solid var(--bl);outline-offset:-1px}
+.mono{font-family:'IBM Plex Mono',monospace}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.idr{display:flex;gap:8px}.idr input{font:600 20px 'IBM Plex Mono',monospace;letter-spacing:1px}
+.cam{position:relative;border-radius:12px;overflow:hidden;background:#000;aspect-ratio:4/3;margin-bottom:12px}.cam[hidden]{display:none}
+.cam video{width:100%;height:100%;object-fit:cover}
+.rt{position:absolute;inset:16% 14%;border:2px solid #fff6;border-radius:12px}
+.rt::after{content:'';position:absolute;left:0;right:0;height:2px;background:#3ddc84;box-shadow:0 0 12px #3ddc84;animation:sw 2s ease-in-out infinite alternate}
+@keyframes sw{from{top:4%}to{top:94%}}
+.vd{padding:16px;border-radius:12px 12px 0 0;font:700 40px/1 'Barlow Semi Condensed',sans-serif;letter-spacing:6px;text-align:center}
+.vd.ok{background:var(--gn)}.vd.wn{background:var(--am)}.vd.bad{background:var(--rd)}.vd.nf{background:#5b6573}
+.vd.f{animation:vdf .55s steps(2) 4}@keyframes vdf{50%{background:#5e0b14}}
+.ckw{background:#7a1019;padding:9px 16px;font-size:15px}.ckw.n{background:#1b2634;color:var(--mu);font-size:13px}.ckw.a{background:#5a3d00}
+.ckc{display:flex;gap:16px;padding:16px;background:#121b27;border-radius:0 0 12px 12px}
+.ckc img,.np{width:104px;height:134px;object-fit:cover;border-radius:6px;background:var(--in);display:grid;place-items:center;color:var(--mu);flex:none;font-size:13px;text-align:center}
+.ckc h2{margin:0 0 2px;font-size:26px;text-transform:uppercase;letter-spacing:1px;color:var(--ink)}
+.kv{margin-top:7px;font-size:16px}.kv i{display:block;font:normal 600 11px 'Barlow Semi Condensed',sans-serif;letter-spacing:2px;text-transform:uppercase;color:var(--mu)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}.st{background:var(--in);border:1px solid var(--ln);border-radius:10px;padding:12px;color:var(--mu);font-size:13px;letter-spacing:1px}.st b{display:block;font-size:30px;color:var(--ink);line-height:1.1}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px 8px;border-bottom:1px solid var(--ln);white-space:nowrap}th{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--mu)}.tw{overflow-x:auto}
+.tag{padding:2px 9px;border-radius:99px;font-size:12px;font-weight:700;letter-spacing:1px;color:#fff;background:var(--gn)}.tag.x{background:var(--rd)}.tag.w{background:var(--am)}
+.an{border:1px solid var(--ln);border-left:5px solid var(--bl);border-radius:8px;padding:10px 12px;margin-bottom:8px;background:var(--in)}.an.notice{border-left-color:var(--am)}.an.urgent{border-left-color:var(--rd)}
+.an .t{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.an .b{margin-top:6px;white-space:pre-wrap;overflow-wrap:anywhere}
+.mu{color:var(--mu);font-size:13px}.er{color:#ff8a8a;min-height:20px;font-size:14px}
+#lvbar{display:none;padding:9px 20px;font:700 14px 'Barlow Semi Condensed',sans-serif;letter-spacing:2px;text-transform:uppercase;color:#1a1000;background:#ffb020}#lvbar.on{display:block}#lvbar.l2{background:#ff7a1a}
+#lock{position:fixed;inset:0;z-index:50;background:radial-gradient(ellipse at center,#3a0a10 0,#0a0306 70%);display:none;place-items:center;text-align:center;padding:30px}#lock.on{display:grid}
+#lock h1{font:700 clamp(34px,7vw,66px)/1 'Barlow Semi Condensed',sans-serif;letter-spacing:.14em;margin:12px 0;color:#ff2a3d;text-shadow:0 0 22px #ff2a3d}
+#lock svg{width:80px;height:53px;border-radius:3px}#lock p{max-width:520px;opacity:.85;margin:6px auto}
+#setup{position:fixed;inset:0;z-index:60;background:#070b11;display:none;place-items:center;padding:16px;overflow:auto}#setup.on{display:grid}
+.lg{background:var(--pn);border-radius:12px;padding:24px;max-width:440px;width:100%;border-top:5px solid var(--bl);display:grid;gap:12px}.lg h2{margin:0;font-size:22px;letter-spacing:3px}.lg svg{width:70px;height:46px;border-radius:3px}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0));transform:translate(-50%,30px);background:#1b2634;border:1px solid var(--ln);padding:10px 18px;border-radius:8px;opacity:0;transition:.3s;pointer-events:none;z-index:99}#toast.on{opacity:1;transform:translate(-50%,0)}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="flag" viewBox="0 0 96 64"><rect width="96" height="21.4" fill="#c8202f"/><rect y="21.3" width="96" height="21.5" fill="#138a4b"/><rect y="42.7" width="96" height="21.3" fill="#1747a6"/><rect x="74.6" width="21.4" height="21.4" fill="#fff"/><polygon fill="#000" points="85.3,2.7 87.2,8.1 92.9,8.2 88.3,11.7 90,17.2 85.3,13.9 80.6,17.2 82.3,11.7 77.7,8.2 83.4,8.1"/></symbol></defs></svg>
+
+<header><div class="hw"><svg><use href="#flag"/></svg><div><h1>BORDER CONTROL DEPARTMENT</h1><p>Government of Avena · BCD · Authorized officers only</p></div><span class="sp"></span><span class="chip" id="chip">Not connected</span><button class="btn" id="bRefresh">↻ Refresh</button><button class="btn" id="bSet">Settings</button></div></header>
+<div id="lvbar"></div>
+
+<main>
+<section class="pnl" id="scanP"><h2>Verify a card</h2>
+<div class="row" style="margin-bottom:10px"><div style="flex:1;min-width:140px"><div class="lab">Crossing</div><select id="dir"><option>Entry</option><option>Exit</option><option>Spot check</option></select></div></div>
+<div class="cam" id="cam" hidden><video id="vid" muted playsinline></video><div class="rt"></div></div>
+<div class="row" style="margin-bottom:10px"><button class="btn pr" id="bCam">Start camera</button><label class="btn" style="cursor:pointer">Scan from image<input type="file" id="img" accept="image/*" hidden></label></div>
+<div class="lab">Or type / use a handheld scanner</div>
+<div class="idr"><input type="text" id="idin" placeholder="ID code or scan" autocomplete="off"><button class="btn pr" id="bGo">Check</button></div>
+<p class="mu" style="margin:10px 0 0">Scanning the card’s QR code also checks its security seal and flags forged or altered cards. Typing an ID only checks the record.</p>
+</section>
+
+<section class="pnl" id="resP"><h2>Result</h2><div id="res"><div class="vd nf" style="border-radius:12px;opacity:.6">READY TO SCAN</div></div></section>
+
+<section class="pnl"><h2>Government notices</h2><div id="anns"><div class="mu">No active announcements.</div></div></section>
+<section class="pnl"><h2>Registry overview</h2><div class="stats" id="stats"></div></section>
+
+<section class="pnl full"><div class="row" style="margin-bottom:10px"><h2 style="margin:0">Checks on this device</h2><span class="sp"></span><button class="btn sm" id="bCsv">Export CSV</button><button class="btn sm dg" id="bClr">Clear log</button></div>
+<div class="tw"><table><thead><tr><th>Time</th><th>Crossing</th><th>ID</th><th>Citizen</th><th>Result</th><th>Officer</th></tr></thead><tbody id="lg"></tbody></table></div>
+<p class="mu" style="margin:10px 0 0">This log is saved only in this browser. This site is read-only: it can never change any citizen record.</p></section>
+</main>
+
+<div id="lock"><div><svg><use href="#flag"/></svg><div class="mu" style="letter-spacing:4px;text-transform:uppercase">Government of Avena · Border Control Department</div><h1>LOCKDOWN IN EFFECT</h1><p>All identification services are suspended. Do not process crossings until the lockdown is lifted by the National Identification Office.</p><p>Initiated by <b id="lkBy"></b> · <span id="lkSince"></span></p><div class="mono" id="lkTimer" style="font-size:28px;color:#ff2a3d">00:00:00</div></div></div>
+
+<div id="setup"><div class="lg"><svg><use href="#flag"/></svg><h2>BCD OFFICER SIGN-IN</h2><div class="mu">Connect this device to the National Identification Office registry (read-only).</div>
+<div><div class="lab">Officer name / badge</div><input type="text" id="s_off" autocomplete="off"></div>
+<div><div class="lab">GitHub account</div><input type="text" id="s_o" autocomplete="off" value="avenabcdgov-del"></div>
+<div><div class="lab">Repository</div><input type="text" id="s_r" autocomplete="off" value="avena-id"></div>
+<div><div class="lab">Read-only access token (leave empty if the repo is public)</div><input type="password" id="s_t" autocomplete="off"></div>
+<div><div class="lab">Registry passphrase</div><input type="password" id="s_p" autocomplete="off"></div>
+<div class="row"><button class="btn pr" id="s_go">Connect</button><button class="btn" id="s_x">Cancel</button><button class="btn dg" id="s_out">Sign out</button></div><div class="er" id="s_err"></div>
+<div class="mu">Use a GitHub token that is read-only (fine-grained, Contents: Read-only, only this repository). Never use a token that can write.</div></div></div>
+<div id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MON=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+const fmt=d=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(d||'');return m?`${m[3]} ${MON[+m[2]-1]} ${m[1]}`:''};
+const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const okDate=d=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(d||'');if(!m)return false;const t=new Date(d+'T00:00:00Z');return !isNaN(t)&&t.toISOString().slice(0,10)===d};
+const status=c=>c.cs&&c.cs!=='Active'?c.cs:okDate(c.expiry)&&c.expiry<today()?'Expired':'Active';
+const flagged=c=>c.crimes&&!/^(none|n\/a)?$/i.test(String(c.crimes).trim());
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2800)}
+
+/* ---- card security seal: identical to the ID app so QR codes verify ---- */
+const cy=s=>{let h1=0xdeadbeef,h2=0x41c6ce57;for(let i=0;i<s.length;i++){const ch=s.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return 4294967296*(2097151&h2)+(h1>>>0)};
+const cseal=c=>cy('avena-seal-v1|'+[String(c.id||'').trim().toUpperCase(),String(c.name||'').trim().toUpperCase(),c.dob||'',c.issue||''].join('|')).toString(36).toUpperCase().padStart(10,'0').slice(-6);
+function parseScan(raw){raw=String(raw||'');const g=k=>{const m=new RegExp('^'+k+':[ \\t]*(.*)$','im').exec(raw);return m?m[1].trim():''};if(/^ID:/im.test(raw))return{qr:true,id:g('ID'),name:g('NAME'),seal:g('SEAL')};return{qr:false,id:raw.trim(),name:'',seal:''}}
+function check(c,p){if(!c)return{v:'NOT FOUND',k:'nf'};
+ if(p.qr){if(p.name&&p.name.toUpperCase()!==String(c.name||'').trim().toUpperCase())return{v:'FORGED',k:'bad f',why:'The name on this card does not match the name registered to this ID.'};
+  if(p.seal&&p.seal.toUpperCase()!==cseal(c))return{v:'FORGED',k:'bad f',why:'The security seal does not match the record. The card was altered, counterfeited, or replaced by a newer card.'}}
+ const st=status(c),r=st==='Active'?{v:'VALID',k:'ok'}:st==='Expired'||st==='Suspended'?{v:st.toUpperCase(),k:'wn'}:{v:st.toUpperCase(),k:'bad'};
+ if(!p.qr)r.note='ID entered without the card’s QR code, so the security seal was not checked.';else if(!p.seal)r.note='Older card with no security seal, so authenticity was not checked.';
+ return r}
+
+/* ---- decryption: same scheme as the ID app (PBKDF2 150000 → AES-GCM) ---- */
+const ub=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+async function dkey(pw,salt){const m=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:150000,hash:'SHA-256'},m,{name:'AES-GCM',length:256},false,['decrypt'])}
+async function unseal(d,pw){return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:ub(d.i)},await dkey(pw,ub(d.s)),ub(d.c))))}
+
+/* ---- state ---- */
+let CFG=null,db=[],LK={on:false},ann=[],etag=null,loaded=false,pollT=0,busy=false,lastSync=0,lkT=0;
+try{CFG=JSON.parse(localStorage.getItem('bcd.cfg')||'null')}catch(e){}
+let LOG=[];try{LOG=JSON.parse(localStorage.getItem('bcd.log')||'[]')}catch(e){}
+const saveLog=()=>{try{localStorage.setItem('bcd.log',JSON.stringify(LOG.slice(-500)))}catch(e){}};
+const lvl=()=>LK&&LK.on?(LK.lvl||3):0;
+function chip(t,c){const e=$('#chip');e.textContent=t;e.style.background=c||'#5b6573'}
+
+async function pull(force){
+ if(!CFG||busy)return;busy=true;
+ try{
+  const h={'Accept':'application/vnd.github.raw+json','X-GitHub-Api-Version':'2022-11-28'};
+  if(CFG.t)h.Authorization='Bearer '+CFG.t;if(etag&&!force)h['If-None-Match']=etag;
+  const r=await fetch(`https://api.github.com/repos/${encodeURIComponent(CFG.o)}/${encodeURIComponent(CFG.r)}/contents/data.json`,{headers:h,cache:'no-store'});
+  if(r.status===304){lastSync=Date.now();chip('● Connected','#138a4b');return true}
+  if(r.status===404){chip('● Registry not found','#c8202f');return 'notfound'}
+  if(r.status===401||r.status===403){chip('● Token rejected','#c8202f');return 'token'}
+  if(!r.ok){chip('● Offline — retrying','#d98a00');return 'off'}
+  const txt=await r.text();let rem;
+  try{rem=await unseal(JSON.parse(txt),CFG.p)}catch(e){chip('● Wrong passphrase','#c8202f');return 'pass'}
+  etag=r.headers.get('ETag');
+  const dl=rem.deleted||{};
+  db=(rem.citizens||[]).filter(c=>!(dl[c.uid]&&(c.upd||0)<=dl[c.uid]));
+  ann=Array.isArray(rem.ann)?rem.ann:[];LK=rem.lock||{on:false};
+  loaded=true;lastSync=Date.now();chip('● Connected','#138a4b');renderAll();return true
+ }catch(e){chip('● Offline — retrying','#d98a00');return 'off'}finally{busy=false}
+}
+function start(){clearInterval(pollT);if(!CFG)return;chip('Connecting…','#d98a00');pull(true);pollT=setInterval(()=>pull(false),30000)}
+
+/* ---- rendering ---- */
+function renderAll(){renderLock();renderAnn();renderStats();renderLog()}
+function renderLock(){const n=lvl(),b=$('#lvbar'),L=$('#lock');
+ b.className=n===1||n===2?'on l'+n:'';
+ if(n===1||n===2){b.textContent='⚠ Level '+n+(n===1?' · Issuing freeze — checkpoints work normally':' · Records sealed — only name, photo and verdict are shown')+' · initiated by '+(LK.by||'authorized personnel')}
+ L.className=n===3?'on':'';clearInterval(lkT);
+ if(n===3){$('#lkBy').textContent=LK.by||'authorized personnel';$('#lkSince').textContent=new Date(LK.t).toLocaleString();const tick=()=>{const d=Math.max(0,Math.floor((Date.now()-LK.t)/1000)),p=x=>String(x).padStart(2,'0');$('#lkTimer').textContent=p(Math.floor(d/3600))+':'+p(Math.floor(d%3600/60))+':'+p(d%60)};tick();lkT=setInterval(tick,1000);stopCam()}}
+const SEV={info:'INFORMATION',notice:'NOTICE',urgent:'URGENT'};
+function renderAnn(){const a=ann.filter(x=>!x.del&&(!x.exp||x.exp>=today())).sort((x,y)=>y.t-x.t);
+ $('#anns').innerHTML=a.length?a.map(x=>`<div class="an ${esc(x.sev)}"><div class="t"><span class="tag ${x.sev==='urgent'?'x':x.sev==='notice'?'w':''}" style="${x.sev==='info'?'background:var(--bl)':''}">${SEV[x.sev]||'NOTICE'}</span><b>${esc(x.title)}</b></div><div class="b">${esc(x.body)}</div></div>`).join(''):'<div class="mu">No active announcements.</div>'}
+function renderStats(){const C={};db.forEach(c=>{const s=status(c);C[s]=(C[s]||0)+1});const o=db.length-(C.Active||0)-(C.Expired||0);
+ const t=(n,l)=>`<div class="st"><b>${n}</b>${l}</div>`;
+ $('#stats').innerHTML=loaded?t(db.length,'Registered')+t(C.Active||0,'Active')+t(C.Expired||0,'Expired')+t(o,'Suspended / revoked / lost'):'<div class="mu">Not connected yet.</div>'}
+function renderLog(){$('#lg').innerHTML=LOG.length?LOG.slice(-60).reverse().map(x=>`<tr><td>${new Date(x.t).toLocaleString([],{dateStyle:'short',timeStyle:'short'})}</td><td>${esc(x.dir)}</td><td class="mono">${esc(x.id)}</td><td>${esc(x.name)||'—'}</td><td><span class="tag ${x.v==='VALID'?'':x.v==='EXPIRED'||x.v==='SUSPENDED'?'w':'x'}">${esc(x.v)}</span></td><td>${esc(x.off)||'—'}</td></tr>`).join(''):'<tr><td colspan="6" class="mu">No checks yet.</td></tr>'}
+
+/* ---- verification ---- */
+let ac;const beep=(f,d)=>{try{ac=ac||new(window.AudioContext||webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.value=.15;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}};
+function verify(raw){
+ if(!loaded){toast('Not connected to the registry yet');return}
+ if(lvl()===3){toast('Lockdown in effect — checks are suspended');return}
+ const p=parseScan(raw),id=p.id;if(!id)return;
+ const c=db.find(x=>String(x.id).toLowerCase()===id.toLowerCase()),r=check(c,p),n=lvl();
+ LOG.push({t:Date.now(),dir:$('#dir').value,id,name:c?c.name:'',v:r.v,off:CFG&&CFG.off||''});saveLog();renderLog();
+ beep(r.k==='ok'?880:r.k.includes('f')?180:300,r.k==='ok'?.15:r.k.includes('f')?.7:.4);try{navigator.vibrate&&navigator.vibrate(r.k==='ok'?60:[120,60,120])}catch(e){}
+ let body;
+ if(c){const ph=typeof c.photo==='string'&&c.photo.startsWith('data:image/')?`<img src="${esc(c.photo)}" alt="">`:'<div class="np">No photo</div>';
+  const det=n>=2?`<div class="kv"><i>Record</i>Sealed — Level ${n} lockdown</div>`:
+   `<div class="kv"><i>Citizenship</i>${esc(c.cit)||'—'}</div><div class="kv"><i>Date of birth</i>${fmt(c.dob)||'—'}</div><div class="kv"><i>Position</i>${esc(c.role)||'—'}</div><div class="kv"><i>Expires</i>${fmt(c.expiry)||'—'}</div>${flagged(c)?'<div class="kv" style="color:#ff8a8a">⚠ Record on file — refer to the proper authority</div>':''}`;
+  body=`<div class="ckc">${ph}<div><h2>${esc(c.name)}</h2><div class="mono">ID ${esc(c.id)}</div>${det}</div></div>`}
+ else body=`<div class="ckc"><div><h2>No record</h2><div class="mono">${esc(id)}</div><p>This code is not registered in the national database.</p></div></div>`;
+ $('#res').innerHTML=`<div class="vd ${r.k}">${r.v}</div>`+(r.why?`<div class="ckw">⚠ ${esc(r.why)}</div>`:r.note?`<div class="ckw n">${esc(r.note)}</div>`:'')+(c&&status(c)==='Active'&&!r.why&&c.cs==='Active'?'':'')+body;
+ if(window.innerWidth<=900)$('#resP').scrollIntoView({behavior:'smooth',block:'start'})}
+$('#bGo').onclick=()=>{verify($('#idin').value);$('#idin').value=''};
+$('#idin').onkeydown=e=>{if(e.key==='Enter')$('#bGo').click()};
+
+/* ---- camera ---- */
+let rd=null,lastT='',lastAt=0;
+function stopCam(){try{rd&&rd.reset()}catch(e){}rd=null;$('#cam').hidden=true;$('#bCam').textContent='Start camera'}
+$('#bCam').onclick=async()=>{if(rd){stopCam();return}
+ if(typeof ZXing==='undefined'){toast('Scanner library did not load');return}
+ if(lvl()===3){toast('Lockdown in effect');return}
+ $('#cam').hidden=false;rd=new ZXing.BrowserMultiFormatReader();$('#bCam').textContent='Stop camera';
+ try{await rd.decodeFromVideoDevice(null,'vid',r=>{if(!r)return;const t=r.getText(),n=Date.now();if(t===lastT&&n-lastAt<3500){lastAt=n;return}lastT=t;lastAt=n;verify(t)})}
+ catch(e){stopCam();toast('Camera unavailable — allow access, or type the ID')}};
+$('#img').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(typeof ZXing==='undefined'){toast('Scanner library did not load');return}
+ const u=URL.createObjectURL(f);try{const r=await new ZXing.BrowserMultiFormatReader().decodeFromImageUrl(u);verify(r.getText())}catch(x){toast('No QR code or barcode found in that image')}URL.revokeObjectURL(u)};
+
+/* ---- log export ---- */
+$('#bCsv').onclick=()=>{if(!LOG.length){toast('Nothing to export');return}
+ const q=v=>{let s=String(v??'');if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
+ const rows=[['Time','Crossing','ID','Citizen','Result','Officer'].map(q).join(',')].concat(LOG.map(x=>[new Date(x.t).toISOString(),x.dir,x.id,x.name,x.v,x.off].map(q).join(',')));
+ const b=new Blob(['\ufeff'+rows.join('\r\n')],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='bcd-checks-'+today()+'.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+$('#bClr').onclick=()=>{if(!confirm('Clear the check log on this device?'))return;LOG=[];saveLog();renderLog()};
+
+/* ---- settings / sign-in ---- */
+function openSetup(){$('#s_err').textContent='';if(CFG){$('#s_off').value=CFG.off||'';$('#s_o').value=CFG.o;$('#s_r').value=CFG.r}$('#s_t').value='';$('#s_p').value='';$('#setup').classList.add('on')}
+$('#bSet').onclick=openSetup;
+$('#bRefresh').onclick=async()=>{if(!CFG){openSetup();return}chip('Refreshing…','#d98a00');await pull(true);toast('Registry refreshed')};
+$('#s_x').onclick=()=>{if(CFG)$('#setup').classList.remove('on')};
+$('#s_out').onclick=()=>{CFG=null;db=[];ann=[];LK={on:false};loaded=false;etag=null;clearInterval(pollT);try{localStorage.removeItem('bcd.cfg')}catch(e){}chip('Not connected');renderAll();$('#res').innerHTML='<div class="vd nf" style="border-radius:12px;opacity:.6">READY TO SCAN</div>';$('#s_err').textContent='Signed out. Registry data cleared from this page.'};
+$('#s_go').onclick=async()=>{
+ const off=$('#s_off').value.trim(),o=$('#s_o').value.trim(),r=$('#s_r').value.trim(),t=$('#s_t').value.trim()||(CFG&&CFG.o===o&&CFG.r===r?CFG.t:''),p=$('#s_p').value||(CFG&&CFG.o===o&&CFG.r===r?CFG.p:''),e=$('#s_err');
+ if(!off||!o||!r||!p){e.textContent='Enter your name, the GitHub account, the repository and the passphrase.';return}
+ if(!window.crypto||!crypto.subtle){e.textContent='This page must be opened over https.';return}
+ if(/^(ghp_|gho_)/.test(t)){e.textContent='That looks like a classic token. Please use a fine-grained read-only token.';return}
+ e.textContent='Connecting…';const old=CFG;CFG={off,o,r,t,p};etag=null;
+ const res=await pull(true);
+ if(res===true){try{localStorage.setItem('bcd.cfg',JSON.stringify(CFG))}catch(x){}$('#setup').classList.remove('on');clearInterval(pollT);pollT=setInterval(()=>pull(false),30000);toast('Connected — registry loaded')}
+ else{CFG=old;e.textContent={notfound:'Registry file not found. Check the account/repo, or add a token if the repo is private.',token:'GitHub rejected the token. Check it is valid and has read access to this repository.',pass:'Wrong passphrase.',off:'Could not reach GitHub. Check your connection.'}[res]||'Could not connect.'}};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&CFG)pull(false)});
+renderAll();
+if(CFG)start();else $('#setup').classList.add('on');
+</script>
+</body></html>
