@@ -6,12 +6,13 @@
 <meta name="robots" content="noindex,nofollow">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <style>
 :root{--bg:#0c1118;--pn:#151c26;--in:#0e141c;--ink:#e8edf2;--mu:#93a0b0;--ln:#2a3441;--rd:#c8202f;--gn:#138a4b;--bl:#1747a6;--am:#d98a00}
-*{box-sizing:border-box}
+*{box-sizing:border-box}[hidden]{display:none!important}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.4 'Barlow Semi Condensed',system-ui,Arial,sans-serif;padding-bottom:env(safe-area-inset-bottom,0)}
-button,input,select{font:inherit;color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
 header{background:#0d1b2e;position:relative;padding-top:env(safe-area-inset-top,0)}
 header::after{content:'';position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,var(--rd) 33%,var(--gn) 0 66%,var(--bl) 0)}
 .hw{max-width:1200px;margin:auto;padding:14px 20px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
@@ -19,20 +20,22 @@ header::after{content:'';position:absolute;left:0;right:0;bottom:0;height:4px;ba
 .hw h1{margin:0;font-size:22px;letter-spacing:4px}.hw p{margin:0;font-size:12px;letter-spacing:2px;opacity:.75;text-transform:uppercase}
 .sp{flex:1}
 .btn{border:1px solid var(--ln);background:#1b2634;padding:8px 14px;border-radius:7px;cursor:pointer;font-weight:600;letter-spacing:.5px}
-.btn:hover{border-color:var(--bl)}.btn.pr{background:var(--bl);border-color:var(--bl);color:#fff}.btn.sm{padding:4px 9px;font-size:13px}.btn.dg{color:#ff8a8a}
+.btn:hover{border-color:var(--bl)}.btn.pr{background:var(--bl);border-color:var(--bl);color:#fff}.btn.gn{background:var(--gn);border-color:var(--gn);color:#fff}.btn.sm{padding:4px 9px;font-size:13px}.btn.dg{color:#ff8a8a}
 .chip{padding:3px 11px;border-radius:99px;font-size:12px;font-weight:700;letter-spacing:1px;background:#5b6573;color:#fff;white-space:nowrap}
-main{max-width:1200px;margin:auto;padding:20px;display:grid;gap:18px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+nav{max-width:1200px;margin:auto;padding:12px 20px 0;display:flex;gap:6px;flex-wrap:wrap}
+nav .btn.on{background:#0d1b2e;border-color:var(--bl);color:#fff}
+main{max-width:1200px;margin:auto;padding:16px 20px 20px;display:grid;gap:18px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
 @media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
 .pnl{background:var(--pn);border:1px solid var(--ln);border-radius:12px;padding:18px}
 .pnl h2{margin:0 0 12px;font-size:14px;letter-spacing:3px;text-transform:uppercase;color:var(--mu)}
 .full{grid-column:1/-1}
 .lab{font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--mu);margin-bottom:3px}
-input[type=text],input[type=password],select{width:100%;background:var(--in);border:1px solid var(--ln);border-radius:7px;padding:10px 12px}
-input:focus,select:focus{outline:2px solid var(--bl);outline-offset:-1px}
+input[type=text],input[type=password],input[type=date],input[type=number],select,textarea{width:100%;background:var(--in);border:1px solid var(--ln);border-radius:7px;padding:9px 11px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--bl);outline-offset:-1px}
 .mono{font-family:'IBM Plex Mono',monospace}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .idr{display:flex;gap:8px}.idr input{font:600 20px 'IBM Plex Mono',monospace;letter-spacing:1px}
-.cam{position:relative;border-radius:12px;overflow:hidden;background:#000;aspect-ratio:4/3;margin-bottom:12px}.cam[hidden]{display:none}
+.cam{position:relative;border-radius:12px;overflow:hidden;background:#000;aspect-ratio:4/3;margin-bottom:12px}
 .cam video{width:100%;height:100%;object-fit:cover}
 .rt{position:absolute;inset:16% 14%;border:2px solid #fff6;border-radius:12px}
 .rt::after{content:'';position:absolute;left:0;right:0;height:2px;background:#3ddc84;box-shadow:0 0 12px #3ddc84;animation:sw 2s ease-in-out infinite alternate}
@@ -40,61 +43,126 @@ input:focus,select:focus{outline:2px solid var(--bl);outline-offset:-1px}
 .vd{padding:16px;border-radius:12px 12px 0 0;font:700 40px/1 'Barlow Semi Condensed',sans-serif;letter-spacing:6px;text-align:center}
 .vd.ok{background:var(--gn)}.vd.wn{background:var(--am)}.vd.bad{background:var(--rd)}.vd.nf{background:#5b6573}
 .vd.f{animation:vdf .55s steps(2) 4}@keyframes vdf{50%{background:#5e0b14}}
-.ckw{background:#7a1019;padding:9px 16px;font-size:15px}.ckw.n{background:#1b2634;color:var(--mu);font-size:13px}.ckw.a{background:#5a3d00}
+.ckw{background:#7a1019;padding:9px 16px;font-size:15px}.ckw.n{background:#1b2634;color:var(--mu);font-size:13px}
 .ckc{display:flex;gap:16px;padding:16px;background:#121b27;border-radius:0 0 12px 12px}
 .ckc img,.np{width:104px;height:134px;object-fit:cover;border-radius:6px;background:var(--in);display:grid;place-items:center;color:var(--mu);flex:none;font-size:13px;text-align:center}
 .ckc h2{margin:0 0 2px;font-size:26px;text-transform:uppercase;letter-spacing:1px;color:var(--ink)}
 .kv{margin-top:7px;font-size:16px}.kv i{display:block;font:normal 600 11px 'Barlow Semi Condensed',sans-serif;letter-spacing:2px;text-transform:uppercase;color:var(--mu)}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}.st{background:var(--in);border:1px solid var(--ln);border-radius:10px;padding:12px;color:var(--mu);font-size:13px;letter-spacing:1px}.st b{display:block;font-size:30px;color:var(--ink);line-height:1.1}
-table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px 8px;border-bottom:1px solid var(--ln);white-space:nowrap}th{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--mu)}.tw{overflow-x:auto}
-.tag{padding:2px 9px;border-radius:99px;font-size:12px;font-weight:700;letter-spacing:1px;color:#fff;background:var(--gn)}.tag.x{background:var(--rd)}.tag.w{background:var(--am)}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--ln);white-space:nowrap}th{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--mu)}.tw{overflow-x:auto}
+.tag{padding:2px 9px;border-radius:99px;font-size:12px;font-weight:700;letter-spacing:1px;color:#fff;background:var(--gn)}.tag.x{background:var(--rd)}.tag.w{background:var(--am)}.tag.b{background:var(--bl)}
 .an{border:1px solid var(--ln);border-left:5px solid var(--bl);border-radius:8px;padding:10px 12px;margin-bottom:8px;background:var(--in)}.an.notice{border-left-color:var(--am)}.an.urgent{border-left-color:var(--rd)}
 .an .t{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.an .b{margin-top:6px;white-space:pre-wrap;overflow-wrap:anywhere}
-.mu{color:var(--mu);font-size:13px}.er{color:#ff8a8a;min-height:20px;font-size:14px}
+.mu{color:var(--mu);font-size:13px}.er{color:#ff8a8a;min-height:20px;font-size:14px}.wn{color:#f2b24c;font-size:13px}
 #lvbar{display:none;padding:9px 20px;font:700 14px 'Barlow Semi Condensed',sans-serif;letter-spacing:2px;text-transform:uppercase;color:#1a1000;background:#ffb020}#lvbar.on{display:block}#lvbar.l2{background:#ff7a1a}
-#lock{position:fixed;inset:0;z-index:50;background:radial-gradient(ellipse at center,#3a0a10 0,#0a0306 70%);display:none;place-items:center;text-align:center;padding:30px}#lock.on{display:grid}
+#lock{position:fixed;inset:0;z-index:80;background:radial-gradient(ellipse at center,#3a0a10 0,#0a0306 70%);display:none;place-items:center;text-align:center;padding:30px}#lock.on{display:grid}
 #lock h1{font:700 clamp(34px,7vw,66px)/1 'Barlow Semi Condensed',sans-serif;letter-spacing:.14em;margin:12px 0;color:#ff2a3d;text-shadow:0 0 22px #ff2a3d}
 #lock svg{width:80px;height:53px;border-radius:3px}#lock p{max-width:520px;opacity:.85;margin:6px auto}
-#setup{position:fixed;inset:0;z-index:60;background:#070b11;display:none;place-items:center;padding:16px;overflow:auto}#setup.on{display:grid}
-.lg{background:var(--pn);border-radius:12px;padding:24px;max-width:440px;width:100%;border-top:5px solid var(--bl);display:grid;gap:12px}.lg h2{margin:0;font-size:22px;letter-spacing:3px}.lg svg{width:70px;height:46px;border-radius:3px}
+#setup{position:fixed;inset:0;z-index:70;background:#070b11;display:none;place-items:center;padding:16px;overflow:auto}#setup.on{display:grid}
+.lg{background:var(--pn);border-radius:12px;padding:24px;max-width:460px;width:100%;border-top:5px solid var(--bl);display:grid;gap:12px;margin:auto}.lg h2{margin:0;font-size:22px;letter-spacing:3px}.lg svg{width:70px;height:46px;border-radius:3px}
+.lg h3{margin:6px 0 0;font-size:13px;letter-spacing:3px;text-transform:uppercase;color:var(--mu)}
+#ov{position:fixed;inset:0;background:#000b;z-index:60;display:none;place-items:start center;padding:16px;overflow:auto}#ov.on{display:grid}
+#mb{background:var(--pn);border-radius:12px;border-top:5px solid var(--bl);max-width:860px;width:100%;padding:20px;margin:auto}
+.rh{display:flex;gap:18px;align-items:center;margin-bottom:14px;flex-wrap:wrap}.rh img,.rh .np{width:96px;height:123px}.rh h2{margin:0 0 4px;font-size:26px;letter-spacing:1px;text-transform:uppercase}
+.rg{display:grid;grid-template-columns:1fr 1fr;gap:10px 20px}@media(max-width:600px){.rg{grid-template-columns:1fr}}
+.rr i{display:block;font:normal 600 12px 'Barlow Semi Condensed',sans-serif;letter-spacing:2px;text-transform:uppercase;color:var(--mu)}.rr b{font-weight:600;font-size:16px;overflow-wrap:anywhere}.rr.w{grid-column:1/-1}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fg .w{grid-column:1/-1}@media(max-width:600px){.fg{grid-template-columns:1fr}}
+.tl{border-left:2px solid var(--ln);margin:6px 0 0 6px;padding-left:14px}.tl div{margin-bottom:8px}.tl small{color:var(--mu)}
+.thumb{width:84px;height:108px;border:1px dashed var(--mu);border-radius:6px;background:var(--in) center/cover;display:grid;place-items:center;color:var(--mu);font-size:12px;text-align:center}
 #toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0));transform:translate(-50%,30px);background:#1b2634;border:1px solid var(--ln);padding:10px 18px;border-radius:8px;opacity:0;transition:.3s;pointer-events:none;z-index:99}#toast.on{opacity:1;transform:translate(-50%,0)}
+/* visitor pass card: 856x540 design px (85.6x54 mm at 10px/mm) */
+.pcard{position:relative;width:856px;height:540px;border-radius:32px;overflow:hidden;color:#14202e;font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;background:linear-gradient(135deg,#fbfaf5,#e9efe9 55%,#e1e8f3);text-align:left;box-shadow:0 12px 30px #0006}
+.pcard>*{position:absolute}
+.pcard .pat{inset:0;background:repeating-linear-gradient(45deg,#00000007 0 1px,transparent 1px 6px),repeating-linear-gradient(-45deg,#00000007 0 1px,transparent 1px 6px)}
+.pcard .ph{left:0;right:0;top:0;height:92px;background:#0d1b2e;color:#fff;display:flex;align-items:center;gap:20px;padding:0 36px}
+.pcard .ph svg{width:90px;height:60px;border-radius:4px}.pcard .ph b{display:block;font-size:30px;letter-spacing:7px}.pcard .ph small{font-size:13px;letter-spacing:4px;opacity:.8}
+.pcard .ph .pt{margin-left:auto;font:700 34px 'Barlow Semi Condensed',sans-serif;letter-spacing:6px;color:#ffd166}
+.pcard .ph::after{content:'';position:absolute;left:0;right:0;bottom:-5px;height:5px;background:linear-gradient(90deg,#c8202f 33.3%,#138a4b 0 66.6%,#1747a6 0)}
+.pcard .pho{left:36px;top:124px;width:190px;height:245px;border:4px solid #fff;box-shadow:0 0 0 1.5px #0d1b2e,0 6px 14px #0004;background:#dfe5ea;overflow:hidden}
+.pcard .pho img{width:100%;height:100%;object-fit:cover}
+.pcard .pn{left:36px;top:380px;font:600 26px 'IBM Plex Mono',monospace;color:#1747a6;letter-spacing:2px}
+.pcard .inf{left:254px;top:116px;right:260px}
+.pcard .nm{font:700 36px/1.05 'Barlow Semi Condensed',sans-serif;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+.pcard .gr{display:grid;grid-template-columns:1fr 1fr;gap:7px 18px}.pcard .gr .s2{grid-column:1/-1}
+.pcard .f i{display:block;font:normal 600 11px 'Barlow Semi Condensed',sans-serif;letter-spacing:2px;color:#6a7787;text-transform:uppercase}.pcard .f b{display:block;font-size:19px;font-weight:600;line-height:1.15}
+.pcard .qr{right:36px;top:116px;width:200px;height:200px;background:#fff;padding:10px;border-radius:8px;box-shadow:0 0 0 1px #0003}.pcard .qr svg{width:100%;height:100%;display:block}
+.pcard .qc{right:36px;top:322px;width:200px;text-align:center;font-size:11px;letter-spacing:3px;color:#6a7787}
+.pcard .cd{left:254px;right:36px;top:430px;font-size:13px;color:#4a5868;max-height:36px;overflow:hidden}
+.pcard .ft{left:0;right:0;bottom:0;height:56px;background:#0d1b2e;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 36px;font-size:17px;letter-spacing:5px}
+.pcard .ft .mono{font-size:14px;letter-spacing:2px;opacity:.85}.pcard .pill{font-size:14px;letter-spacing:3px;padding:3px 14px;border-radius:99px;background:#138a4b}.pcard .pill.x{background:#c8202f}.pcard .pill.w{background:#d98a00}
+#sheet{display:none}
+@media print{
+@page{margin:10mm}
+body>*:not(#sheet){display:none!important}
+body{background:#fff}
+#sheet{display:block!important}
+.pc{width:85.6mm;height:54mm;overflow:hidden;border-radius:3.2mm;outline:.1mm solid #ccc}
+.pc .sc{transform:scale(.37795);transform-origin:0 0}
+.pcard{box-shadow:none}
+}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="flag" viewBox="0 0 96 64"><rect width="96" height="21.4" fill="#c8202f"/><rect y="21.3" width="96" height="21.5" fill="#138a4b"/><rect y="42.7" width="96" height="21.3" fill="#1747a6"/><rect x="74.6" width="21.4" height="21.4" fill="#fff"/><polygon fill="#000" points="85.3,2.7 87.2,8.1 92.9,8.2 88.3,11.7 90,17.2 85.3,13.9 80.6,17.2 82.3,11.7 77.7,8.2 83.4,8.1"/></symbol></defs></svg>
 
 <header><div class="hw"><svg><use href="#flag"/></svg><div><h1>BORDER CONTROL DEPARTMENT</h1><p>Government of Avena · BCD · Authorized officers only</p></div><span class="sp"></span><span class="chip" id="chip">Not connected</span><button class="btn" id="bRefresh">↻ Refresh</button><button class="btn" id="bSet">Settings</button></div></header>
 <div id="lvbar"></div>
+<nav><button class="btn on" id="n_verify" data-act="tab" data-v="verify">Verify</button><button class="btn" id="n_pass" data-act="tab" data-v="pass">Visitor passes</button><button class="btn" id="n_dir" data-act="tab" data-v="dir">Citizen ID codes</button><button class="btn" id="n_log" data-act="tab" data-v="log">Activity log</button></nav>
 
-<main>
-<section class="pnl" id="scanP"><h2>Verify a card</h2>
-<div class="row" style="margin-bottom:10px"><div style="flex:1;min-width:140px"><div class="lab">Crossing</div><select id="dir"><option>Entry</option><option>Exit</option><option>Spot check</option></select></div></div>
+<!-- VERIFY -->
+<main id="v_verify">
+<section class="pnl"><h2>Verify a card or pass</h2>
+<div style="margin-bottom:10px"><div class="lab">Crossing</div><select id="dir"><option>Entry</option><option>Exit</option><option>Spot check</option></select></div>
 <div class="cam" id="cam" hidden><video id="vid" muted playsinline></video><div class="rt"></div></div>
 <div class="row" style="margin-bottom:10px"><button class="btn pr" id="bCam">Start camera</button><label class="btn" style="cursor:pointer">Scan from image<input type="file" id="img" accept="image/*" hidden></label></div>
-<div class="lab">Or type / use a handheld scanner</div>
-<div class="idr"><input type="text" id="idin" placeholder="ID code or scan" autocomplete="off"><button class="btn pr" id="bGo">Check</button></div>
-<p class="mu" style="margin:10px 0 0">Scanning the card’s QR code also checks its security seal and flags forged or altered cards. Typing an ID only checks the record.</p>
+<div class="lab">Or type / use a handheld scanner (citizen ID or pass number)</div>
+<div class="idr"><input type="text" id="idin" placeholder="ID code or VP-… pass number" autocomplete="off"><button class="btn pr" id="bGo">Check</button></div>
+<p class="mu" style="margin:10px 0 0">Scanning the QR on an ID card or visitor pass also checks its security seal and flags forged or altered documents. Typing a code only checks the record.</p>
 </section>
-
-<section class="pnl" id="resP"><h2>Result</h2><div id="res"><div class="vd nf" style="border-radius:12px;opacity:.6">READY TO SCAN</div></div></section>
-
+<section class="pnl"><h2>Result</h2><div id="res"><div class="vd nf" style="border-radius:12px;opacity:.6">READY TO SCAN</div></div></section>
 <section class="pnl"><h2>Government notices</h2><div id="anns"><div class="mu">No active announcements.</div></div></section>
-<section class="pnl"><h2>Registry overview</h2><div class="stats" id="stats"></div></section>
+<section class="pnl"><h2>Overview</h2><div class="stats" id="stats"></div></section>
+</main>
 
+<!-- PASSES -->
+<main id="v_pass" hidden>
+<section class="pnl full"><div class="row" style="margin-bottom:12px"><h2 style="margin:0">Visitor passes</h2><span class="sp"></span><span class="mu" id="pchip"></span><button class="btn gn" data-act="pnew">+ New visitor pass</button><button class="btn sm" data-act="pcsv">Export CSV</button></div>
+<div class="row" style="margin-bottom:10px"><input type="text" id="pq" placeholder="Search name, pass number, document, host ID…" style="max-width:340px"><select id="psf" style="max-width:240px"><option value="">Show: All passes</option><option value="VALID">Valid</option><option value="inside">Currently inside Avena</option><option value="EXPIRED">Expired</option><option value="USED">Used</option><option value="REVOKED">Revoked</option></select></div>
+<div class="tw"><table><thead><tr><th>Pass no.</th><th>Visitor</th><th>Type</th><th>Purpose</th><th>Valid until</th><th>Status</th><th>Inside</th><th></th></tr></thead><tbody id="pb"></tbody></table></div></section>
+</main>
+
+<!-- CITIZEN IDS -->
+<main id="v_dir" hidden>
+<section class="pnl full"><div class="row" style="margin-bottom:12px"><h2 style="margin:0">Citizen ID codes</h2><span class="sp"></span><span class="mu" id="dcnt"></span></div>
+<div class="row" style="margin-bottom:10px"><input type="text" id="dq" placeholder="Search name, ID code, position…" style="max-width:340px"><select id="dsf" style="max-width:220px"><option value="">Status: All</option><option>Active</option><option>Expired</option><option>Suspended</option><option>Revoked</option><option>Lost / Replaced</option></select></div>
+<div class="tw"><table><thead><tr><th>Name</th><th>ID code</th><th>Citizenship</th><th>Position</th><th>Expires</th><th>Status</th><th></th></tr></thead><tbody id="dirb"></tbody></table></div>
+<p class="mu" style="margin:10px 0 0">Read-only view of the National Identification Office registry. Confidential record details are never shown here.</p></section>
+</main>
+
+<!-- LOG -->
+<main id="v_log" hidden>
+<section class="pnl full"><div class="row" style="margin-bottom:10px"><h2 style="margin:0">Visitor pass activity (shared)</h2><span class="sp"></span></div>
+<div class="tw"><table><thead><tr><th>Time</th><th>Pass</th><th>Visitor</th><th>Event</th><th>Detail</th><th>Officer</th></tr></thead><tbody id="plg"></tbody></table></div></section>
 <section class="pnl full"><div class="row" style="margin-bottom:10px"><h2 style="margin:0">Checks on this device</h2><span class="sp"></span><button class="btn sm" id="bCsv">Export CSV</button><button class="btn sm dg" id="bClr">Clear log</button></div>
-<div class="tw"><table><thead><tr><th>Time</th><th>Crossing</th><th>ID</th><th>Citizen</th><th>Result</th><th>Officer</th></tr></thead><tbody id="lg"></tbody></table></div>
-<p class="mu" style="margin:10px 0 0">This log is saved only in this browser. This site is read-only: it can never change any citizen record.</p></section>
+<div class="tw"><table><thead><tr><th>Time</th><th>Crossing</th><th>Code</th><th>Name</th><th>Result</th><th>Officer</th></tr></thead><tbody id="lg"></tbody></table></div>
+<p class="mu" style="margin:10px 0 0">This site never changes citizen records. Visitor passes are stored in their own encrypted database.</p></section>
 </main>
 
 <div id="lock"><div><svg><use href="#flag"/></svg><div class="mu" style="letter-spacing:4px;text-transform:uppercase">Government of Avena · Border Control Department</div><h1>LOCKDOWN IN EFFECT</h1><p>All identification services are suspended. Do not process crossings until the lockdown is lifted by the National Identification Office.</p><p>Initiated by <b id="lkBy"></b> · <span id="lkSince"></span></p><div class="mono" id="lkTimer" style="font-size:28px;color:#ff2a3d">00:00:00</div></div></div>
 
-<div id="setup"><div class="lg"><svg><use href="#flag"/></svg><h2>BCD OFFICER SIGN-IN</h2><div class="mu">Connect this device to the National Identification Office registry (read-only).</div>
+<div id="setup"><div class="lg"><svg><use href="#flag"/></svg><h2>BCD OFFICER SIGN-IN</h2>
 <div><div class="lab">Officer name / badge</div><input type="text" id="s_off" autocomplete="off"></div>
+<h3>National registry (read-only)</h3>
 <div><div class="lab">GitHub account</div><input type="text" id="s_o" autocomplete="off" value="avenabcdgov-del"></div>
-<div><div class="lab">Repository</div><input type="text" id="s_r" autocomplete="off" value="avena-id"></div>
-<div><div class="lab">Read-only access token (leave empty if the repo is public)</div><input type="password" id="s_t" autocomplete="off"></div>
+<div><div class="lab">Registry repository</div><input type="text" id="s_r" autocomplete="off" value="avena-id"></div>
+<div><div class="lab">Read-only token (empty if repo is public)</div><input type="password" id="s_t" autocomplete="off"></div>
 <div><div class="lab">Registry passphrase</div><input type="password" id="s_p" autocomplete="off"></div>
-<div class="row"><button class="btn pr" id="s_go">Connect</button><button class="btn" id="s_x">Cancel</button><button class="btn dg" id="s_out">Sign out</button></div><div class="er" id="s_err"></div>
-<div class="mu">Use a GitHub token that is read-only (fine-grained, Contents: Read-only, only this repository). Never use a token that can write.</div></div></div>
-<div id="toast"></div>
+<h3>Visitor pass database (same account)</h3>
+<div class="mu">Passes are saved encrypted in a separate repository so they are shared between officers. Leave blank to keep passes on this device only.</div>
+<div><div class="lab">Pass repository</div><input type="text" id="s_dr" autocomplete="off" value="avena-bcd-data"></div>
+<div><div class="lab">Token that can write to the pass repository only</div><input type="password" id="s_dt" autocomplete="off"></div>
+<div><div class="lab">BCD passphrase (different from the registry one)</div><input type="password" id="s_dp" autocomplete="off"></div>
+<div class="row"><button class="btn pr" id="s_go">Connect</button><button class="btn" id="s_x">Cancel</button><button class="btn dg" id="s_out">Sign out</button></div><div class="er" id="s_err"></div></div></div>
+<div id="ov"><div id="mb"></div></div>
+<div id="sheet"></div><div id="toast"></div>
 
 <script>
 const $=s=>document.querySelector(s);
@@ -103,9 +171,13 @@ const MON=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DE
 const fmt=d=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(d||'');return m?`${m[3]} ${MON[+m[2]-1]} ${m[1]}`:''};
 const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
 const okDate=d=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(d||'');if(!m)return false;const t=new Date(d+'T00:00:00Z');return !isNaN(t)&&t.toISOString().slice(0,10)===d};
+const addD=(d,n)=>{const[y,m,dd]=d.split('-');return new Date(Date.UTC(+y,+m-1,+dd+n)).toISOString().slice(0,10)};
 const status=c=>c.cs&&c.cs!=='Active'?c.cs:okDate(c.expiry)&&c.expiry<today()?'Expired':'Active';
 const flagged=c=>c.crimes&&!/^(none|n\/a)?$/i.test(String(c.crimes).trim());
+const rid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const when=t=>new Date(t).toLocaleString([],{dateStyle:'short',timeStyle:'short'});
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2800)}
+const qrSvg=t=>{const q=qrcode(0,'M');q.addData(t);q.make();const n=q.getModuleCount();let p='';for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))p+=`M${c} ${r}h1v1h-1z`;return `<svg viewBox="-2 -2 ${n+4} ${n+4}" shape-rendering="crispEdges"><path d="${p}" fill="#0d1b2e"/></svg>`};
 
 /* ---- card security seal: identical to the ID app so QR codes verify ---- */
 const cy=s=>{let h1=0xdeadbeef,h2=0x41c6ce57;for(let i=0;i<s.length;i++){const ch=s.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return 4294967296*(2097151&h2)+(h1>>>0)};
@@ -118,18 +190,25 @@ function check(c,p){if(!c)return{v:'NOT FOUND',k:'nf'};
  if(!p.qr)r.note='ID entered without the card’s QR code, so the security seal was not checked.';else if(!p.seal)r.note='Older card with no security seal, so authenticity was not checked.';
  return r}
 
-/* ---- decryption: same scheme as the ID app (PBKDF2 150000 → AES-GCM) ---- */
+/* ---- encryption: same scheme as the ID app (PBKDF2 150000 → AES-GCM) ---- */
 const ub=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
-async function dkey(pw,salt){const m=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:150000,hash:'SHA-256'},m,{name:'AES-GCM',length:256},false,['decrypt'])}
+const b64=u=>{const a=new Uint8Array(u);let r='';for(let i=0;i<a.length;i+=8192)r+=String.fromCharCode.apply(null,a.subarray(i,i+8192));return btoa(r)};
+async function dkey(pw,salt){const m=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:150000,hash:'SHA-256'},m,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
 async function unseal(d,pw){return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:ub(d.i)},await dkey(pw,ub(d.s)),ub(d.c))))}
+async function seal(o,pw){const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},await dkey(pw,salt),new TextEncoder().encode(JSON.stringify(o)));return{s:b64(salt),i:b64(iv),c:b64(ct)}}
 
 /* ---- state ---- */
-let CFG=null,db=[],LK={on:false},ann=[],etag=null,loaded=false,pollT=0,busy=false,lastSync=0,lkT=0;
+let CFG=null,db=[],LK={on:false},ann=[],etag=null,loaded=false,pollT=0,busy=false,lkT=0;
 try{CFG=JSON.parse(localStorage.getItem('bcd.cfg')||'null')}catch(e){}
 let LOG=[];try{LOG=JSON.parse(localStorage.getItem('bcd.log')||'[]')}catch(e){}
+let PASSES=[];try{PASSES=JSON.parse(localStorage.getItem('bcd.passes')||'[]')}catch(e){}
 const saveLog=()=>{try{localStorage.setItem('bcd.log',JSON.stringify(LOG.slice(-500)))}catch(e){}};
+const savePasses=()=>{try{localStorage.setItem('bcd.passes',JSON.stringify(PASSES))}catch(e){toast('Browser storage is full')}};
 const lvl=()=>LK&&LK.on?(LK.lvl||3):0;
+const officer=()=>(CFG&&CFG.off)||'';
+const PS=()=>CFG&&CFG.d&&CFG.d.r&&CFG.d.p?CFG.d:null;
 function chip(t,c){const e=$('#chip');e.textContent=t;e.style.background=c||'#5b6573'}
+function pchip(t){$('#pchip').textContent='Passes: '+t}
 
 async function pull(force){
  if(!CFG||busy)return;busy=true;
@@ -137,7 +216,7 @@ async function pull(force){
   const h={'Accept':'application/vnd.github.raw+json','X-GitHub-Api-Version':'2022-11-28'};
   if(CFG.t)h.Authorization='Bearer '+CFG.t;if(etag&&!force)h['If-None-Match']=etag;
   const r=await fetch(`https://api.github.com/repos/${encodeURIComponent(CFG.o)}/${encodeURIComponent(CFG.r)}/contents/data.json`,{headers:h,cache:'no-store'});
-  if(r.status===304){lastSync=Date.now();chip('● Connected','#138a4b');return true}
+  if(r.status===304){chip('● Connected','#138a4b');return true}
   if(r.status===404){chip('● Registry not found','#c8202f');return 'notfound'}
   if(r.status===401||r.status===403){chip('● Token rejected','#c8202f');return 'token'}
   if(!r.ok){chip('● Offline — retrying','#d98a00');return 'off'}
@@ -147,82 +226,254 @@ async function pull(force){
   const dl=rem.deleted||{};
   db=(rem.citizens||[]).filter(c=>!(dl[c.uid]&&(c.upd||0)<=dl[c.uid]));
   ann=Array.isArray(rem.ann)?rem.ann:[];LK=rem.lock||{on:false};
-  loaded=true;lastSync=Date.now();chip('● Connected','#138a4b');renderAll();return true
+  loaded=true;chip('● Connected','#138a4b');renderAll();return true
  }catch(e){chip('● Offline — retrying','#d98a00');return 'off'}finally{busy=false}
 }
-function start(){clearInterval(pollT);if(!CFG)return;chip('Connecting…','#d98a00');pull(true);pollT=setInterval(()=>pull(false),30000)}
+
+/* ---- visitor pass database (separate encrypted repo, optional) ---- */
+let pBusy=false,pt=0;
+const PGH=()=>`https://api.github.com/repos/${encodeURIComponent(CFG.o)}/${encodeURIComponent(PS().r)}/contents/passes.json`;
+const hdrP=raw=>({'Accept':raw?'application/vnd.github.raw+json':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',...(PS().t?{Authorization:'Bearer '+PS().t}:{})});
+async function pGet(){const r=await fetch(PGH(),{headers:hdrP(),cache:'no-store'});if(r.status===404)return{none:true};if(!r.ok)throw{status:r.status};
+ const j=await r.json();let txt;if(j.content&&j.encoding==='base64')txt=atob(j.content.replace(/\n/g,''));else{const r2=await fetch(PGH(),{headers:hdrP(true),cache:'no-store'});if(!r2.ok)throw{status:r2.status};txt=await r2.text()}
+ return{sha:j.sha,txt}}
+const sigP=a=>a.map(p=>p.uid+':'+(p.upd||0)+':'+(p.ev||[]).length).sort().join('|');
+function mergeP(rem){const m=new Map(PASSES.map(p=>[p.uid,p]));
+ for(const r of rem){const l=m.get(r.uid);if(!l){m.set(r.uid,r);continue}
+  const w=(l.upd||0)>=(r.upd||0)?l:r,o=w===l?r:l,ids=new Set((w.ev||[]).map(e=>e.id));
+  m.set(r.uid,{...w,ev:(w.ev||[]).concat((o.ev||[]).filter(e=>!ids.has(e.id)))})}
+ PASSES=[...m.values()]}
+async function pPull(){if(!PS()||pBusy)return;pBusy=true;
+ try{const g=await pGet();let rem=[];
+  if(!g.none){try{rem=(await unseal(JSON.parse(g.txt),PS().p)).passes||[]}catch(e){pchip('wrong BCD passphrase');return}}
+  const before=sigP(rem);mergeP(rem);savePasses();renderPasses();renderLog();
+  if(sigP(PASSES)!==before){if(PS().t)schedulePush();else pchip('shared, read-only (no write token)')}else pchip(PS().t?'shared · synced':'shared · read-only')}
+ catch(e){pchip(e&&(e.status===401||e.status===403)?'token or repository problem':'offline — will retry')}finally{pBusy=false}}
+function schedulePush(){if(!PS())return;if(!PS().t){pchip('saved on this device only (no write token)');return}clearTimeout(pt);pchip('saving…');pt=setTimeout(()=>pPush(0),1200)}
+async function pPush(n){if(pBusy){pt=setTimeout(()=>pPush(n),700);return}pBusy=true;let retry=false;
+ try{const g=await pGet();let rem=[];if(!g.none)rem=(await unseal(JSON.parse(g.txt),PS().p)).passes||[];
+  mergeP(rem);savePasses();renderPasses();
+  const body={message:'Update passes',content:btoa(JSON.stringify(await seal({passes:PASSES},PS().p)))};if(g.sha)body.sha=g.sha;
+  const r=await fetch(PGH(),{method:'PUT',headers:{...hdrP(),'Content-Type':'application/json'},body:JSON.stringify(body)});
+  if(r.status===409||r.status===422)retry=true;else if(r.status===401||r.status===403||r.status===404)pchip('token or repository problem');else if(!r.ok)throw 0;else pchip('shared · synced')}
+ catch(e){if(e&&e.name==='OperationError')pchip('wrong BCD passphrase');else{pchip('offline — will retry');setTimeout(schedulePush,15000)}}finally{pBusy=false}
+ if(retry&&n<3)pPush(n+1)}
+function start(){clearInterval(pollT);if(!CFG)return;chip('Connecting…','#d98a00');pull(true);if(PS())pPull();else pchip('saved on this device only');pollT=setInterval(()=>{pull(false);if(PS())pPull()},30000)}
+
+/* ---- passes ---- */
+const PTYPES=['Tourist','Business','Family visit','Transit','Student','Work','Medical','Diplomatic','Press / media','Other'];
+const TRANS=['On foot','Car','Bus','Train','Boat','Air','Other'];
+const EVN={issued:'Pass issued',edited:'Details edited',entry:'Entry recorded',exit:'Exit recorded',check:'Checked',extended:'Validity extended',revoked:'Revoked',reinstated:'Reinstated',note:'Note'};
+const pnum=()=>{let n;do{n='VP-'+new Date().getFullYear()+'-'+String(Math.floor(Math.random()*90000)+10000)}while(PASSES.some(p=>p.num===n));return n};
+const pseal=p=>cy('avena-pass-v1|'+[p.num,String(p.name||'').trim().toUpperCase(),p.dob||'',p.from||''].join('|')).toString(36).toUpperCase().padStart(10,'0').slice(-6);
+const evs=p=>(p.ev||[]).slice().sort((a,b)=>a.t-b.t);
+const entriesN=p=>evs(p).filter(e=>e.y==='entry').length;
+const inside=p=>{const l=evs(p).filter(e=>e.y==='entry'||e.y==='exit').pop();return !!l&&l.y==='entry'};
+function pstat(p){if(p.st==='Revoked')return{v:'REVOKED',k:'bad'};if(p.until<today())return{v:'EXPIRED',k:'wn'};if(p.from>today())return{v:'NOT YET VALID',k:'wn'};if(p.entries==='Single'&&entriesN(p)>=1&&!inside(p))return{v:'USED',k:'wn'};return{v:'VALID',k:'ok'}}
+const tagK=k=>k==='ok'?'':k==='wn'?'w':'x';
+function addEv(p,y,x){p.ev=p.ev||[];p.ev.push({id:rid(),t:Date.now(),y,x:x||'',off:officer()});p.upd=Date.now()}
+function putPass(p){const i=PASSES.findIndex(x=>x.uid===p.uid);i>=0?PASSES[i]=p:PASSES.push(p);savePasses();renderPasses();renderLog();schedulePush()}
+const citById=id=>db.find(c=>String(c.id).toLowerCase()===String(id||'').trim().toLowerCase());
+const frozenPass=()=>{const n=lvl();if(n<1)return false;toast('Lockdown Level '+n+' — issuing is frozen');return true};
+
+function renderPasses(){const q=$('#pq').value.toLowerCase(),sf=$('#psf').value;
+ const rows=PASSES.filter(p=>{const s=pstat(p).v;if(sf==='inside'&&!inside(p))return false;if(sf&&sf!=='inside'&&s!==sf)return false;return [p.num,p.name,p.doc,p.host,p.nat,p.type].join(' ').toLowerCase().includes(q)}).sort((a,b)=>(b.t||0)-(a.t||0)).slice(0,300);
+ $('#pb').innerHTML=rows.length?rows.map(p=>{const s=pstat(p);return `<tr><td class="mono">${esc(p.num)}</td><td><b>${esc(p.name)}</b></td><td>${esc(p.type)}</td><td>${esc(p.purpose)||'—'}</td><td>${fmt(p.until)}</td><td><span class="tag ${tagK(s.k)}">${s.v}</span></td><td>${inside(p)?'<span class="tag b">INSIDE</span>':'—'}</td><td><button class="btn sm pr" data-act="pview" data-u="${esc(p.uid)}">View</button></td></tr>`}).join(''):'<tr><td colspan="8" class="mu">No visitor passes yet. Press “+ New visitor pass”.</td></tr>'}
+$('#pq').oninput=renderPasses;$('#psf').onchange=renderPasses;
+
+function passText(p){return `AVENA VISITOR PASS\nPASS: ${p.num}\nNAME: ${p.name}\nVALID: ${p.from} to ${p.until}\nSEAL: ${pseal(p)}`}
+function passCard(p){const s=pstat(p),f=(l,v,x='')=>v?`<div class="f ${x}"><i>${l}</i><b>${esc(v)}</b></div>`:'';
+ const h=p.host?citById(p.host):null;
+ return `<div class="pcard"><div class="pat"></div><div class="ph"><svg><use href="#flag"/></svg><div><b>AVENA</b><small>BORDER CONTROL DEPARTMENT</small></div><div class="pt">VISITOR PASS</div></div>
+<div class="pho">${typeof p.photo==='string'&&p.photo.startsWith('data:image/')?`<img src="${esc(p.photo)}" alt="">`:''}</div><div class="pn">${esc(p.num)}</div>
+<div class="inf"><div class="nm" style="${(p.name||'').length>22?'font-size:27px':''}">${esc(p.name)}</div><div class="gr">${f('Pass type',p.type)}${f('Purpose',p.purpose)}${f('Nationality',p.nat)}${f('Date of birth',fmt(p.dob))}${f('Valid from',fmt(p.from))}${f('Valid until',fmt(p.until))}${f('Entries',p.entries)}${f('Entry point',p.port)}${f('Host citizen',p.host?(p.host+(h?' · '+h.name:'')):'','s2')}${f('Staying at',p.stay,'s2')}</div></div>
+<div class="qr">${qrSvg(passText(p))}</div><div class="qc">SCAN TO VERIFY</div>
+<div class="cd">${esc(p.cond)||''}</div>
+<div class="ft"><span>BCD · AVENA</span><span class="mono">SEAL ${pseal(p)}</span><span class="pill ${s.k==='ok'?'':s.k==='wn'?'w':'x'}">${s.v}</span></div></div>`}
+function cardPreview(p){const sc=Math.min(.55,(innerWidth-90)/856);return `<div style="width:${856*sc}px;height:${540*sc}px;margin:10px auto"><div style="transform:scale(${sc});transform-origin:0 0;width:856px">${passCard(p)}</div></div>`}
+
+/* ---- modal ---- */
+function openM(h){$('#mb').innerHTML=h;$('#ov').classList.add('on')}
+function closeM(){$('#ov').classList.remove('on');$('#mb').innerHTML=''}
+const R=(l,v,w)=>`<div class="rr ${w?'w':''}"><i>${l}</i><b>${esc(v)||'—'}</b></div>`;
+function viewPass(u){const p=PASSES.find(x=>x.uid===u);if(!p)return;const s=pstat(p),h=p.host?citById(p.host):null;
+ openM(`<div class="rh">${typeof p.photo==='string'&&p.photo.startsWith('data:image/')?`<img src="${esc(p.photo)}" alt="" style="border-radius:6px;object-fit:cover">`:'<div class="np">No photo</div>'}<div><h2>${esc(p.name)}</h2><div class="mono" style="margin-bottom:6px">${esc(p.num)}</div><span class="tag ${tagK(s.k)}">${s.v}</span> ${inside(p)?'<span class="tag b">INSIDE AVENA</span>':''} <span class="tag" style="background:#5b6573">${esc(p.type)}</span></div></div>
+<div class="rg">${R('Date of birth',fmt(p.dob))}${R('Nationality',p.nat)}${R('Travel document no.',p.doc)}${R('Issued by (country)',p.docc)}${R('Purpose of visit',p.purpose)}${R('Valid',fmt(p.from)+' – '+fmt(p.until))}${R('Entries allowed',p.entries+' · used '+entriesN(p))}${R('Entry point',p.port)}${R('Transport',p.trans)}${R('Vehicle / registration',p.reg)}${R('Group size',p.group)}${R('Contact phone',p.phone)}${R('Host citizen ID',p.host?p.host+(h?' · '+h.name:' (not found in registry)'):'')}${R('Staying at',p.stay)}${R('Goods declared',p.goods,1)}${R('Conditions / restricted areas',p.cond,1)}${R('Notes',p.notes,1)}${R('Issued by',(p.by||'')+' · '+when(p.t||0))}${R('Security seal',pseal(p))}</div>
+${cardPreview(p)}
+<div class="row" style="margin:6px 0 14px"><button class="btn gn" data-act="pentry" data-u="${esc(p.uid)}">Record entry</button><button class="btn pr" data-act="pexit" data-u="${esc(p.uid)}">Record exit</button><button class="btn" data-act="pextend" data-u="${esc(p.uid)}">Extend</button><button class="btn" data-act="pnote" data-u="${esc(p.uid)}">Add note</button><button class="btn" data-act="pedit" data-u="${esc(p.uid)}">Edit</button><button class="btn" data-act="pprint" data-u="${esc(p.uid)}">🖨 Print pass</button>${p.st==='Revoked'?`<button class="btn" data-act="preinstate" data-u="${esc(p.uid)}">Reinstate</button>`:`<button class="btn dg" data-act="prevoke" data-u="${esc(p.uid)}">Revoke</button>`}<button class="btn" data-act="mclose">Close</button></div>
+<div class="lab">Activity on this pass</div><div class="tl">${evs(p).reverse().map(e=>`<div><b>${esc(EVN[e.y]||e.y)}</b> <small>${when(e.t)}${e.off?' · '+esc(e.off):''}</small>${e.x?`<br>${esc(e.x)}`:''}</div>`).join('')||'<div class="mu">No activity yet.</div>'}</div>`)}
+function passAct(a,u){const p0=PASSES.find(x=>x.uid===u);if(!p0)return;const p=JSON.parse(JSON.stringify(p0));
+ if(a==='entry'||a==='exit'){if(lvl()>=3)return;const s=pstat(p);
+  if(a==='entry'){if(s.v!=='VALID'&&!(s.v==='USED'&&false)){if(!confirm('This pass is '+s.v+'. Record the entry anyway?'))return}if(inside(p)&&!confirm('This visitor is already recorded as inside Avena. Record another entry?'))return;addEv(p,'entry',$('#dir').value==='Entry'?'':'')}
+  else{if(!inside(p)&&!confirm('This visitor is not recorded as inside Avena. Record an exit anyway?'))return;addEv(p,'exit')}
+  putPass(p);viewPass(u);toast(a==='entry'?'Entry recorded':'Exit recorded');return}
+ if(a==='extend'){if(frozenPass())return;const d=prompt('New valid-until date (YYYY-MM-DD):',addD(p.until<today()?today():p.until,7));if(d===null)return;if(!okDate(d)||d<p.from){toast('Enter a valid date after the start date');return}const o=p.until;p.until=d;addEv(p,'extended','From '+fmt(o)+' to '+fmt(d));putPass(p);viewPass(u);return}
+ if(a==='note'){const t=prompt('Note to add to this pass:');if(!t||!t.trim())return;addEv(p,'note',t.trim().slice(0,300));putPass(p);viewPass(u);return}
+ if(a==='revoke'){const t=prompt('Reason for revoking this pass:');if(t===null)return;p.st='Revoked';addEv(p,'revoked',t.trim().slice(0,300));putPass(p);viewPass(u);toast('Pass revoked');return}
+ if(a==='reinstate'){if(frozenPass())return;p.st='Active';addEv(p,'reinstated');putPass(p);viewPass(u);return}
+ if(a==='print'){$('#sheet').innerHTML=`<div class="pc"><div class="sc">${passCard(p)}</div></div>`;setTimeout(()=>window.print(),150)}}
+
+/* new / edit form */
+let editU='',pfPhoto='';
+const FLD=[['name','Visitor full name','text','w'],['dob','Date of birth','date'],['nat','Nationality','text'],['doc','Travel document no.','text'],['docc','Document issued by (country)','text'],['phone','Contact phone','text'],['group','Group size','number'],['purpose','Purpose of visit','text','w'],['host','Host citizen ID (optional)','text'],['stay','Staying at (address in Avena)','text','w'],['port','Entry point / checkpoint','text'],['reg','Vehicle / registration (optional)','text'],['goods','Goods declared (optional)','text','w'],['cond','Conditions / restricted areas','text','w'],['notes','Officer notes','text','w']];
+function pform(u){const p=u?PASSES.find(x=>x.uid===u):null;editU=u||'';pfPhoto=p?p.photo||'':'';
+ if(!u&&frozenPass())return;
+ const v=k=>esc(p?p[k]??'':(k==='group'?'1':''));
+ const from=p?p.from:today(),until=p?p.until:addD(today(),30);
+ openM(`<h2 style="margin:0 0 12px;letter-spacing:3px">${u?'EDIT VISITOR PASS':'NEW VISITOR PASS'}</h2>
+<div class="row" style="margin-bottom:12px"><div class="thumb" id="pf_th" style="${pfPhoto?`background-image:url(${esc(pfPhoto)})`:''}">${pfPhoto?'':'No photo'}</div><label class="btn sm" style="cursor:pointer">Upload photo<input type="file" id="pf_ph" accept="image/*" hidden></label><label class="btn sm" style="cursor:pointer">Take photo<input type="file" id="pf_ph2" accept="image/*" capture="user" hidden></label></div>
+<div class="fg"><div><div class="lab">Pass type</div><select id="pf_type">${PTYPES.map(x=>`<option ${p&&p.type===x?'selected':''}>${x}</option>`).join('')}</select></div><div><div class="lab">Entries allowed</div><select id="pf_entries"><option ${p&&p.entries==='Single'?'selected':''}>Single</option><option ${!p||p.entries==='Multiple'?'selected':''}>Multiple</option></select></div>
+<div><div class="lab">Valid from</div><input type="date" id="pf_from" value="${esc(from)}"></div><div><div class="lab">Valid until</div><input type="date" id="pf_until" value="${esc(until)}"></div>
+<div><div class="lab">Quick duration</div><select id="pf_dur"><option value="">Choose…</option><option value="1">1 day</option><option value="7">7 days</option><option value="14">14 days</option><option value="30">30 days</option><option value="90">90 days</option><option value="180">180 days</option></select></div><div><div class="lab">Transport</div><select id="pf_trans">${TRANS.map(x=>`<option ${p&&p.trans===x?'selected':''}>${x}</option>`).join('')}</select></div>
+${FLD.map(([k,l,t,w])=>`<div class="${w||''}"><div class="lab">${l}</div><input type="${t==='number'?'number':t}" id="pf_${k}" value="${v(k)}" ${t==='number'?'min="1"':''}${k==='host'?' autocomplete="off"':''}>${k==='host'?'<div class="wn" id="pf_hn"></div>':''}</div>`).join('')}</div>
+<div class="er" id="pf_err" style="margin-top:8px"></div><div class="row"><button class="btn gn" data-act="psave">${u?'Save changes':'Issue pass'}</button><button class="btn" data-act="mclose">Cancel</button></div>`);
+ hostHint()}
+function hostHint(){const e=$('#pf_hn');if(!e)return;const id=$('#pf_host').value.trim();if(!id){e.textContent='';return}const c=citById(id);e.textContent=!loaded?'Registry not loaded yet.':c?'✔ '+c.name+' · '+status(c):'⚠ No citizen with this ID'}
+function photoIn(f){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const W=240,H=310,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d'),s=Math.max(W/im.width,H/im.height),w=im.width*s,h=im.height*s;x.fillStyle='#dfe5ea';x.fillRect(0,0,W,H);x.drawImage(im,(W-w)/2,(H-h)*.2,w,h);pfPhoto=cv.toDataURL('image/jpeg',.7);const t=$('#pf_th');if(t){t.style.backgroundImage=`url(${pfPhoto})`;t.textContent=''}};im.onerror=()=>toast('Could not read that image');im.src=r.result};r.readAsDataURL(f)}
+document.addEventListener('change',e=>{if(e.target.id==='pf_ph'||e.target.id==='pf_ph2'){const f=e.target.files[0];e.target.value='';if(f)photoIn(f)}
+ if(e.target.id==='pf_dur'&&e.target.value){const f=$('#pf_from').value;if(okDate(f))$('#pf_until').value=addD(f,+e.target.value-1+1)}});
+document.addEventListener('input',e=>{if(e.target.id==='pf_host')hostHint()});
+function savePass(){const g=k=>($('#pf_'+k).value||'').trim(),er=$('#pf_err'),p0=editU?PASSES.find(x=>x.uid===editU):null;
+ const o={...(p0?JSON.parse(JSON.stringify(p0)):{}),type:g('type'),entries:g('entries'),from:g('from'),until:g('until'),trans:g('trans'),photo:pfPhoto};
+ FLD.forEach(([k])=>{o[k]=g(k)});
+ if(!o.name){er.textContent='Enter the visitor’s full name.';return}
+ if(!okDate(o.dob)||o.dob>today()){er.textContent='Enter a valid date of birth.';return}
+ if(!okDate(o.from)||!okDate(o.until)){er.textContent='Enter valid start and end dates.';return}
+ if(o.until<o.from){er.textContent='The end date cannot be before the start date.';return}
+ if(o.host&&loaded&&!citById(o.host)){er.textContent='No citizen has that host ID. Check it in “Citizen ID codes”, or clear the field.';return}
+ if(editU){addEv(o,'edited');if(p0&&p0.until!==o.until)o.ev[o.ev.length-1].x='Valid until '+fmt(p0.until)+' → '+fmt(o.until)}
+ else{o.uid=rid();o.num=pnum();o.t=Date.now();o.by=officer();o.st='Active';o.ev=[];addEv(o,'issued',o.type+' pass · valid '+fmt(o.from)+' to '+fmt(o.until))}
+ putPass(o);viewPass(o.uid);toast(editU?'Pass updated':'Pass issued — '+o.num)}
+
+/* ---- citizen directory ---- */
+function renderDir(){const b=$('#dirb');
+ if(!loaded){b.innerHTML='<tr><td colspan="7" class="mu">Not connected to the registry yet.</td></tr>';$('#dcnt').textContent='';return}
+ if(lvl()>=2){b.innerHTML=`<tr><td colspan="7">Records are sealed during the Level ${lvl()} lockdown.</td></tr>`;$('#dcnt').textContent='';return}
+ const q=$('#dq').value.toLowerCase(),sf=$('#dsf').value;
+ const rows=db.filter(c=>(!sf||status(c)===sf)&&[c.name,c.id,c.role,c.cit].join(' ').toLowerCase().includes(q)).sort((a,b)=>String(a.name).localeCompare(String(b.name)));
+ $('#dcnt').textContent=rows.length+' of '+db.length+' shown';
+ b.innerHTML=rows.length?rows.slice(0,400).map(c=>{const s=status(c);return `<tr><td><b>${esc(c.name)}</b>${flagged(c)?' <span title="Record on file">⚠</span>':''}</td><td class="mono">${esc(c.id)}</td><td>${esc(c.cit)}</td><td>${esc(c.role)||'—'}</td><td>${fmt(c.expiry)}</td><td><span class="tag ${s==='Active'?'':s==='Expired'||s==='Suspended'?'w':'x'}">${s}</span></td><td><div class="row"><button class="btn sm pr" data-act="cit" data-u="${esc(c.uid)}">View</button><button class="btn sm" data-act="copy" data-v="${esc(c.id)}">Copy ID</button></div></td></tr>`}).join(''):'<tr><td colspan="7" class="mu">No citizens match.</td></tr>'}
+$('#dq').oninput=renderDir;$('#dsf').onchange=renderDir;
+function viewCit(u){if(lvl()>=2){toast('Records sealed');return}const c=db.find(x=>x.uid===u);if(!c)return;const s=status(c);
+ openM(`<div class="rh">${typeof c.photo==='string'&&c.photo.startsWith('data:image/')?`<img src="${esc(c.photo)}" alt="" style="border-radius:6px;object-fit:cover">`:'<div class="np">No photo</div>'}<div><h2>${esc(c.name)}</h2><div class="mono" style="font-size:22px;margin-bottom:6px">ID ${esc(c.id)}</div><span class="tag ${s==='Active'?'':s==='Expired'||s==='Suspended'?'w':'x'}">${s}</span></div></div>
+<div class="rg">${R('Preferred name',c.pref)}${R('Citizenship',c.cit)}${R('Nationality',c.nat)}${R('Date of birth',fmt(c.dob))}${R('Position',c.role)}${R('Province / territory',c.prov)}${R('Residence',c.res)}${R('Issued',fmt(c.issue))}${R('Expires',fmt(c.expiry))}${R('Clearance',c.clr)}${flagged(c)?R('Record','⚠ Record on file — refer to the proper authority',1):''}</div>
+<div class="row" style="margin-top:16px"><button class="btn" data-act="copy" data-v="${esc(c.id)}">Copy ID code</button><button class="btn" data-act="mclose">Close</button></div>`)}
 
 /* ---- rendering ---- */
-function renderAll(){renderLock();renderAnn();renderStats();renderLog()}
+function renderAll(){renderLock();renderAnn();renderStats();renderLog();renderDir();renderPasses()}
 function renderLock(){const n=lvl(),b=$('#lvbar'),L=$('#lock');
  b.className=n===1||n===2?'on l'+n:'';
- if(n===1||n===2){b.textContent='⚠ Level '+n+(n===1?' · Issuing freeze — checkpoints work normally':' · Records sealed — only name, photo and verdict are shown')+' · initiated by '+(LK.by||'authorized personnel')}
+ if(n===1||n===2)b.textContent='⚠ Level '+n+(n===1?' · Issuing freeze — new passes and extensions are paused; checks work normally':' · Records sealed — only name, photo and verdict are shown')+' · initiated by '+(LK.by||'authorized personnel');
  L.className=n===3?'on':'';clearInterval(lkT);
- if(n===3){$('#lkBy').textContent=LK.by||'authorized personnel';$('#lkSince').textContent=new Date(LK.t).toLocaleString();const tick=()=>{const d=Math.max(0,Math.floor((Date.now()-LK.t)/1000)),p=x=>String(x).padStart(2,'0');$('#lkTimer').textContent=p(Math.floor(d/3600))+':'+p(Math.floor(d%3600/60))+':'+p(d%60)};tick();lkT=setInterval(tick,1000);stopCam()}}
+ if(n===3){$('#lkBy').textContent=LK.by||'authorized personnel';$('#lkSince').textContent=new Date(LK.t).toLocaleString();const tick=()=>{const d=Math.max(0,Math.floor((Date.now()-LK.t)/1000)),p=x=>String(x).padStart(2,'0');$('#lkTimer').textContent=p(Math.floor(d/3600))+':'+p(Math.floor(d%3600/60))+':'+p(d%60)};tick();lkT=setInterval(tick,1000);stopCam();closeM()}}
 const SEV={info:'INFORMATION',notice:'NOTICE',urgent:'URGENT'};
 function renderAnn(){const a=ann.filter(x=>!x.del&&(!x.exp||x.exp>=today())).sort((x,y)=>y.t-x.t);
- $('#anns').innerHTML=a.length?a.map(x=>`<div class="an ${esc(x.sev)}"><div class="t"><span class="tag ${x.sev==='urgent'?'x':x.sev==='notice'?'w':''}" style="${x.sev==='info'?'background:var(--bl)':''}">${SEV[x.sev]||'NOTICE'}</span><b>${esc(x.title)}</b></div><div class="b">${esc(x.body)}</div></div>`).join(''):'<div class="mu">No active announcements.</div>'}
-function renderStats(){const C={};db.forEach(c=>{const s=status(c);C[s]=(C[s]||0)+1});const o=db.length-(C.Active||0)-(C.Expired||0);
- const t=(n,l)=>`<div class="st"><b>${n}</b>${l}</div>`;
- $('#stats').innerHTML=loaded?t(db.length,'Registered')+t(C.Active||0,'Active')+t(C.Expired||0,'Expired')+t(o,'Suspended / revoked / lost'):'<div class="mu">Not connected yet.</div>'}
-function renderLog(){$('#lg').innerHTML=LOG.length?LOG.slice(-60).reverse().map(x=>`<tr><td>${new Date(x.t).toLocaleString([],{dateStyle:'short',timeStyle:'short'})}</td><td>${esc(x.dir)}</td><td class="mono">${esc(x.id)}</td><td>${esc(x.name)||'—'}</td><td><span class="tag ${x.v==='VALID'?'':x.v==='EXPIRED'||x.v==='SUSPENDED'?'w':'x'}">${esc(x.v)}</span></td><td>${esc(x.off)||'—'}</td></tr>`).join(''):'<tr><td colspan="6" class="mu">No checks yet.</td></tr>'}
+ $('#anns').innerHTML=a.length?a.map(x=>`<div class="an ${esc(x.sev)}"><div class="t"><span class="tag ${x.sev==='urgent'?'x':x.sev==='notice'?'w':'b'}">${SEV[x.sev]||'NOTICE'}</span><b>${esc(x.title)}</b></div><div class="b">${esc(x.body)}</div></div>`).join(''):'<div class="mu">No active announcements.</div>'}
+function renderStats(){const C={};db.forEach(c=>{const s=status(c);C[s]=(C[s]||0)+1});const o=db.length-(C.Active||0)-(C.Expired||0);const t=(n,l)=>`<div class="st"><b>${n}</b>${l}</div>`;
+ const vp=PASSES.filter(p=>pstat(p).v==='VALID').length,ins=PASSES.filter(inside).length;
+ $('#stats').innerHTML=(loaded?t(db.length,'Citizens registered')+t(C.Active||0,'Active cards')+t(C.Expired||0,'Expired cards')+t(o,'Suspended / revoked / lost'):'<div class="mu" style="grid-column:1/-1">Registry not connected yet.</div>')+t(vp,'Valid visitor passes')+t(ins,'Visitors inside Avena')}
+function renderLog(){
+ $('#lg').innerHTML=LOG.length?LOG.slice(-60).reverse().map(x=>`<tr><td>${when(x.t)}</td><td>${esc(x.dir)}</td><td class="mono">${esc(x.id)}</td><td>${esc(x.name)||'—'}</td><td><span class="tag ${x.v==='VALID'?'':x.v==='EXPIRED'||x.v==='SUSPENDED'||x.v==='USED'||x.v==='NOT YET VALID'?'w':'x'}">${esc(x.v)}</span></td><td>${esc(x.off)||'—'}</td></tr>`).join(''):'<tr><td colspan="6" class="mu">No checks yet.</td></tr>';
+ const all=[];PASSES.forEach(p=>(p.ev||[]).forEach(e=>all.push({...e,p})));all.sort((a,b)=>b.t-a.t);
+ $('#plg').innerHTML=all.length?all.slice(0,100).map(e=>`<tr><td>${when(e.t)}</td><td class="mono"><a href="#" data-act="pview" data-u="${esc(e.p.uid)}" style="color:#9fc4ff">${esc(e.p.num)}</a></td><td>${esc(e.p.name)}</td><td>${esc(EVN[e.y]||e.y)}</td><td style="white-space:normal">${esc(e.x)||'—'}</td><td>${esc(e.off)||'—'}</td></tr>`).join(''):'<tr><td colspan="6" class="mu">No pass activity yet.</td></tr>'}
 
 /* ---- verification ---- */
 let ac;const beep=(f,d)=>{try{ac=ac||new(window.AudioContext||webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.value=.15;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}};
+function feedback(k){beep(k==='ok'?880:k.includes('f')?180:300,k==='ok'?.15:k.includes('f')?.7:.4);try{navigator.vibrate&&navigator.vibrate(k==='ok'?60:[120,60,120])}catch(e){}}
+function showRes(html){$('#res').innerHTML=html;if(innerWidth<=900&&!$('#v_verify').hidden)$('#res').scrollIntoView({behavior:'smooth',block:'start'})}
 function verify(raw){
  if(!loaded){toast('Not connected to the registry yet');return}
  if(lvl()===3){toast('Lockdown in effect — checks are suspended');return}
+ raw=String(raw||'').trim();if(!raw)return;
+ if(/^PASS:/im.test(raw)||/^VP-/i.test(raw))return verifyPass(raw);
  const p=parseScan(raw),id=p.id;if(!id)return;
- const c=db.find(x=>String(x.id).toLowerCase()===id.toLowerCase()),r=check(c,p),n=lvl();
- LOG.push({t:Date.now(),dir:$('#dir').value,id,name:c?c.name:'',v:r.v,off:CFG&&CFG.off||''});saveLog();renderLog();
- beep(r.k==='ok'?880:r.k.includes('f')?180:300,r.k==='ok'?.15:r.k.includes('f')?.7:.4);try{navigator.vibrate&&navigator.vibrate(r.k==='ok'?60:[120,60,120])}catch(e){}
+ const c=citById(id),r=check(c,p),n=lvl();
+ LOG.push({t:Date.now(),dir:$('#dir').value,id,name:c?c.name:'',v:r.v,off:officer()});saveLog();renderLog();feedback(r.k);
  let body;
  if(c){const ph=typeof c.photo==='string'&&c.photo.startsWith('data:image/')?`<img src="${esc(c.photo)}" alt="">`:'<div class="np">No photo</div>';
-  const det=n>=2?`<div class="kv"><i>Record</i>Sealed — Level ${n} lockdown</div>`:
-   `<div class="kv"><i>Citizenship</i>${esc(c.cit)||'—'}</div><div class="kv"><i>Date of birth</i>${fmt(c.dob)||'—'}</div><div class="kv"><i>Position</i>${esc(c.role)||'—'}</div><div class="kv"><i>Expires</i>${fmt(c.expiry)||'—'}</div>${flagged(c)?'<div class="kv" style="color:#ff8a8a">⚠ Record on file — refer to the proper authority</div>':''}`;
+  const det=n>=2?`<div class="kv"><i>Record</i>Sealed — Level ${n} lockdown</div>`:`<div class="kv"><i>Citizenship</i>${esc(c.cit)||'—'}</div><div class="kv"><i>Date of birth</i>${fmt(c.dob)||'—'}</div><div class="kv"><i>Position</i>${esc(c.role)||'—'}</div><div class="kv"><i>Expires</i>${fmt(c.expiry)||'—'}</div>${flagged(c)?'<div class="kv" style="color:#ff8a8a">⚠ Record on file — refer to the proper authority</div>':''}`;
   body=`<div class="ckc">${ph}<div><h2>${esc(c.name)}</h2><div class="mono">ID ${esc(c.id)}</div>${det}</div></div>`}
  else body=`<div class="ckc"><div><h2>No record</h2><div class="mono">${esc(id)}</div><p>This code is not registered in the national database.</p></div></div>`;
- $('#res').innerHTML=`<div class="vd ${r.k}">${r.v}</div>`+(r.why?`<div class="ckw">⚠ ${esc(r.why)}</div>`:r.note?`<div class="ckw n">${esc(r.note)}</div>`:'')+(c&&status(c)==='Active'&&!r.why&&c.cs==='Active'?'':'')+body;
- if(window.innerWidth<=900)$('#resP').scrollIntoView({behavior:'smooth',block:'start'})}
+ showRes(`<div class="vd ${r.k}">${r.v}</div>`+(r.why?`<div class="ckw">⚠ ${esc(r.why)}</div>`:r.note?`<div class="ckw n">${esc(r.note)}</div>`:'')+body)}
+function verifyPass(raw){
+ const g=k=>{const m=new RegExp('^'+k+':[ \\t]*(.*)$','im').exec(raw);return m?m[1].trim():''};
+ const isQr=/^PASS:/im.test(raw),num=(isQr?g('PASS'):raw).toUpperCase(),p=PASSES.find(x=>x.num.toUpperCase()===num);let r;
+ if(!p)r={v:'NOT FOUND',k:'nf'};
+ else if(isQr&&g('NAME')&&g('NAME').toUpperCase()!==String(p.name).trim().toUpperCase())r={v:'FORGED',k:'bad f',why:'The name on this pass does not match the name registered to this pass number.'};
+ else if(isQr&&g('SEAL')&&g('SEAL').toUpperCase()!==pseal(p))r={v:'FORGED',k:'bad f',why:'The security seal does not match the record. The pass was altered or counterfeited.'};
+ else{r=pstat(p);r={...r};if(!isQr)r.note='Pass number entered without the QR code, so the security seal was not checked.'}
+ LOG.push({t:Date.now(),dir:$('#dir').value,id:num,name:p?p.name:'',v:r.v,off:officer()});saveLog();renderLog();feedback(r.k);
+ let body;
+ if(p){const q=JSON.parse(JSON.stringify(p));addEv(q,'check',r.v+' · '+$('#dir').value);putPass(q);
+  const ph=typeof p.photo==='string'&&p.photo.startsWith('data:image/')?`<img src="${esc(p.photo)}" alt="">`:'<div class="np">No photo</div>',n=lvl();
+  const det=n>=2?`<div class="kv"><i>Record</i>Sealed — Level ${n} lockdown</div>`:`<div class="kv"><i>Pass type</i>${esc(p.type)} · ${esc(p.purpose)||'—'}</div><div class="kv"><i>Nationality</i>${esc(p.nat)||'—'}</div><div class="kv"><i>Valid</i>${fmt(p.from)} – ${fmt(p.until)} · ${esc(p.entries)} entry</div><div class="kv"><i>Status</i>${inside(p)?'Currently inside Avena':'Not inside Avena'}</div>${p.cond?`<div class="kv"><i>Conditions</i>${esc(p.cond)}</div>`:''}`;
+  body=`<div class="ckc">${ph}<div><h2>${esc(p.name)}</h2><div class="mono">${esc(p.num)}</div>${det}<div class="row" style="margin-top:10px"><button class="btn gn" data-act="pentry" data-u="${esc(p.uid)}">Record entry</button><button class="btn pr" data-act="pexit" data-u="${esc(p.uid)}">Record exit</button><button class="btn" data-act="pview" data-u="${esc(p.uid)}">Full pass</button></div></div></div>`}
+ else body=`<div class="ckc"><div><h2>No pass found</h2><div class="mono">${esc(num)}</div><p>This pass number is not in the visitor pass database. Check that this device is connected to the pass repository.</p></div></div>`;
+ showRes(`<div class="vd ${r.k}">${r.v}</div>`+(r.why?`<div class="ckw">⚠ ${esc(r.why)}</div>`:r.note?`<div class="ckw n">${esc(r.note)}</div>`:'')+body)}
 $('#bGo').onclick=()=>{verify($('#idin').value);$('#idin').value=''};
 $('#idin').onkeydown=e=>{if(e.key==='Enter')$('#bGo').click()};
 
 /* ---- camera ---- */
 let rd=null,lastT='',lastAt=0;
 function stopCam(){try{rd&&rd.reset()}catch(e){}rd=null;$('#cam').hidden=true;$('#bCam').textContent='Start camera'}
+$('#cam').hidden=true;
 $('#bCam').onclick=async()=>{if(rd){stopCam();return}
  if(typeof ZXing==='undefined'){toast('Scanner library did not load');return}
  if(lvl()===3){toast('Lockdown in effect');return}
  $('#cam').hidden=false;rd=new ZXing.BrowserMultiFormatReader();$('#bCam').textContent='Stop camera';
  try{await rd.decodeFromVideoDevice(null,'vid',r=>{if(!r)return;const t=r.getText(),n=Date.now();if(t===lastT&&n-lastAt<3500){lastAt=n;return}lastT=t;lastAt=n;verify(t)})}
- catch(e){stopCam();toast('Camera unavailable — allow access, or type the ID')}};
+ catch(e){stopCam();toast('Camera unavailable — allow access, or type the code')}};
 $('#img').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(typeof ZXing==='undefined'){toast('Scanner library did not load');return}
  const u=URL.createObjectURL(f);try{const r=await new ZXing.BrowserMultiFormatReader().decodeFromImageUrl(u);verify(r.getText())}catch(x){toast('No QR code or barcode found in that image')}URL.revokeObjectURL(u)};
 
-/* ---- log export ---- */
-$('#bCsv').onclick=()=>{if(!LOG.length){toast('Nothing to export');return}
- const q=v=>{let s=String(v??'');if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
- const rows=[['Time','Crossing','ID','Citizen','Result','Officer'].map(q).join(',')].concat(LOG.map(x=>[new Date(x.t).toISOString(),x.dir,x.id,x.name,x.v,x.off].map(q).join(',')));
- const b=new Blob(['\ufeff'+rows.join('\r\n')],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='bcd-checks-'+today()+'.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+/* ---- CSV exports ---- */
+const q=v=>{let s=String(v??'');if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
+function dl(name,rows){const b=new Blob(['\ufeff'+rows.join('\r\n')],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+$('#bCsv').onclick=()=>{if(!LOG.length){toast('Nothing to export');return}dl('bcd-checks-'+today()+'.csv',[['Time','Crossing','Code','Name','Result','Officer'].map(q).join(',')].concat(LOG.map(x=>[new Date(x.t).toISOString(),x.dir,x.id,x.name,x.v,x.off].map(q).join(','))))};
 $('#bClr').onclick=()=>{if(!confirm('Clear the check log on this device?'))return;LOG=[];saveLog();renderLog()};
+function passCsv(){if(!PASSES.length){toast('No passes to export');return}
+ const cols=['num','name','type','purpose','nat','dob','doc','docc','from','until','entries','port','trans','reg','host','stay','phone','group','goods','cond','notes','by'];
+ dl('bcd-passes-'+today()+'.csv',[cols.concat(['status','inside','entries used']).map(q).join(',')].concat(PASSES.map(p=>cols.map(k=>q(p[k])).concat([q(pstat(p).v),q(inside(p)?'Yes':'No'),q(entriesN(p))]).join(','))))}
+
+/* ---- navigation + click handling ---- */
+function tab(n){['verify','pass','dir','log'].forEach(t=>{$('#v_'+t).hidden=t!==n;$('#n_'+t).classList.toggle('on',t===n)});if(n==='dir')renderDir();if(n==='pass')renderPasses();if(n==='log')renderLog()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b){if(e.target.id==='ov')closeM();return}
+ const a=b.dataset.act,u=b.dataset.u;if(b.tagName==='A')e.preventDefault();
+ if(a==='tab')tab(b.dataset.v);
+ else if(a==='mclose')closeM();
+ else if(a==='pnew')pform('');
+ else if(a==='pedit')pform(u);
+ else if(a==='psave')savePass();
+ else if(a==='pview')viewPass(u);
+ else if(a==='pentry')passAct('entry',u);else if(a==='pexit')passAct('exit',u);
+ else if(a==='pextend')passAct('extend',u);else if(a==='pnote')passAct('note',u);
+ else if(a==='prevoke')passAct('revoke',u);else if(a==='preinstate')passAct('reinstate',u);else if(a==='pprint')passAct('print',u);
+ else if(a==='pcsv')passCsv();
+ else if(a==='cit')viewCit(u);
+ else if(a==='copy'){const v=b.dataset.v;(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>toast('Copied '+v)).catch(()=>prompt('Copy this ID code',v))}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
 
 /* ---- settings / sign-in ---- */
-function openSetup(){$('#s_err').textContent='';if(CFG){$('#s_off').value=CFG.off||'';$('#s_o').value=CFG.o;$('#s_r').value=CFG.r}$('#s_t').value='';$('#s_p').value='';$('#setup').classList.add('on')}
+function openSetup(){$('#s_err').textContent='';if(CFG){$('#s_off').value=CFG.off||'';$('#s_o').value=CFG.o;$('#s_r').value=CFG.r;if(CFG.d)$('#s_dr').value=CFG.d.r}['#s_t','#s_p','#s_dt','#s_dp'].forEach(i=>$(i).value='');$('#setup').classList.add('on')}
 $('#bSet').onclick=openSetup;
-$('#bRefresh').onclick=async()=>{if(!CFG){openSetup();return}chip('Refreshing…','#d98a00');await pull(true);toast('Registry refreshed')};
+$('#bRefresh').onclick=async()=>{if(!CFG){openSetup();return}chip('Refreshing…','#d98a00');await pull(true);if(PS())await pPull();toast('Refreshed')};
 $('#s_x').onclick=()=>{if(CFG)$('#setup').classList.remove('on')};
-$('#s_out').onclick=()=>{CFG=null;db=[];ann=[];LK={on:false};loaded=false;etag=null;clearInterval(pollT);try{localStorage.removeItem('bcd.cfg')}catch(e){}chip('Not connected');renderAll();$('#res').innerHTML='<div class="vd nf" style="border-radius:12px;opacity:.6">READY TO SCAN</div>';$('#s_err').textContent='Signed out. Registry data cleared from this page.'};
+$('#s_out').onclick=()=>{CFG=null;db=[];ann=[];LK={on:false};loaded=false;etag=null;clearInterval(pollT);try{localStorage.removeItem('bcd.cfg')}catch(e){}chip('Not connected');renderAll();showRes('<div class="vd nf" style="border-radius:12px;opacity:.6">READY TO SCAN</div>');$('#s_err').textContent='Signed out. Registry data cleared from this page (passes saved on this device are kept).'};
 $('#s_go').onclick=async()=>{
- const off=$('#s_off').value.trim(),o=$('#s_o').value.trim(),r=$('#s_r').value.trim(),t=$('#s_t').value.trim()||(CFG&&CFG.o===o&&CFG.r===r?CFG.t:''),p=$('#s_p').value||(CFG&&CFG.o===o&&CFG.r===r?CFG.p:''),e=$('#s_err');
- if(!off||!o||!r||!p){e.textContent='Enter your name, the GitHub account, the repository and the passphrase.';return}
+ const same=CFG&&CFG.o===$('#s_o').value.trim()&&CFG.r===$('#s_r').value.trim();
+ const off=$('#s_off').value.trim(),o=$('#s_o').value.trim(),r=$('#s_r').value.trim(),t=$('#s_t').value.trim()||(same?CFG.t:''),p=$('#s_p').value||(same?CFG.p:''),e=$('#s_err');
+ const dr=$('#s_dr').value.trim(),oldd=CFG&&CFG.d&&CFG.d.r===dr?CFG.d:null,dt=$('#s_dt').value.trim()||(oldd?oldd.t:''),dp=$('#s_dp').value||(oldd?oldd.p:'');
+ if(!off||!o||!r||!p){e.textContent='Enter your name, the GitHub account, the registry repository and the registry passphrase.';return}
+ if(dr&&dp&&dp.length<8){e.textContent='The BCD passphrase must be at least 8 characters.';return}
+ if(dr&&dp&&dp===p){e.textContent='Use a different passphrase for the BCD pass database than for the registry.';return}
  if(!window.crypto||!crypto.subtle){e.textContent='This page must be opened over https.';return}
- if(/^(ghp_|gho_)/.test(t)){e.textContent='That looks like a classic token. Please use a fine-grained read-only token.';return}
- e.textContent='Connecting…';const old=CFG;CFG={off,o,r,t,p};etag=null;
+ if(/^ghp_/.test(t)||/^ghp_/.test(dt)){e.textContent='That looks like a classic token. Please use a fine-grained token limited to one repository.';return}
+ e.textContent='Connecting…';const old=CFG;CFG={off,o,r,t,p,d:dr&&dp?{r:dr,t:dt,p:dp}:null};etag=null;
  const res=await pull(true);
- if(res===true){try{localStorage.setItem('bcd.cfg',JSON.stringify(CFG))}catch(x){}$('#setup').classList.remove('on');clearInterval(pollT);pollT=setInterval(()=>pull(false),30000);toast('Connected — registry loaded')}
- else{CFG=old;e.textContent={notfound:'Registry file not found. Check the account/repo, or add a token if the repo is private.',token:'GitHub rejected the token. Check it is valid and has read access to this repository.',pass:'Wrong passphrase.',off:'Could not reach GitHub. Check your connection.'}[res]||'Could not connect.'}};
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&CFG)pull(false)});
+ if(res===true){try{localStorage.setItem('bcd.cfg',JSON.stringify(CFG))}catch(x){}$('#setup').classList.remove('on');start();toast('Connected — registry loaded')}
+ else{CFG=old;e.textContent={notfound:'Registry file not found. Check the account/repo, or add a token if the repo is private.',token:'GitHub rejected the registry token.',pass:'Wrong registry passphrase.',off:'Could not reach GitHub. Check your connection.'}[res]||'Could not connect.'}};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&CFG){pull(false);if(PS())pPull()}});
 renderAll();
-if(CFG)start();else $('#setup').classList.add('on');
+if(CFG)start();else{$('#setup').classList.add('on');pchip('saved on this device only')}
 </script>
 </body></html>
