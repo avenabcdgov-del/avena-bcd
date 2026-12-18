@@ -115,7 +115,8 @@ body{background:#fff}
 <div id="lvbar"></div>
 <nav>
 <button class="btn on" id="n_verify" data-act="tab" data-v="verify">Verify</button>
-<button class="btn" id="n_scr" data-act="tab" data-v="scr">Screening</button>
+<button class="btn" id="n_scr" data-act="tab" data-v="scr">Pass application</button>
+<button class="btn" id="n_entry" data-act="tab" data-v="entry">Entry check</button>
 <button class="btn" id="n_pass" data-act="tab" data-v="pass">Visitor passes</button>
 <button class="btn" id="n_watch" data-act="tab" data-v="watch">Watchlist</button>
 <button class="btn" id="n_inc" data-act="tab" data-v="inc">Incidents</button>
@@ -139,11 +140,22 @@ body{background:#fff}
 
 <!-- SCREENING -->
 <main id="v_scr" hidden>
-<section class="pnl full"><div class="row" style="margin-bottom:6px"><h2 style="margin:0">Visitor screening</h2><span class="sp"></span><button class="btn sm" data-act="qmanage">Manage questions</button></div>
-<p class="mu" style="margin:0 0 12px">A visitor must pass screening before a visitor pass can be issued. One serious (critical) bad answer, or two minor ones, denies the application. The applicant is also checked against the watchlist and any recent denials.</p>
+<section class="pnl full"><div class="row" style="margin-bottom:6px"><h2 style="margin:0">Step 1 — Apply for a visitor pass</h2><span class="sp"></span><button class="btn sm" data-act="qmanage">Manage questions</button></div>
+<p class="mu" style="margin:0 0 12px">A visitor must pass this screening to get a visitor pass. No document or permit is needed to apply. One serious (critical) bad answer, or two minor ones, denies the application. The applicant is also checked against the watchlist and any recent denials. Once they have the pass, they go through Step 2 (Entry check) at the border.</p>
 <div id="scrform"></div><div id="scrres"></div></section>
 <section class="pnl full"><h2>Recent applications</h2><div class="row" style="margin-bottom:10px"><input type="text" id="aq" placeholder="Search name, document no…" style="max-width:300px"><select id="asf" style="max-width:200px"><option value="">All results</option><option value="approved">Approved</option><option value="denied">Denied</option></select></div>
 <div class="tw"><table><thead><tr><th>Time</th><th>Applicant</th><th>Document</th><th>Result</th><th>Notes</th><th>Officer</th><th></th></tr></thead><tbody id="appb"></tbody></table></div></section>
+</main>
+
+<!-- ENTRY CHECK -->
+<main id="v_entry" hidden>
+<section class="pnl full"><h2>Step 2 — Entry check (arriving with a visitor pass)</h2>
+<p class="mu" style="margin:0 0 12px">Scan the visitor’s pass (or type its number). The pass is checked automatically for forgery, expiry, revocation and the watchlist. If it passes, compare the photo, ask the entry questions and decide. Admitted visitors are recorded as inside Avena on their pass.</p>
+<div class="cam" id="ecam" hidden><video id="evid" muted playsinline></video><div class="rt"></div></div>
+<div class="row" style="margin-bottom:10px"><button class="btn pr" id="eCam">Start camera</button></div>
+<div class="idr"><input type="text" id="ein" placeholder="Pass number (VP-…) or scan the pass QR" autocomplete="off"><button class="btn pr" data-act="eload">Load pass</button></div>
+<div id="eform"></div><div id="eres"></div></section>
+<section class="pnl full"><h2>Recent entry checks</h2><div class="tw"><table><thead><tr><th>Time</th><th>Visitor</th><th>Pass</th><th>Result</th><th>Notes</th><th>Officer</th><th></th></tr></thead><tbody id="entb"></tbody></table></div></section>
 </main>
 
 <!-- PASSES -->
@@ -318,7 +330,7 @@ function putItem(k,item){item.upd=Date.now();const i=S[k].findIndex(x=>x.uid===i
 /* ---- visitor passes ---- */
 const PTYPES=['Tourist','Business','Family visit','Transit','Student','Work','Medical','Diplomatic','Press / media','Other'];
 const TRANS=['On foot','Car','Bus','Train','Boat','Air','Other'];
-const EVN={issued:'Pass issued',edited:'Details edited',entry:'Entry recorded',exit:'Exit recorded',check:'Checked',extended:'Validity extended',revoked:'Revoked',reinstated:'Reinstated',note:'Note'};
+const EVN={issued:'Pass issued',edited:'Details edited',entry:'Entry recorded',exit:'Exit recorded',check:'Checked',extended:'Validity extended',revoked:'Revoked',reinstated:'Reinstated',refused:'Entry refused',note:'Note'};
 const pnum=()=>{let n;do{n='VP-'+new Date().getFullYear()+'-'+String(Math.floor(Math.random()*90000)+10000)}while(S.passes.some(p=>p.num===n));return n};
 const pseal=p=>cy('avena-pass-v1|'+[p.num,String(p.name||'').trim().toUpperCase(),p.dob||'',p.from||''].join('|')).toString(36).toUpperCase().padStart(10,'0').slice(-6);
 const evs=p=>(p.ev||[]).slice().sort((a,b)=>a.t-b.t);
@@ -378,7 +390,7 @@ const FLD=[['name','Visitor full name','text','w'],['dob','Date of birth','date'
 function pform(u,appUid){
  let p=u?S.passes.find(x=>x.uid===u):null,app=null;
  if(!u){if(frozenPass())return;app=S.apps.find(x=>x.uid===appUid);
-  if(!app||app.res!=='approved'){toast('A visitor pass can only be issued after an approved screening');tab('scr');return}
+  if(!app||app.res!=='approved'||app.kind==='entry'){toast('A visitor pass can only be issued after an approved screening');tab('scr');return}
   if(app.passUid){toast('A pass was already issued for this application');return}
   if(Date.now()-app.t>864e5){toast('This screening is more than 24 hours old — please screen the visitor again');return}
   p={name:app.name,dob:app.dob,nat:app.nat,doc:app.doc,docc:app.docc,notes:(app.notes||[]).concat(app.minor?['Screening: '+app.minor+' minor concern']:[]).join(' · ')}}
@@ -423,25 +435,37 @@ const DEFQ=[
  ['q05','Do you understand and respect Avena’s laws and customs?','No','critical'],
  ['q06','Are you aware that July 4th does not exist in Avena’s calendar?','No','minor'],
  ['q07','Will you abide by any restrictions placed on visitors during your stay?','No','critical'],
- ['q08','Do you have a proper identification permit issued by the BCD?','No','critical'],
+ ['q08','Does the person standing here match the photo on the pass?','No','critical'],
  ['q09','Have you ever been refused entry to, or banned from, Avena before?','Yes','minor'],
  ['q10','Do you intend to stay in Avena longer than the dates on your pass?','Yes','critical'],
  ['q11','Do you agree to a search of your belongings if a BCD officer asks?','No','critical'],
  ['q12','Will you work, trade or sell goods in Avena without a permit?','Yes','minor'],
  ['q13','Are you carrying a drone, camera or other recording equipment?','Yes','info'],
  ['q14','Are you carrying cash or goods that must be declared?','Yes','info'],
- ['q15','Is all the information you have given today true and correct?','No','critical']
-].map((q,i)=>({uid:q[0],text:q[1],bad:q[2],sev:q[3],on:true,ord:i+1,upd:0}));
-function allQs(){const m=new Map(DEFQ.map(q=>[q.uid,q]));S.qs.forEach(q=>{const b=m.get(q.uid);if(!b||(q.upd||0)>=(b.upd||0))m.set(q.uid,q)});return [...m.values()].sort((a,b)=>(a.ord||0)-(b.ord||0))}
+ ['q15','Is all the information you have given today true and correct?','No','critical'],
+ ['q16','Is all the information on your pass still correct?','No','critical'],
+ ['q17','Do you understand the conditions and restrictions printed on your pass?','No','critical'],
+ ['q18','Is anyone travelling with you who is not listed on your pass?','Yes','info'],
+ ['q19','Is the reason for your visit different from the purpose on your pass?','Yes','minor'],
+ ['q20','Are you bringing food, plants, animals or other items that must be declared?','Yes','info']
+].map((q,i)=>({uid:q[0],text:q[1],bad:q[2],sev:q[3],stage:['q01','q08','q11','q13','q14','q16','q17','q18','q19','q20'].includes(q[0])?'entry':'apply',on:true,ord:i+1,upd:0}));
+function allQs(stage){const m=new Map(DEFQ.map(q=>[q.uid,q]));S.qs.forEach(q=>{const b=m.get(q.uid);if(!b||(q.upd||0)>=(b.upd||0))m.set(q.uid,{...q,stage:q.stage||(b?b.stage:'apply')})});const a=[...m.values()].sort((x,y)=>(x.ord||0)-(y.ord||0));return stage?a.filter(q=>q.stage===stage):a}
+const qPre=s=>s==='entry'?'e':'a';
+function qBlock(stage){const p=qPre(stage);return allQs(stage).filter(q=>q.on!==false).map(q=>`<div class="qrow"><div><b>${esc(q.text)}</b> ${q.sev==='info'?'<span class="tag g">review</span>':q.sev==='minor'?'<span class="tag w">minor</span>':''}</div><div class="yn"><label><input type="radio" name="${p}q_${esc(q.uid)}" value="Yes"> Yes</label><label><input type="radio" name="${p}q_${esc(q.uid)}" value="No"> No</label></div><input type="text" class="note" id="${p}n_${esc(q.uid)}" placeholder="Explanation / officer note (optional)"></div>`).join('')}
+function collect(stage){const p=qPre(stage),ans=[],reasons=[],notes=[];let crit=0,minor=0,missing=0;
+ allQs(stage).filter(q=>q.on!==false).forEach(q=>{const r=document.querySelector(`input[name="${p}q_${q.uid}"]:checked`),note=(($('#'+p+'n_'+q.uid)||{}).value||'').trim();if(!r){missing++;return}
+  const isBad=q.bad&&r.value===q.bad;ans.push({q:q.text,a:r.value,bad:isBad,sev:q.sev,note});
+  if(isBad){if(q.sev==='critical'){crit++;reasons.push('Critical answer: “'+q.text+'” — '+r.value)}else if(q.sev==='minor'){minor++}else notes.push('Review: “'+q.text+'” — '+r.value+(note?' ('+note+')':''))}});
+ return{ans,reasons,notes,crit,minor,missing}}
 const SEVN={critical:'Critical',minor:'Minor',info:'Officer review'};
 function renderScrForm(){
- $('#scrform').innerHTML=`<div class="fg"><div class="w"><div class="lab">Applicant full name</div><input type="text" id="sc_name"></div><div><div class="lab">Date of birth</div><input type="date" id="sc_dob"></div><div><div class="lab">Nationality</div><input type="text" id="sc_nat"></div><div><div class="lab">Travel document no.</div><input type="text" id="sc_doc"></div><div><div class="lab">Document issued by (country)</div><input type="text" id="sc_docc"></div></div>
+ $('#scrform').innerHTML=`<div class="fg"><div class="w"><div class="lab">Applicant full name</div><input type="text" id="sc_name"></div><div><div class="lab">Date of birth</div><input type="date" id="sc_dob"></div><div><div class="lab">Nationality</div><input type="text" id="sc_nat"></div><div><div class="lab">Home ID / travel document no. (optional)</div><input type="text" id="sc_doc"></div><div><div class="lab">Issued by (country, optional)</div><input type="text" id="sc_docc"></div></div>
 <h2 style="margin:18px 0 10px">Questions</h2>
-${allQs().filter(q=>q.on!==false).map(q=>`<div class="qrow"><div><b>${esc(q.text)}</b> ${q.sev==='info'?'<span class="tag g">review</span>':q.sev==='minor'?'<span class="tag w">minor</span>':''}</div><div class="yn"><label><input type="radio" name="sq_${esc(q.uid)}" value="Yes"> Yes</label><label><input type="radio" name="sq_${esc(q.uid)}" value="No"> No</label></div><input type="text" class="note" id="sn_${esc(q.uid)}" placeholder="Visitor’s explanation / officer note (optional)"></div>`).join('')}
+${qBlock('apply')}
 <div class="er" id="sc_err"></div><div class="row"><button class="btn pr" data-act="sceval">Evaluate application</button><button class="btn" data-act="scnew">Clear form</button></div>`;
  $('#scrres').innerHTML=''}
 function cooldownFor(a){const n=x=>String(x||'').trim().toLowerCase();let hit=null;
- S.apps.forEach(p=>{if(p.res!=='denied'||p.cd)return;if(Date.now()-p.t>COOLDOWN_DAYS*864e5)return;
+ S.apps.forEach(p=>{if(p.res!=='denied'||p.cd||p.kind==='entry')return;if(Date.now()-p.t>COOLDOWN_DAYS*864e5)return;
   if((a.doc&&p.doc&&n(a.doc)===n(p.doc))||(n(a.name)&&n(a.name)===n(p.name)&&a.dob&&a.dob===p.dob)){if(!hit||p.t>hit.t)hit=p}});
  return hit?{date:new Date(hit.t).toISOString().slice(0,10),until:new Date(hit.t+COOLDOWN_DAYS*864e5).toISOString().slice(0,10)}:null}
 function evaluate(){
@@ -450,14 +474,10 @@ function evaluate(){
  const a={name:g('name'),dob:g('dob'),nat:g('nat'),doc:g('doc'),docc:g('docc')};
  if(!a.name){er.textContent='Enter the applicant’s full name.';return}
  if(!okDate(a.dob)||a.dob>today()){er.textContent='Enter a valid date of birth.';return}
- if(!a.doc){er.textContent='Enter the travel document number.';return}
  const reasons=[],notes=[];let crit=0,minor=0,blocked=false,cd=false;
  watchHits(a.name,a.dob,a.doc).forEach(w=>{if(w.lvl==='Ban'){blocked=true;reasons.push('On the BCD watchlist (ban): '+w.reason)}else notes.push('Watchlist alert: '+w.reason)});
  const c=cooldownFor(a);if(c){blocked=true;cd=true;reasons.push('A previous application was denied on '+fmt(c.date)+'. Re-applying is blocked until '+fmt(c.until)+'.')}
- const ans=[];let missing=0;
- allQs().filter(q=>q.on!==false).forEach(q=>{const r=document.querySelector(`input[name="sq_${q.uid}"]:checked`),note=($('#sn_'+q.uid)||{}).value||'';if(!r){missing++;return}
-  const isBad=q.bad&&r.value===q.bad;ans.push({q:q.text,a:r.value,bad:isBad,sev:q.sev,note:note.trim()});
-  if(isBad){if(q.sev==='critical'){crit++;reasons.push('Critical answer: “'+q.text+'” — '+r.value)}else if(q.sev==='minor'){minor++}else notes.push('Review: “'+q.text+'” — '+r.value+(note.trim()?' ('+note.trim()+')':''))}});
+ const cl=collect('apply'),ans=cl.ans,missing=cl.missing;crit+=cl.crit;minor+=cl.minor;reasons.push(...cl.reasons);notes.push(...cl.notes);
  if(!blocked&&missing){er.textContent='Answer every question ('+missing+' left).';return}
  if(minor>=MINOR_LIMIT)reasons.push(minor+' minor concerns (limit is '+(MINOR_LIMIT-1)+')');
  const denied=blocked||crit>0||minor>=MINOR_LIMIT;
@@ -471,11 +491,11 @@ ${app.reasons.length?'<ul>'+app.reasons.map(r=>`<li>${esc(r)}</li>`).join('')+'<
 ${app.res==='denied'?'<p class="mu" style="margin:10px 0 0">The visitor is blocked from getting a pass. They cannot re-apply for '+COOLDOWN_DAYS+' days.</p>':'<p class="mu" style="margin:10px 0 0">This approval is valid for 24 hours.</p>'}</div>`;
  $('#scrres').scrollIntoView({behavior:'smooth',block:'nearest'})}
 function renderApps(){const q=$('#aq').value.toLowerCase(),sf=$('#asf').value;
- const rows=S.apps.filter(a=>(!sf||a.res===sf)&&[a.name,a.doc].join(' ').toLowerCase().includes(q)).sort((a,b)=>b.t-a.t).slice(0,150);
+ const rows=S.apps.filter(a=>a.kind!=='entry'&&(!sf||a.res===sf)&&[a.name,a.doc].join(' ').toLowerCase().includes(q)).sort((a,b)=>b.t-a.t).slice(0,150);
  $('#appb').innerHTML=rows.length?rows.map(a=>`<tr><td>${when(a.t)}</td><td><b>${esc(a.name)}</b></td><td class="mono">${esc(a.doc)}</td><td><span class="tag ${a.res==='approved'?'':'x'}">${a.res.toUpperCase()}</span>${a.passUid?' <span class="tag b">PASS ISSUED</span>':''}</td><td style="white-space:normal;max-width:340px">${esc((a.reasons||[]).concat(a.notes||[]).join(' · '))||'—'}</td><td>${esc(a.by)||'—'}</td><td><button class="btn sm pr" data-act="appview" data-u="${esc(a.uid)}">View</button></td></tr>`).join(''):'<tr><td colspan="7" class="mu">No applications yet.</td></tr>'}
 $('#aq').oninput=renderApps;$('#asf').onchange=renderApps;
 function viewApp(u){const a=S.apps.find(x=>x.uid===u);if(!a)return;
- openM(`<h2 style="margin:0 0 10px;letter-spacing:2px">APPLICATION · ${esc(a.name)}</h2><span class="tag ${a.res==='approved'?'':'x'}">${a.res.toUpperCase()}</span> <span class="mu">${when(a.t)} · ${esc(a.by)}</span>
+ openM(`<h2 style="margin:0 0 10px;letter-spacing:2px">${a.kind==='entry'?'ENTRY CHECK':'APPLICATION'} · ${esc(a.name)}</h2><span class="tag ${a.res==='approved'?'':'x'}">${a.res.toUpperCase()}</span> <span class="mu">${when(a.t)} · ${esc(a.by)}</span>
 <div class="rg" style="margin:12px 0">${R('Date of birth',fmt(a.dob))}${R('Nationality',a.nat)}${R('Travel document no.',a.doc)}${R('Issued by',a.docc)}</div>
 ${(a.reasons||[]).length?`<div class="an x"><b>Reasons</b><div class="b">${esc(a.reasons.join('\n'))}</div></div>`:''}${(a.notes||[]).length?`<div class="an w"><b>Notes</b><div class="b">${esc(a.notes.join('\n'))}</div></div>`:''}
 <div class="lab" style="margin-top:12px">Answers</div>${(a.ans||[]).map(x=>`<div class="qrow ${x.bad?'bad':''}"><b>${esc(x.q)}</b><div>${esc(x.a)}${x.bad?' <span class="tag x">'+(x.sev==='critical'?'CRITICAL':x.sev==='minor'?'MINOR':'REVIEW')+'</span>':''}</div>${x.note?`<div class="mu">${esc(x.note)}</div>`:''}</div>`).join('')||'<div class="mu">No answers recorded.</div>'}
@@ -483,11 +503,11 @@ ${(a.reasons||[]).length?`<div class="an x"><b>Reasons</b><div class="b">${esc(a
 function manageQs(){const qs=allQs();
  openM(`<h2 style="margin:0 0 6px;letter-spacing:2px">SCREENING QUESTIONS</h2><p class="mu">“Bad answer” is the answer that counts against the visitor. Critical = deny on one. Minor = deny at ${MINOR_LIMIT}. Officer review = just shows a note. Untick “Use” to stop asking a question.</p>
 <div id="qm">${qs.map(q=>qRow(q)).join('')}</div><div class="row" style="margin:10px 0"><button class="btn" data-act="qadd">+ Add question</button></div><div class="row"><button class="btn gn" data-act="qsave">Save questions</button><button class="btn" data-act="mclose">Cancel</button></div>`)}
-const qRow=q=>`<div class="qrow" data-qu="${esc(q.uid)}"><input type="text" class="qt" value="${esc(q.text)}" placeholder="Question text"><div class="row" style="margin-top:6px"><label class="mu">Bad answer <select class="qb" style="width:auto"><option ${q.bad==='Yes'?'selected':''}>Yes</option><option ${q.bad==='No'?'selected':''}>No</option></select></label><label class="mu">Severity <select class="qs" style="width:auto"><option value="critical" ${q.sev==='critical'?'selected':''}>Critical</option><option value="minor" ${q.sev==='minor'?'selected':''}>Minor</option><option value="info" ${q.sev==='info'?'selected':''}>Officer review</option></select></label><label><input type="checkbox" class="qo" ${q.on!==false?'checked':''}> Use</label></div></div>`;
+const qRow=q=>`<div class="qrow" data-qu="${esc(q.uid)}"><input type="text" class="qt" value="${esc(q.text)}" placeholder="Question text"><div class="row" style="margin-top:6px"><label class="mu">Bad answer <select class="qb" style="width:auto"><option ${q.bad==='Yes'?'selected':''}>Yes</option><option ${q.bad==='No'?'selected':''}>No</option></select></label><label class="mu">Severity <select class="qs" style="width:auto"><option value="critical" ${q.sev==='critical'?'selected':''}>Critical</option><option value="minor" ${q.sev==='minor'?'selected':''}>Minor</option><option value="info" ${q.sev==='info'?'selected':''}>Officer review</option></select></label><label class="mu">Asked at <select class="qg" style="width:auto"><option value="apply" ${(q.stage||'apply')==='apply'?'selected':''}>Pass application</option><option value="entry" ${q.stage==='entry'?'selected':''}>Entry check</option></select></label><label><input type="checkbox" class="qo" ${q.on!==false?'checked':''}> Use</label></div></div>`;
 function saveQs(){const rows=[...document.querySelectorAll('#qm .qrow')];const cur=new Map(allQs().map(q=>[q.uid,q]));let ord=0,n=0;
  rows.forEach(r=>{ord++;const u=r.dataset.qu,text=r.querySelector('.qt').value.trim();if(!text&&!cur.has(u))return;
-  const q={uid:u,text:text||(cur.get(u)||{}).text,bad:r.querySelector('.qb').value,sev:r.querySelector('.qs').value,on:r.querySelector('.qo').checked,ord};
-  const b=cur.get(u);if(!b||b.text!==q.text||b.bad!==q.bad||b.sev!==q.sev||(b.on!==false)!==q.on||b.ord!==q.ord){S.qs=S.qs.filter(x=>x.uid!==u);S.qs.push({...q,upd:Date.now()});n++}});
+  const q={uid:u,text:text||(cur.get(u)||{}).text,bad:r.querySelector('.qb').value,sev:r.querySelector('.qs').value,stage:r.querySelector('.qg').value,on:r.querySelector('.qo').checked,ord};
+  const b=cur.get(u);if(!b||b.text!==q.text||b.bad!==q.bad||b.sev!==q.sev||b.stage!==q.stage||(b.on!==false)!==q.on||b.ord!==q.ord){S.qs=S.qs.filter(x=>x.uid!==u);S.qs.push({...q,upd:Date.now()});n++}});
  saveAll();schedulePush();closeM();renderScrForm();toast(n?'Questions saved':'No changes')}
 
 /* ---- watchlist ---- */
@@ -532,7 +552,7 @@ function viewCit(u){if(lvl()>=2){toast('Records sealed');return}const c=db.find(
 <div class="row" style="margin-top:16px"><button class="btn" data-act="copy" data-v="${esc(c.id)}">Copy ID code</button><button class="btn" data-act="mclose">Close</button></div>`)}
 
 /* ---- rendering ---- */
-function renderAll(){renderLock();renderAnn();renderStats();renderAlerts();renderLog();renderDir();renderPasses();renderApps();renderWatch();renderInc()}
+function renderAll(){renderLock();renderAnn();renderStats();renderAlerts();renderLog();renderDir();renderPasses();renderApps();renderEntries();renderWatch();renderInc()}
 function renderLock(){const n=lvl(),b=$('#lvbar'),L=$('#lock');
  b.className=n===1||n===2?'on l'+n:'';
  if(n===1||n===2)b.textContent='⚠ Level '+n+(n===1?' · Issuing freeze — new passes, screenings and extensions are paused; checks work normally':' · Records sealed — only name, photo and verdict are shown')+' · initiated by '+(LK.by||'authorized personnel');
