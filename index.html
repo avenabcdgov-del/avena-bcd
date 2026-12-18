@@ -31,6 +31,7 @@ main{max-width:1200px;margin:auto;padding:16px 20px 20px;display:grid;gap:18px;g
 .full{grid-column:1/-1}
 .lab{font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--mu);margin-bottom:3px}
 input[type=text],input[type=password],input[type=date],input[type=number],select,textarea{width:100%;background:var(--in);border:1px solid var(--ln);border-radius:7px;padding:9px 11px}
+textarea{resize:vertical}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--bl);outline-offset:-1px}
 .mono{font-family:'IBM Plex Mono',monospace}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
@@ -43,24 +44,25 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--bl);outline-offs
 .vd{padding:16px;border-radius:12px 12px 0 0;font:700 40px/1 'Barlow Semi Condensed',sans-serif;letter-spacing:6px;text-align:center}
 .vd.ok{background:var(--gn)}.vd.wn{background:var(--am)}.vd.bad{background:var(--rd)}.vd.nf{background:#5b6573}
 .vd.f{animation:vdf .55s steps(2) 4}@keyframes vdf{50%{background:#5e0b14}}
-.ckw{background:#7a1019;padding:9px 16px;font-size:15px}.ckw.n{background:#1b2634;color:var(--mu);font-size:13px}
+.ckw{background:#7a1019;padding:9px 16px;font-size:15px}.ckw.n{background:#1b2634;color:var(--mu);font-size:13px}.ckw.a{background:#5a3d00}
 .ckc{display:flex;gap:16px;padding:16px;background:#121b27;border-radius:0 0 12px 12px}
 .ckc img,.np{width:104px;height:134px;object-fit:cover;border-radius:6px;background:var(--in);display:grid;place-items:center;color:var(--mu);flex:none;font-size:13px;text-align:center}
 .ckc h2{margin:0 0 2px;font-size:26px;text-transform:uppercase;letter-spacing:1px;color:var(--ink)}
 .kv{margin-top:7px;font-size:16px}.kv i{display:block;font:normal 600 11px 'Barlow Semi Condensed',sans-serif;letter-spacing:2px;text-transform:uppercase;color:var(--mu)}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}.st{background:var(--in);border:1px solid var(--ln);border-radius:10px;padding:12px;color:var(--mu);font-size:13px;letter-spacing:1px}.st b{display:block;font-size:30px;color:var(--ink);line-height:1.1}
 table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--ln);white-space:nowrap}th{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--mu)}.tw{overflow-x:auto}
-.tag{padding:2px 9px;border-radius:99px;font-size:12px;font-weight:700;letter-spacing:1px;color:#fff;background:var(--gn)}.tag.x{background:var(--rd)}.tag.w{background:var(--am)}.tag.b{background:var(--bl)}
-.an{border:1px solid var(--ln);border-left:5px solid var(--bl);border-radius:8px;padding:10px 12px;margin-bottom:8px;background:var(--in)}.an.notice{border-left-color:var(--am)}.an.urgent{border-left-color:var(--rd)}
+.tag{padding:2px 9px;border-radius:99px;font-size:12px;font-weight:700;letter-spacing:1px;color:#fff;background:var(--gn)}.tag.x{background:var(--rd)}.tag.w{background:var(--am)}.tag.b{background:var(--bl)}.tag.g{background:#5b6573}
+.an{border:1px solid var(--ln);border-left:5px solid var(--bl);border-radius:8px;padding:10px 12px;margin-bottom:8px;background:var(--in)}.an.notice,.an.w{border-left-color:var(--am)}.an.urgent,.an.x{border-left-color:var(--rd)}
 .an .t{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.an .b{margin-top:6px;white-space:pre-wrap;overflow-wrap:anywhere}
-.mu{color:var(--mu);font-size:13px}.er{color:#ff8a8a;min-height:20px;font-size:14px}.wn{color:#f2b24c;font-size:13px}
+.mu{color:var(--mu);font-size:13px}.er{color:#ff8a8a;min-height:20px;font-size:14px}.wn{color:#f2b24c;font-size:13px}.ok{color:#5be08f}
 #lvbar{display:none;padding:9px 20px;font:700 14px 'Barlow Semi Condensed',sans-serif;letter-spacing:2px;text-transform:uppercase;color:#1a1000;background:#ffb020}#lvbar.on{display:block}#lvbar.l2{background:#ff7a1a}
 #lock{position:fixed;inset:0;z-index:80;background:radial-gradient(ellipse at center,#3a0a10 0,#0a0306 70%);display:none;place-items:center;text-align:center;padding:30px}#lock.on{display:grid}
 #lock h1{font:700 clamp(34px,7vw,66px)/1 'Barlow Semi Condensed',sans-serif;letter-spacing:.14em;margin:12px 0;color:#ff2a3d;text-shadow:0 0 22px #ff2a3d}
 #lock svg{width:80px;height:53px;border-radius:3px}#lock p{max-width:520px;opacity:.85;margin:6px auto}
 #setup{position:fixed;inset:0;z-index:70;background:#070b11;display:none;place-items:center;padding:16px;overflow:auto}#setup.on{display:grid}
-.lg{background:var(--pn);border-radius:12px;padding:24px;max-width:460px;width:100%;border-top:5px solid var(--bl);display:grid;gap:12px;margin:auto}.lg h2{margin:0;font-size:22px;letter-spacing:3px}.lg svg{width:70px;height:46px;border-radius:3px}
+.lg{background:var(--pn);border-radius:12px;padding:24px;max-width:480px;width:100%;border-top:5px solid var(--bl);display:grid;gap:12px;margin:auto}.lg h2{margin:0;font-size:22px;letter-spacing:3px}.lg>svg{width:70px;height:46px;border-radius:3px}
 .lg h3{margin:6px 0 0;font-size:13px;letter-spacing:3px;text-transform:uppercase;color:var(--mu)}
+.lg .box{border:1px solid var(--ln);border-radius:10px;padding:12px;background:var(--in);display:grid;gap:10px}
 #ov{position:fixed;inset:0;background:#000b;z-index:60;display:none;place-items:start center;padding:16px;overflow:auto}#ov.on{display:grid}
 #mb{background:var(--pn);border-radius:12px;border-top:5px solid var(--bl);max-width:860px;width:100%;padding:20px;margin:auto}
 .rh{display:flex;gap:18px;align-items:center;margin-bottom:14px;flex-wrap:wrap}.rh img,.rh .np{width:96px;height:123px}.rh h2{margin:0 0 4px;font-size:26px;letter-spacing:1px;text-transform:uppercase}
@@ -69,6 +71,12 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px;bord
 .fg{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fg .w{grid-column:1/-1}@media(max-width:600px){.fg{grid-template-columns:1fr}}
 .tl{border-left:2px solid var(--ln);margin:6px 0 0 6px;padding-left:14px}.tl div{margin-bottom:8px}.tl small{color:var(--mu)}
 .thumb{width:84px;height:108px;border:1px dashed var(--mu);border-radius:6px;background:var(--in) center/cover;display:grid;place-items:center;color:var(--mu);font-size:12px;text-align:center}
+.qrow{border:1px solid var(--ln);border-radius:8px;padding:10px 12px;margin-bottom:8px;background:var(--in)}
+.qrow.bad{border-color:var(--rd)}.qrow .yn{display:flex;gap:18px;margin:6px 0}.qrow label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.qrow input[type=radio],.qrow input[type=checkbox]{width:auto}
+.dec{border-radius:12px;padding:16px;margin-top:14px;border:2px solid var(--ln)}.dec.ok{border-color:var(--gn);background:#0f2a1b}.dec.x{border-color:var(--rd);background:#2a1014}
+.dec h3{margin:0 0 6px;font:700 30px 'Barlow Semi Condensed',sans-serif;letter-spacing:5px}
+.setqr{width:min(320px,100%);aspect-ratio:1;background:#fff;padding:12px;border-radius:8px;margin:auto}.setqr svg{width:100%;height:100%;display:block}
 #toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0));transform:translate(-50%,30px);background:#1b2634;border:1px solid var(--ln);padding:10px 18px;border-radius:8px;opacity:0;transition:.3s;pointer-events:none;z-index:99}#toast.on{opacity:1;transform:translate(-50%,0)}
 /* visitor pass card: 856x540 design px (85.6x54 mm at 10px/mm) */
 .pcard{position:relative;width:856px;height:540px;border-radius:32px;overflow:hidden;color:#14202e;font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;background:linear-gradient(135deg,#fbfaf5,#e9efe9 55%,#e1e8f3);text-align:left;box-shadow:0 12px 30px #0006}
@@ -105,7 +113,14 @@ body{background:#fff}
 
 <header><div class="hw"><svg><use href="#flag"/></svg><div><h1>BORDER CONTROL DEPARTMENT</h1><p>Government of Avena · BCD · Authorized officers only</p></div><span class="sp"></span><span class="chip" id="chip">Not connected</span><button class="btn" id="bRefresh">↻ Refresh</button><button class="btn" id="bSet">Settings</button></div></header>
 <div id="lvbar"></div>
-<nav><button class="btn on" id="n_verify" data-act="tab" data-v="verify">Verify</button><button class="btn" id="n_pass" data-act="tab" data-v="pass">Visitor passes</button><button class="btn" id="n_dir" data-act="tab" data-v="dir">Citizen ID codes</button><button class="btn" id="n_log" data-act="tab" data-v="log">Activity log</button></nav>
+<nav>
+<button class="btn on" id="n_verify" data-act="tab" data-v="verify">Verify</button>
+<button class="btn" id="n_scr" data-act="tab" data-v="scr">Screening</button>
+<button class="btn" id="n_pass" data-act="tab" data-v="pass">Visitor passes</button>
+<button class="btn" id="n_watch" data-act="tab" data-v="watch">Watchlist</button>
+<button class="btn" id="n_inc" data-act="tab" data-v="inc">Incidents</button>
+<button class="btn" id="n_dir" data-act="tab" data-v="dir">Citizen ID codes</button>
+<button class="btn" id="n_log" data-act="tab" data-v="log">Activity log</button></nav>
 
 <!-- VERIFY -->
 <main id="v_verify">
@@ -118,15 +133,37 @@ body{background:#fff}
 <p class="mu" style="margin:10px 0 0">Scanning the QR on an ID card or visitor pass also checks its security seal and flags forged or altered documents. Typing a code only checks the record.</p>
 </section>
 <section class="pnl"><h2>Result</h2><div id="res"><div class="vd nf" style="border-radius:12px;opacity:.6">READY TO SCAN</div></div></section>
-<section class="pnl"><h2>Government notices</h2><div id="anns"><div class="mu">No active announcements.</div></div></section>
-<section class="pnl"><h2>Overview</h2><div class="stats" id="stats"></div></section>
+<section class="pnl"><h2>Alerts</h2><div id="alerts"></div></section>
+<section class="pnl"><h2>Overview</h2><div class="stats" id="stats"></div><h2 style="margin-top:18px">Government notices</h2><div id="anns"><div class="mu">No active announcements.</div></div></section>
+</main>
+
+<!-- SCREENING -->
+<main id="v_scr" hidden>
+<section class="pnl full"><div class="row" style="margin-bottom:6px"><h2 style="margin:0">Visitor screening</h2><span class="sp"></span><button class="btn sm" data-act="qmanage">Manage questions</button></div>
+<p class="mu" style="margin:0 0 12px">A visitor must pass screening before a visitor pass can be issued. One serious (critical) bad answer, or two minor ones, denies the application. The applicant is also checked against the watchlist and any recent denials.</p>
+<div id="scrform"></div><div id="scrres"></div></section>
+<section class="pnl full"><h2>Recent applications</h2><div class="row" style="margin-bottom:10px"><input type="text" id="aq" placeholder="Search name, document no…" style="max-width:300px"><select id="asf" style="max-width:200px"><option value="">All results</option><option value="approved">Approved</option><option value="denied">Denied</option></select></div>
+<div class="tw"><table><thead><tr><th>Time</th><th>Applicant</th><th>Document</th><th>Result</th><th>Notes</th><th>Officer</th><th></th></tr></thead><tbody id="appb"></tbody></table></div></section>
 </main>
 
 <!-- PASSES -->
 <main id="v_pass" hidden>
 <section class="pnl full"><div class="row" style="margin-bottom:12px"><h2 style="margin:0">Visitor passes</h2><span class="sp"></span><span class="mu" id="pchip"></span><button class="btn gn" data-act="pnew">+ New visitor pass</button><button class="btn sm" data-act="pcsv">Export CSV</button></div>
-<div class="row" style="margin-bottom:10px"><input type="text" id="pq" placeholder="Search name, pass number, document, host ID…" style="max-width:340px"><select id="psf" style="max-width:240px"><option value="">Show: All passes</option><option value="VALID">Valid</option><option value="inside">Currently inside Avena</option><option value="EXPIRED">Expired</option><option value="USED">Used</option><option value="REVOKED">Revoked</option></select></div>
+<div class="row" style="margin-bottom:10px"><input type="text" id="pq" placeholder="Search name, pass number, document, host ID…" style="max-width:340px"><select id="psf" style="max-width:240px"><option value="">Show: All passes</option><option value="VALID">Valid</option><option value="inside">Currently inside Avena</option><option value="overstay">Overstaying</option><option value="EXPIRED">Expired</option><option value="USED">Used</option><option value="REVOKED">Revoked</option></select></div>
 <div class="tw"><table><thead><tr><th>Pass no.</th><th>Visitor</th><th>Type</th><th>Purpose</th><th>Valid until</th><th>Status</th><th>Inside</th><th></th></tr></thead><tbody id="pb"></tbody></table></div></section>
+</main>
+
+<!-- WATCHLIST -->
+<main id="v_watch" hidden>
+<section class="pnl full"><div class="row" style="margin-bottom:12px"><h2 style="margin:0">Watchlist</h2><span class="sp"></span><button class="btn gn" data-act="wnew">+ Add to watchlist</button></div>
+<p class="mu" style="margin:0 0 12px">“Ban” stops a person from getting a pass. “Alert” shows a warning to officers but does not block.</p>
+<div class="tw"><table><thead><tr><th>Name</th><th>Date of birth</th><th>Document no.</th><th>Level</th><th>Reason</th><th>Until</th><th>Added by</th><th>Status</th><th></th></tr></thead><tbody id="wb"></tbody></table></div></section>
+</main>
+
+<!-- INCIDENTS -->
+<main id="v_inc" hidden>
+<section class="pnl full"><div class="row" style="margin-bottom:12px"><h2 style="margin:0">Incident reports</h2><span class="sp"></span><select id="isf" style="max-width:180px"><option value="Open">Open</option><option value="Resolved">Resolved</option><option value="">All</option></select><button class="btn gn" data-act="inew">+ New incident</button></div>
+<div class="tw"><table><thead><tr><th>Time</th><th>Type</th><th>Severity</th><th>Subject</th><th>Reference</th><th>Status</th><th>Officer</th><th></th></tr></thead><tbody id="ib"></tbody></table></div></section>
 </main>
 
 <!-- CITIZEN IDS -->
@@ -139,28 +176,41 @@ body{background:#fff}
 
 <!-- LOG -->
 <main id="v_log" hidden>
-<section class="pnl full"><div class="row" style="margin-bottom:10px"><h2 style="margin:0">Visitor pass activity (shared)</h2><span class="sp"></span></div>
+<section class="pnl full"><div class="row" style="margin-bottom:10px"><h2 style="margin:0">Visitor pass activity (shared)</h2></div>
 <div class="tw"><table><thead><tr><th>Time</th><th>Pass</th><th>Visitor</th><th>Event</th><th>Detail</th><th>Officer</th></tr></thead><tbody id="plg"></tbody></table></div></section>
 <section class="pnl full"><div class="row" style="margin-bottom:10px"><h2 style="margin:0">Checks on this device</h2><span class="sp"></span><button class="btn sm" id="bCsv">Export CSV</button><button class="btn sm dg" id="bClr">Clear log</button></div>
 <div class="tw"><table><thead><tr><th>Time</th><th>Crossing</th><th>Code</th><th>Name</th><th>Result</th><th>Officer</th></tr></thead><tbody id="lg"></tbody></table></div>
-<p class="mu" style="margin:10px 0 0">This site never changes citizen records. Visitor passes are stored in their own encrypted database.</p></section>
+<p class="mu" style="margin:10px 0 0">This site never changes citizen records. Passes, screenings, the watchlist and incidents are stored in their own encrypted database.</p></section>
 </main>
 
 <div id="lock"><div><svg><use href="#flag"/></svg><div class="mu" style="letter-spacing:4px;text-transform:uppercase">Government of Avena · Border Control Department</div><h1>LOCKDOWN IN EFFECT</h1><p>All identification services are suspended. Do not process crossings until the lockdown is lifted by the National Identification Office.</p><p>Initiated by <b id="lkBy"></b> · <span id="lkSince"></span></p><div class="mono" id="lkTimer" style="font-size:28px;color:#ff2a3d">00:00:00</div></div></div>
 
 <div id="setup"><div class="lg"><svg><use href="#flag"/></svg><h2>BCD OFFICER SIGN-IN</h2>
+<div class="box"><h3 style="margin:0">Quick setup</h3>
+<div class="mu">Scan a setup QR code or paste a setup code from an officer who is already signed in. You need the setup PIN they give you.</div>
+<div class="row"><button class="btn pr" id="q_scan">📷 Scan setup QR</button><label class="btn" style="cursor:pointer">From image<input type="file" id="q_img" accept="image/*" hidden></label></div>
+<video id="q_sv" hidden muted playsinline style="width:100%;max-height:260px;object-fit:cover;border-radius:8px;background:#000"></video>
+<textarea id="q_paste" rows="2" placeholder="…or paste the setup code or link here" style="font:12px monospace"></textarea>
+<input type="password" id="q_pin" placeholder="Setup PIN" autocomplete="off">
+<div class="row"><button class="btn gn" id="q_apply">Fill in from setup code</button></div><div class="er" id="q_msg"></div></div>
 <div><div class="lab">Officer name / badge</div><input type="text" id="s_off" autocomplete="off"></div>
 <h3>National registry (read-only)</h3>
 <div><div class="lab">GitHub account</div><input type="text" id="s_o" autocomplete="off" value="avenabcdgov-del"></div>
 <div><div class="lab">Registry repository</div><input type="text" id="s_r" autocomplete="off" value="avena-id"></div>
 <div><div class="lab">Read-only token (empty if repo is public)</div><input type="password" id="s_t" autocomplete="off"></div>
 <div><div class="lab">Registry passphrase</div><input type="password" id="s_p" autocomplete="off"></div>
-<h3>Visitor pass database (same account)</h3>
-<div class="mu">Passes are saved encrypted in a separate repository so they are shared between officers. Leave blank to keep passes on this device only.</div>
-<div><div class="lab">Pass repository</div><input type="text" id="s_dr" autocomplete="off" value="avena-bcd-data"></div>
-<div><div class="lab">Token that can write to the pass repository only</div><input type="password" id="s_dt" autocomplete="off"></div>
+<h3>BCD database (passes, screening, watchlist, incidents)</h3>
+<div class="mu">Saved encrypted in a separate repository so every officer shares it. Leave blank to keep everything on this device only.</div>
+<div><div class="lab">BCD repository</div><input type="text" id="s_dr" autocomplete="off" value="avena-bcd-data"></div>
+<div><div class="lab">Token that can write to the BCD repository only</div><input type="password" id="s_dt" autocomplete="off"></div>
 <div><div class="lab">BCD passphrase (different from the registry one)</div><input type="password" id="s_dp" autocomplete="off"></div>
-<div class="row"><button class="btn pr" id="s_go">Connect</button><button class="btn" id="s_x">Cancel</button><button class="btn dg" id="s_out">Sign out</button></div><div class="er" id="s_err"></div></div></div>
+<div class="row"><button class="btn pr" id="s_go">Connect</button><button class="btn" id="s_x">Cancel</button><button class="btn dg" id="s_out">Sign out</button></div><div class="er" id="s_err"></div>
+<div class="box" id="g_box" hidden><h3 style="margin:0">Set up another device</h3>
+<div class="mu">Creates a QR code and a code to paste that fill in the sign-in details on a new device. It is locked with a PIN you choose. Give the PIN to the officer in person or by a different channel — never post the code or PIN publicly.</div>
+<input type="password" id="g_pin" placeholder="Choose a setup PIN (6+ characters)" autocomplete="off">
+<div class="row"><button class="btn pr" id="g_go">Create setup code</button></div><div class="er" id="g_err"></div>
+<div id="g_out" hidden><div class="setqr" id="g_qr"></div><textarea id="g_code" rows="3" readonly style="font:12px monospace;margin-top:10px" onclick="this.select()"></textarea><div class="row" style="margin-top:8px"><button class="btn sm pr" id="g_cp">Copy code</button><button class="btn sm" id="g_cl">Copy link</button></div></div></div>
+</div></div>
 <div id="ov"><div id="mb"></div></div>
 <div id="sheet"></div><div id="toast"></div>
 
@@ -172,12 +222,13 @@ const fmt=d=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(d||'');return m?`${m[3]} ${
 const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
 const okDate=d=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(d||'');if(!m)return false;const t=new Date(d+'T00:00:00Z');return !isNaN(t)&&t.toISOString().slice(0,10)===d};
 const addD=(d,n)=>{const[y,m,dd]=d.split('-');return new Date(Date.UTC(+y,+m-1,+dd+n)).toISOString().slice(0,10)};
+const dayDiff=(a,b)=>Math.round((new Date(a+'T00:00:00Z')-new Date(b+'T00:00:00Z'))/864e5);
 const status=c=>c.cs&&c.cs!=='Active'?c.cs:okDate(c.expiry)&&c.expiry<today()?'Expired':'Active';
 const flagged=c=>c.crimes&&!/^(none|n\/a)?$/i.test(String(c.crimes).trim());
 const rid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const when=t=>new Date(t).toLocaleString([],{dateStyle:'short',timeStyle:'short'});
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2800)}
-const qrSvg=t=>{const q=qrcode(0,'M');q.addData(t);q.make();const n=q.getModuleCount();let p='';for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))p+=`M${c} ${r}h1v1h-1z`;return `<svg viewBox="-2 -2 ${n+4} ${n+4}" shape-rendering="crispEdges"><path d="${p}" fill="#0d1b2e"/></svg>`};
+const qrSvg=(t,lv)=>{const q=qrcode(0,lv||'M');q.addData(t);q.make();const n=q.getModuleCount();let p='';for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))p+=`M${c} ${r}h1v1h-1z`;return `<svg viewBox="-2 -2 ${n+4} ${n+4}" shape-rendering="crispEdges"><path d="${p}" fill="#0d1b2e"/></svg>`};
 
 /* ---- card security seal: identical to the ID app so QR codes verify ---- */
 const cy=s=>{let h1=0xdeadbeef,h2=0x41c6ce57;for(let i=0;i<s.length;i++){const ch=s.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return 4294967296*(2097151&h2)+(h1>>>0)};
@@ -198,17 +249,19 @@ async function unseal(d,pw){return JSON.parse(new TextDecoder().decode(await cry
 async function seal(o,pw){const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},await dkey(pw,salt),new TextEncoder().encode(JSON.stringify(o)));return{s:b64(salt),i:b64(iv),c:b64(ct)}}
 
 /* ---- state ---- */
+const KEYS=['passes','apps','watch','inc','qs'];
+const S={passes:[],apps:[],watch:[],inc:[],qs:[]};
+KEYS.forEach(k=>{try{S[k]=JSON.parse(localStorage.getItem('bcd.'+k)||'[]')}catch(e){}});
+const saveAll=()=>{try{KEYS.forEach(k=>localStorage.setItem('bcd.'+k,JSON.stringify(S[k])))}catch(e){toast('Browser storage is full')}};
 let CFG=null,db=[],LK={on:false},ann=[],etag=null,loaded=false,pollT=0,busy=false,lkT=0;
 try{CFG=JSON.parse(localStorage.getItem('bcd.cfg')||'null')}catch(e){}
 let LOG=[];try{LOG=JSON.parse(localStorage.getItem('bcd.log')||'[]')}catch(e){}
-let PASSES=[];try{PASSES=JSON.parse(localStorage.getItem('bcd.passes')||'[]')}catch(e){}
 const saveLog=()=>{try{localStorage.setItem('bcd.log',JSON.stringify(LOG.slice(-500)))}catch(e){}};
-const savePasses=()=>{try{localStorage.setItem('bcd.passes',JSON.stringify(PASSES))}catch(e){toast('Browser storage is full')}};
 const lvl=()=>LK&&LK.on?(LK.lvl||3):0;
 const officer=()=>(CFG&&CFG.off)||'';
 const PS=()=>CFG&&CFG.d&&CFG.d.r&&CFG.d.p?CFG.d:null;
 function chip(t,c){const e=$('#chip');e.textContent=t;e.style.background=c||'#5b6573'}
-function pchip(t){$('#pchip').textContent='Passes: '+t}
+function pchip(t){$('#pchip').textContent='Database: '+t}
 
 async function pull(force){
  if(!CFG||busy)return;busy=true;
@@ -230,55 +283,58 @@ async function pull(force){
  }catch(e){chip('● Offline — retrying','#d98a00');return 'off'}finally{busy=false}
 }
 
-/* ---- visitor pass database (separate encrypted repo, optional) ---- */
+/* ---- BCD database (separate encrypted repo, optional) ---- */
 let pBusy=false,pt=0;
 const PGH=()=>`https://api.github.com/repos/${encodeURIComponent(CFG.o)}/${encodeURIComponent(PS().r)}/contents/passes.json`;
 const hdrP=raw=>({'Accept':raw?'application/vnd.github.raw+json':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',...(PS().t?{Authorization:'Bearer '+PS().t}:{})});
 async function pGet(){const r=await fetch(PGH(),{headers:hdrP(),cache:'no-store'});if(r.status===404)return{none:true};if(!r.ok)throw{status:r.status};
  const j=await r.json();let txt;if(j.content&&j.encoding==='base64')txt=atob(j.content.replace(/\n/g,''));else{const r2=await fetch(PGH(),{headers:hdrP(true),cache:'no-store'});if(!r2.ok)throw{status:r2.status};txt=await r2.text()}
  return{sha:j.sha,txt}}
-const sigP=a=>a.map(p=>p.uid+':'+(p.upd||0)+':'+(p.ev||[]).length).sort().join('|');
-function mergeP(rem){const m=new Map(PASSES.map(p=>[p.uid,p]));
- for(const r of rem){const l=m.get(r.uid);if(!l){m.set(r.uid,r);continue}
-  const w=(l.upd||0)>=(r.upd||0)?l:r,o=w===l?r:l,ids=new Set((w.ev||[]).map(e=>e.id));
-  m.set(r.uid,{...w,ev:(w.ev||[]).concat((o.ev||[]).filter(e=>!ids.has(e.id)))})}
- PASSES=[...m.values()]}
+const sigC=a=>(a||[]).map(p=>p.uid+':'+(p.upd||0)+':'+(p.ev||[]).length).sort().join('|');
+const sigAll=o=>KEYS.map(k=>sigC(o[k])).join('#');
+function mergeAll(rem){KEYS.forEach(k=>{const m=new Map(S[k].map(p=>[p.uid,p]));
+ for(const r of (rem[k]||[])){const l=m.get(r.uid);if(!l){m.set(r.uid,r);continue}
+  const w=(l.upd||0)>=(r.upd||0)?l:r,o=w===l?r:l;
+  if(k==='passes'){const ids=new Set((w.ev||[]).map(e=>e.id));m.set(r.uid,{...w,ev:(w.ev||[]).concat((o.ev||[]).filter(e=>!ids.has(e.id)))})}else m.set(r.uid,w)}
+ S[k]=[...m.values()]})}
 async function pPull(){if(!PS()||pBusy)return;pBusy=true;
- try{const g=await pGet();let rem=[];
-  if(!g.none){try{rem=(await unseal(JSON.parse(g.txt),PS().p)).passes||[]}catch(e){pchip('wrong BCD passphrase');return}}
-  const before=sigP(rem);mergeP(rem);savePasses();renderPasses();renderLog();
-  if(sigP(PASSES)!==before){if(PS().t)schedulePush();else pchip('shared, read-only (no write token)')}else pchip(PS().t?'shared · synced':'shared · read-only')}
+ try{const g=await pGet();let rem={};
+  if(!g.none){try{rem=await unseal(JSON.parse(g.txt),PS().p)}catch(e){pchip('wrong BCD passphrase');return}}
+  const before=sigAll(rem);mergeAll(rem);saveAll();renderAll();
+  if(sigAll(S)!==before){if(PS().t)schedulePush();else pchip('shared, read-only (no write token)')}else pchip(PS().t?'shared · synced':'shared · read-only')}
  catch(e){pchip(e&&(e.status===401||e.status===403)?'token or repository problem':'offline — will retry')}finally{pBusy=false}}
 function schedulePush(){if(!PS())return;if(!PS().t){pchip('saved on this device only (no write token)');return}clearTimeout(pt);pchip('saving…');pt=setTimeout(()=>pPush(0),1200)}
 async function pPush(n){if(pBusy){pt=setTimeout(()=>pPush(n),700);return}pBusy=true;let retry=false;
- try{const g=await pGet();let rem=[];if(!g.none)rem=(await unseal(JSON.parse(g.txt),PS().p)).passes||[];
-  mergeP(rem);savePasses();renderPasses();
-  const body={message:'Update passes',content:btoa(JSON.stringify(await seal({passes:PASSES},PS().p)))};if(g.sha)body.sha=g.sha;
+ try{const g=await pGet();let rem={};if(!g.none)rem=await unseal(JSON.parse(g.txt),PS().p);
+  mergeAll(rem);saveAll();renderAll();
+  const body={message:'Update BCD data',content:btoa(JSON.stringify(await seal(S,PS().p)))};if(g.sha)body.sha=g.sha;
   const r=await fetch(PGH(),{method:'PUT',headers:{...hdrP(),'Content-Type':'application/json'},body:JSON.stringify(body)});
   if(r.status===409||r.status===422)retry=true;else if(r.status===401||r.status===403||r.status===404)pchip('token or repository problem');else if(!r.ok)throw 0;else pchip('shared · synced')}
  catch(e){if(e&&e.name==='OperationError')pchip('wrong BCD passphrase');else{pchip('offline — will retry');setTimeout(schedulePush,15000)}}finally{pBusy=false}
  if(retry&&n<3)pPush(n+1)}
 function start(){clearInterval(pollT);if(!CFG)return;chip('Connecting…','#d98a00');pull(true);if(PS())pPull();else pchip('saved on this device only');pollT=setInterval(()=>{pull(false);if(PS())pPull()},30000)}
+function putItem(k,item){item.upd=Date.now();const i=S[k].findIndex(x=>x.uid===item.uid);i>=0?S[k][i]=item:S[k].push(item);saveAll();renderAll();schedulePush()}
 
-/* ---- passes ---- */
+/* ---- visitor passes ---- */
 const PTYPES=['Tourist','Business','Family visit','Transit','Student','Work','Medical','Diplomatic','Press / media','Other'];
 const TRANS=['On foot','Car','Bus','Train','Boat','Air','Other'];
 const EVN={issued:'Pass issued',edited:'Details edited',entry:'Entry recorded',exit:'Exit recorded',check:'Checked',extended:'Validity extended',revoked:'Revoked',reinstated:'Reinstated',note:'Note'};
-const pnum=()=>{let n;do{n='VP-'+new Date().getFullYear()+'-'+String(Math.floor(Math.random()*90000)+10000)}while(PASSES.some(p=>p.num===n));return n};
+const pnum=()=>{let n;do{n='VP-'+new Date().getFullYear()+'-'+String(Math.floor(Math.random()*90000)+10000)}while(S.passes.some(p=>p.num===n));return n};
 const pseal=p=>cy('avena-pass-v1|'+[p.num,String(p.name||'').trim().toUpperCase(),p.dob||'',p.from||''].join('|')).toString(36).toUpperCase().padStart(10,'0').slice(-6);
 const evs=p=>(p.ev||[]).slice().sort((a,b)=>a.t-b.t);
 const entriesN=p=>evs(p).filter(e=>e.y==='entry').length;
 const inside=p=>{const l=evs(p).filter(e=>e.y==='entry'||e.y==='exit').pop();return !!l&&l.y==='entry'};
+const overstay=p=>inside(p)&&p.st!=='Revoked'&&p.until<today();
 function pstat(p){if(p.st==='Revoked')return{v:'REVOKED',k:'bad'};if(p.until<today())return{v:'EXPIRED',k:'wn'};if(p.from>today())return{v:'NOT YET VALID',k:'wn'};if(p.entries==='Single'&&entriesN(p)>=1&&!inside(p))return{v:'USED',k:'wn'};return{v:'VALID',k:'ok'}}
 const tagK=k=>k==='ok'?'':k==='wn'?'w':'x';
 function addEv(p,y,x){p.ev=p.ev||[];p.ev.push({id:rid(),t:Date.now(),y,x:x||'',off:officer()});p.upd=Date.now()}
-function putPass(p){const i=PASSES.findIndex(x=>x.uid===p.uid);i>=0?PASSES[i]=p:PASSES.push(p);savePasses();renderPasses();renderLog();schedulePush()}
+const putPass=p=>putItem('passes',p);
 const citById=id=>db.find(c=>String(c.id).toLowerCase()===String(id||'').trim().toLowerCase());
 const frozenPass=()=>{const n=lvl();if(n<1)return false;toast('Lockdown Level '+n+' — issuing is frozen');return true};
 
 function renderPasses(){const q=$('#pq').value.toLowerCase(),sf=$('#psf').value;
- const rows=PASSES.filter(p=>{const s=pstat(p).v;if(sf==='inside'&&!inside(p))return false;if(sf&&sf!=='inside'&&s!==sf)return false;return [p.num,p.name,p.doc,p.host,p.nat,p.type].join(' ').toLowerCase().includes(q)}).sort((a,b)=>(b.t||0)-(a.t||0)).slice(0,300);
- $('#pb').innerHTML=rows.length?rows.map(p=>{const s=pstat(p);return `<tr><td class="mono">${esc(p.num)}</td><td><b>${esc(p.name)}</b></td><td>${esc(p.type)}</td><td>${esc(p.purpose)||'—'}</td><td>${fmt(p.until)}</td><td><span class="tag ${tagK(s.k)}">${s.v}</span></td><td>${inside(p)?'<span class="tag b">INSIDE</span>':'—'}</td><td><button class="btn sm pr" data-act="pview" data-u="${esc(p.uid)}">View</button></td></tr>`}).join(''):'<tr><td colspan="8" class="mu">No visitor passes yet. Press “+ New visitor pass”.</td></tr>'}
+ const rows=S.passes.filter(p=>{const s=pstat(p).v;if(sf==='inside'&&!inside(p))return false;if(sf==='overstay'&&!overstay(p))return false;if(sf&&sf!=='inside'&&sf!=='overstay'&&s!==sf)return false;return [p.num,p.name,p.doc,p.host,p.nat,p.type].join(' ').toLowerCase().includes(q)}).sort((a,b)=>(b.t||0)-(a.t||0)).slice(0,300);
+ $('#pb').innerHTML=rows.length?rows.map(p=>{const s=pstat(p);return `<tr><td class="mono">${esc(p.num)}</td><td><b>${esc(p.name)}</b></td><td>${esc(p.type)}</td><td>${esc(p.purpose)||'—'}</td><td>${fmt(p.until)}</td><td><span class="tag ${tagK(s.k)}">${s.v}</span></td><td>${overstay(p)?'<span class="tag x">OVERSTAY</span>':inside(p)?'<span class="tag b">INSIDE</span>':'—'}</td><td><button class="btn sm pr" data-act="pview" data-u="${esc(p.uid)}">View</button></td></tr>`}).join(''):'<tr><td colspan="8" class="mu">No visitor passes yet. Screen a visitor first, then issue the pass.</td></tr>'}
 $('#pq').oninput=renderPasses;$('#psf').onchange=renderPasses;
 
 function passText(p){return `AVENA VISITOR PASS\nPASS: ${p.num}\nNAME: ${p.name}\nVALID: ${p.from} to ${p.until}\nSEAL: ${pseal(p)}`}
@@ -296,16 +352,19 @@ function cardPreview(p){const sc=Math.min(.55,(innerWidth-90)/856);return `<div 
 function openM(h){$('#mb').innerHTML=h;$('#ov').classList.add('on')}
 function closeM(){$('#ov').classList.remove('on');$('#mb').innerHTML=''}
 const R=(l,v,w)=>`<div class="rr ${w?'w':''}"><i>${l}</i><b>${esc(v)||'—'}</b></div>`;
-function viewPass(u){const p=PASSES.find(x=>x.uid===u);if(!p)return;const s=pstat(p),h=p.host?citById(p.host):null;
- openM(`<div class="rh">${typeof p.photo==='string'&&p.photo.startsWith('data:image/')?`<img src="${esc(p.photo)}" alt="" style="border-radius:6px;object-fit:cover">`:'<div class="np">No photo</div>'}<div><h2>${esc(p.name)}</h2><div class="mono" style="margin-bottom:6px">${esc(p.num)}</div><span class="tag ${tagK(s.k)}">${s.v}</span> ${inside(p)?'<span class="tag b">INSIDE AVENA</span>':''} <span class="tag" style="background:#5b6573">${esc(p.type)}</span></div></div>
+function watchHits(name,dob,doc){const n=x=>String(x||'').trim().toLowerCase().replace(/\s+/g,' ');
+ return S.watch.filter(w=>w.on!==false&&(!w.until||w.until>=today())&&((doc&&w.doc&&n(doc)===n(w.doc))||(n(name)&&n(name)===n(w.name)&&(!w.dob||!dob||w.dob===dob))))}
+function viewPass(u){const p=S.passes.find(x=>x.uid===u);if(!p)return;const s=pstat(p),h=p.host?citById(p.host):null,wh=watchHits(p.name,p.dob,p.doc);
+ openM(`<div class="rh">${typeof p.photo==='string'&&p.photo.startsWith('data:image/')?`<img src="${esc(p.photo)}" alt="" style="border-radius:6px;object-fit:cover">`:'<div class="np">No photo</div>'}<div><h2>${esc(p.name)}</h2><div class="mono" style="margin-bottom:6px">${esc(p.num)}</div><span class="tag ${tagK(s.k)}">${s.v}</span> ${overstay(p)?'<span class="tag x">OVERSTAY</span>':inside(p)?'<span class="tag b">INSIDE AVENA</span>':''} <span class="tag g">${esc(p.type)}</span></div></div>
+${wh.length?`<div class="an x"><b>⚠ Watchlist ${esc(wh[0].lvl)}:</b> ${esc(wh[0].reason)}</div>`:''}
 <div class="rg">${R('Date of birth',fmt(p.dob))}${R('Nationality',p.nat)}${R('Travel document no.',p.doc)}${R('Issued by (country)',p.docc)}${R('Purpose of visit',p.purpose)}${R('Valid',fmt(p.from)+' – '+fmt(p.until))}${R('Entries allowed',p.entries+' · used '+entriesN(p))}${R('Entry point',p.port)}${R('Transport',p.trans)}${R('Vehicle / registration',p.reg)}${R('Group size',p.group)}${R('Contact phone',p.phone)}${R('Host citizen ID',p.host?p.host+(h?' · '+h.name:' (not found in registry)'):'')}${R('Staying at',p.stay)}${R('Goods declared',p.goods,1)}${R('Conditions / restricted areas',p.cond,1)}${R('Notes',p.notes,1)}${R('Issued by',(p.by||'')+' · '+when(p.t||0))}${R('Security seal',pseal(p))}</div>
 ${cardPreview(p)}
-<div class="row" style="margin:6px 0 14px"><button class="btn gn" data-act="pentry" data-u="${esc(p.uid)}">Record entry</button><button class="btn pr" data-act="pexit" data-u="${esc(p.uid)}">Record exit</button><button class="btn" data-act="pextend" data-u="${esc(p.uid)}">Extend</button><button class="btn" data-act="pnote" data-u="${esc(p.uid)}">Add note</button><button class="btn" data-act="pedit" data-u="${esc(p.uid)}">Edit</button><button class="btn" data-act="pprint" data-u="${esc(p.uid)}">🖨 Print pass</button>${p.st==='Revoked'?`<button class="btn" data-act="preinstate" data-u="${esc(p.uid)}">Reinstate</button>`:`<button class="btn dg" data-act="prevoke" data-u="${esc(p.uid)}">Revoke</button>`}<button class="btn" data-act="mclose">Close</button></div>
+<div class="row" style="margin:6px 0 14px"><button class="btn gn" data-act="pentry" data-u="${esc(p.uid)}">Record entry</button><button class="btn pr" data-act="pexit" data-u="${esc(p.uid)}">Record exit</button><button class="btn" data-act="pextend" data-u="${esc(p.uid)}">Extend</button><button class="btn" data-act="pnote" data-u="${esc(p.uid)}">Add note</button><button class="btn" data-act="pedit" data-u="${esc(p.uid)}">Edit</button><button class="btn" data-act="pinc" data-u="${esc(p.uid)}">Report incident</button><button class="btn" data-act="pprint" data-u="${esc(p.uid)}">🖨 Print pass</button>${p.st==='Revoked'?`<button class="btn" data-act="preinstate" data-u="${esc(p.uid)}">Reinstate</button>`:`<button class="btn dg" data-act="prevoke" data-u="${esc(p.uid)}">Revoke</button>`}<button class="btn" data-act="mclose">Close</button></div>
 <div class="lab">Activity on this pass</div><div class="tl">${evs(p).reverse().map(e=>`<div><b>${esc(EVN[e.y]||e.y)}</b> <small>${when(e.t)}${e.off?' · '+esc(e.off):''}</small>${e.x?`<br>${esc(e.x)}`:''}</div>`).join('')||'<div class="mu">No activity yet.</div>'}</div>`)}
-function passAct(a,u){const p0=PASSES.find(x=>x.uid===u);if(!p0)return;const p=JSON.parse(JSON.stringify(p0));
+function passAct(a,u){const p0=S.passes.find(x=>x.uid===u);if(!p0)return;const p=JSON.parse(JSON.stringify(p0));
  if(a==='entry'||a==='exit'){if(lvl()>=3)return;const s=pstat(p);
-  if(a==='entry'){if(s.v!=='VALID'&&!(s.v==='USED'&&false)){if(!confirm('This pass is '+s.v+'. Record the entry anyway?'))return}if(inside(p)&&!confirm('This visitor is already recorded as inside Avena. Record another entry?'))return;addEv(p,'entry',$('#dir').value==='Entry'?'':'')}
-  else{if(!inside(p)&&!confirm('This visitor is not recorded as inside Avena. Record an exit anyway?'))return;addEv(p,'exit')}
+  if(a==='entry'){if(s.v!=='VALID'&&!confirm('This pass is '+s.v+'. Record the entry anyway?'))return;if(inside(p)&&!confirm('This visitor is already recorded as inside Avena. Record another entry?'))return;addEv(p,'entry')}
+  else{if(!inside(p)&&!confirm('This visitor is not recorded as inside Avena. Record an exit anyway?'))return;addEv(p,'exit',overstay(p)?'Left after pass expired':'')}
   putPass(p);viewPass(u);toast(a==='entry'?'Entry recorded':'Exit recorded');return}
  if(a==='extend'){if(frozenPass())return;const d=prompt('New valid-until date (YYYY-MM-DD):',addD(p.until<today()?today():p.until,7));if(d===null)return;if(!okDate(d)||d<p.from){toast('Enter a valid date after the start date');return}const o=p.until;p.until=d;addEv(p,'extended','From '+fmt(o)+' to '+fmt(d));putPass(p);viewPass(u);return}
  if(a==='note'){const t=prompt('Note to add to this pass:');if(!t||!t.trim())return;addEv(p,'note',t.trim().slice(0,300));putPass(p);viewPass(u);return}
@@ -313,16 +372,22 @@ function passAct(a,u){const p0=PASSES.find(x=>x.uid===u);if(!p0)return;const p=J
  if(a==='reinstate'){if(frozenPass())return;p.st='Active';addEv(p,'reinstated');putPass(p);viewPass(u);return}
  if(a==='print'){$('#sheet').innerHTML=`<div class="pc"><div class="sc">${passCard(p)}</div></div>`;setTimeout(()=>window.print(),150)}}
 
-/* new / edit form */
-let editU='',pfPhoto='';
+/* new / edit pass form */
+let editU='',pfPhoto='',fromApp='';
 const FLD=[['name','Visitor full name','text','w'],['dob','Date of birth','date'],['nat','Nationality','text'],['doc','Travel document no.','text'],['docc','Document issued by (country)','text'],['phone','Contact phone','text'],['group','Group size','number'],['purpose','Purpose of visit','text','w'],['host','Host citizen ID (optional)','text'],['stay','Staying at (address in Avena)','text','w'],['port','Entry point / checkpoint','text'],['reg','Vehicle / registration (optional)','text'],['goods','Goods declared (optional)','text','w'],['cond','Conditions / restricted areas','text','w'],['notes','Officer notes','text','w']];
-function pform(u){const p=u?PASSES.find(x=>x.uid===u):null;editU=u||'';pfPhoto=p?p.photo||'':'';
- if(!u&&frozenPass())return;
+function pform(u,appUid){
+ let p=u?S.passes.find(x=>x.uid===u):null,app=null;
+ if(!u){if(frozenPass())return;app=S.apps.find(x=>x.uid===appUid);
+  if(!app||app.res!=='approved'){toast('A visitor pass can only be issued after an approved screening');tab('scr');return}
+  if(app.passUid){toast('A pass was already issued for this application');return}
+  if(Date.now()-app.t>864e5){toast('This screening is more than 24 hours old — please screen the visitor again');return}
+  p={name:app.name,dob:app.dob,nat:app.nat,doc:app.doc,docc:app.docc,notes:(app.notes||[]).concat(app.minor?['Screening: '+app.minor+' minor concern']:[]).join(' · ')}}
+ editU=u||'';fromApp=app?app.uid:'';pfPhoto=p?p.photo||'':'';
  const v=k=>esc(p?p[k]??'':(k==='group'?'1':''));
- const from=p?p.from:today(),until=p?p.until:addD(today(),30);
- openM(`<h2 style="margin:0 0 12px;letter-spacing:3px">${u?'EDIT VISITOR PASS':'NEW VISITOR PASS'}</h2>
+ const from=p&&p.from?p.from:today(),until=p&&p.until?p.until:addD(today(),29);
+ openM(`<h2 style="margin:0 0 12px;letter-spacing:3px">${u?'EDIT VISITOR PASS':'NEW VISITOR PASS'}</h2>${app?'<div class="an"><b>Screening approved</b> for '+esc(app.name)+(app.minor?' · '+app.minor+' minor concern noted':'')+'</div>':''}
 <div class="row" style="margin-bottom:12px"><div class="thumb" id="pf_th" style="${pfPhoto?`background-image:url(${esc(pfPhoto)})`:''}">${pfPhoto?'':'No photo'}</div><label class="btn sm" style="cursor:pointer">Upload photo<input type="file" id="pf_ph" accept="image/*" hidden></label><label class="btn sm" style="cursor:pointer">Take photo<input type="file" id="pf_ph2" accept="image/*" capture="user" hidden></label></div>
-<div class="fg"><div><div class="lab">Pass type</div><select id="pf_type">${PTYPES.map(x=>`<option ${p&&p.type===x?'selected':''}>${x}</option>`).join('')}</select></div><div><div class="lab">Entries allowed</div><select id="pf_entries"><option ${p&&p.entries==='Single'?'selected':''}>Single</option><option ${!p||p.entries==='Multiple'?'selected':''}>Multiple</option></select></div>
+<div class="fg"><div><div class="lab">Pass type</div><select id="pf_type">${PTYPES.map(x=>`<option ${p&&p.type===x?'selected':''}>${x}</option>`).join('')}</select></div><div><div class="lab">Entries allowed</div><select id="pf_entries"><option ${p&&p.entries==='Single'?'selected':''}>Single</option><option ${!p||p.entries!=='Single'?'selected':''}>Multiple</option></select></div>
 <div><div class="lab">Valid from</div><input type="date" id="pf_from" value="${esc(from)}"></div><div><div class="lab">Valid until</div><input type="date" id="pf_until" value="${esc(until)}"></div>
 <div><div class="lab">Quick duration</div><select id="pf_dur"><option value="">Choose…</option><option value="1">1 day</option><option value="7">7 days</option><option value="14">14 days</option><option value="30">30 days</option><option value="90">90 days</option><option value="180">180 days</option></select></div><div><div class="lab">Transport</div><select id="pf_trans">${TRANS.map(x=>`<option ${p&&p.trans===x?'selected':''}>${x}</option>`).join('')}</select></div>
 ${FLD.map(([k,l,t,w])=>`<div class="${w||''}"><div class="lab">${l}</div><input type="${t==='number'?'number':t}" id="pf_${k}" value="${v(k)}" ${t==='number'?'min="1"':''}${k==='host'?' autocomplete="off"':''}>${k==='host'?'<div class="wn" id="pf_hn"></div>':''}</div>`).join('')}</div>
@@ -331,9 +396,9 @@ ${FLD.map(([k,l,t,w])=>`<div class="${w||''}"><div class="lab">${l}</div><input 
 function hostHint(){const e=$('#pf_hn');if(!e)return;const id=$('#pf_host').value.trim();if(!id){e.textContent='';return}const c=citById(id);e.textContent=!loaded?'Registry not loaded yet.':c?'✔ '+c.name+' · '+status(c):'⚠ No citizen with this ID'}
 function photoIn(f){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const W=240,H=310,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d'),s=Math.max(W/im.width,H/im.height),w=im.width*s,h=im.height*s;x.fillStyle='#dfe5ea';x.fillRect(0,0,W,H);x.drawImage(im,(W-w)/2,(H-h)*.2,w,h);pfPhoto=cv.toDataURL('image/jpeg',.7);const t=$('#pf_th');if(t){t.style.backgroundImage=`url(${pfPhoto})`;t.textContent=''}};im.onerror=()=>toast('Could not read that image');im.src=r.result};r.readAsDataURL(f)}
 document.addEventListener('change',e=>{if(e.target.id==='pf_ph'||e.target.id==='pf_ph2'){const f=e.target.files[0];e.target.value='';if(f)photoIn(f)}
- if(e.target.id==='pf_dur'&&e.target.value){const f=$('#pf_from').value;if(okDate(f))$('#pf_until').value=addD(f,+e.target.value-1+1)}});
+ if(e.target.id==='pf_dur'&&e.target.value){const f=$('#pf_from').value;if(okDate(f))$('#pf_until').value=addD(f,+e.target.value-1)}});
 document.addEventListener('input',e=>{if(e.target.id==='pf_host')hostHint()});
-function savePass(){const g=k=>($('#pf_'+k).value||'').trim(),er=$('#pf_err'),p0=editU?PASSES.find(x=>x.uid===editU):null;
+function savePass(){const g=k=>($('#pf_'+k).value||'').trim(),er=$('#pf_err'),p0=editU?S.passes.find(x=>x.uid===editU):null;
  const o={...(p0?JSON.parse(JSON.stringify(p0)):{}),type:g('type'),entries:g('entries'),from:g('from'),until:g('until'),trans:g('trans'),photo:pfPhoto};
  FLD.forEach(([k])=>{o[k]=g(k)});
  if(!o.name){er.textContent='Enter the visitor’s full name.';return}
@@ -341,9 +406,116 @@ function savePass(){const g=k=>($('#pf_'+k).value||'').trim(),er=$('#pf_err'),p0
  if(!okDate(o.from)||!okDate(o.until)){er.textContent='Enter valid start and end dates.';return}
  if(o.until<o.from){er.textContent='The end date cannot be before the start date.';return}
  if(o.host&&loaded&&!citById(o.host)){er.textContent='No citizen has that host ID. Check it in “Citizen ID codes”, or clear the field.';return}
+ const wb=watchHits(o.name,o.dob,o.doc).find(w=>w.lvl==='Ban');if(wb&&!editU){er.textContent='This person is on the watchlist (ban): '+wb.reason;return}
  if(editU){addEv(o,'edited');if(p0&&p0.until!==o.until)o.ev[o.ev.length-1].x='Valid until '+fmt(p0.until)+' → '+fmt(o.until)}
- else{o.uid=rid();o.num=pnum();o.t=Date.now();o.by=officer();o.st='Active';o.ev=[];addEv(o,'issued',o.type+' pass · valid '+fmt(o.from)+' to '+fmt(o.until))}
- putPass(o);viewPass(o.uid);toast(editU?'Pass updated':'Pass issued — '+o.num)}
+ else{o.uid=rid();o.num=pnum();o.t=Date.now();o.by=officer();o.st='Active';o.ev=[];o.app=fromApp;addEv(o,'issued',o.type+' pass · valid '+fmt(o.from)+' to '+fmt(o.until))}
+ putPass(o);
+ if(!editU&&fromApp){const a=S.apps.find(x=>x.uid===fromApp);if(a){putItem('apps',{...a,passUid:o.uid})}}
+ viewPass(o.uid);toast(editU?'Pass updated':'Pass issued — '+o.num)}
+
+/* ---- screening ---- */
+const MINOR_LIMIT=2,COOLDOWN_DAYS=7;
+const DEFQ=[
+ ['q01','Are you carrying any prohibited items? (weapons, drugs, etc.)','Yes','critical'],
+ ['q02','Do you have any relatives or friends living in Avena?','Yes','info'],
+ ['q03','Are you loyal to the government of Avena?','No','critical'],
+ ['q04','Have you been involved in working against Avena?','Yes','critical'],
+ ['q05','Do you understand and respect Avena’s laws and customs?','No','critical'],
+ ['q06','Are you aware that July 4th does not exist in Avena’s calendar?','No','minor'],
+ ['q07','Will you abide by any restrictions placed on visitors during your stay?','No','critical'],
+ ['q08','Do you have a proper identification permit issued by the BCD?','No','critical'],
+ ['q09','Have you ever been refused entry to, or banned from, Avena before?','Yes','minor'],
+ ['q10','Do you intend to stay in Avena longer than the dates on your pass?','Yes','critical'],
+ ['q11','Do you agree to a search of your belongings if a BCD officer asks?','No','critical'],
+ ['q12','Will you work, trade or sell goods in Avena without a permit?','Yes','minor'],
+ ['q13','Are you carrying a drone, camera or other recording equipment?','Yes','info'],
+ ['q14','Are you carrying cash or goods that must be declared?','Yes','info'],
+ ['q15','Is all the information you have given today true and correct?','No','critical']
+].map((q,i)=>({uid:q[0],text:q[1],bad:q[2],sev:q[3],on:true,ord:i+1,upd:0}));
+function allQs(){const m=new Map(DEFQ.map(q=>[q.uid,q]));S.qs.forEach(q=>{const b=m.get(q.uid);if(!b||(q.upd||0)>=(b.upd||0))m.set(q.uid,q)});return [...m.values()].sort((a,b)=>(a.ord||0)-(b.ord||0))}
+const SEVN={critical:'Critical',minor:'Minor',info:'Officer review'};
+function renderScrForm(){
+ $('#scrform').innerHTML=`<div class="fg"><div class="w"><div class="lab">Applicant full name</div><input type="text" id="sc_name"></div><div><div class="lab">Date of birth</div><input type="date" id="sc_dob"></div><div><div class="lab">Nationality</div><input type="text" id="sc_nat"></div><div><div class="lab">Travel document no.</div><input type="text" id="sc_doc"></div><div><div class="lab">Document issued by (country)</div><input type="text" id="sc_docc"></div></div>
+<h2 style="margin:18px 0 10px">Questions</h2>
+${allQs().filter(q=>q.on!==false).map(q=>`<div class="qrow"><div><b>${esc(q.text)}</b> ${q.sev==='info'?'<span class="tag g">review</span>':q.sev==='minor'?'<span class="tag w">minor</span>':''}</div><div class="yn"><label><input type="radio" name="sq_${esc(q.uid)}" value="Yes"> Yes</label><label><input type="radio" name="sq_${esc(q.uid)}" value="No"> No</label></div><input type="text" class="note" id="sn_${esc(q.uid)}" placeholder="Visitor’s explanation / officer note (optional)"></div>`).join('')}
+<div class="er" id="sc_err"></div><div class="row"><button class="btn pr" data-act="sceval">Evaluate application</button><button class="btn" data-act="scnew">Clear form</button></div>`;
+ $('#scrres').innerHTML=''}
+function cooldownFor(a){const n=x=>String(x||'').trim().toLowerCase();let hit=null;
+ S.apps.forEach(p=>{if(p.res!=='denied'||p.cd)return;if(Date.now()-p.t>COOLDOWN_DAYS*864e5)return;
+  if((a.doc&&p.doc&&n(a.doc)===n(p.doc))||(n(a.name)&&n(a.name)===n(p.name)&&a.dob&&a.dob===p.dob)){if(!hit||p.t>hit.t)hit=p}});
+ return hit?{date:new Date(hit.t).toISOString().slice(0,10),until:new Date(hit.t+COOLDOWN_DAYS*864e5).toISOString().slice(0,10)}:null}
+function evaluate(){
+ const g=id=>($('#sc_'+id).value||'').trim(),er=$('#sc_err');er.textContent='';
+ if(frozenPass())return;
+ const a={name:g('name'),dob:g('dob'),nat:g('nat'),doc:g('doc'),docc:g('docc')};
+ if(!a.name){er.textContent='Enter the applicant’s full name.';return}
+ if(!okDate(a.dob)||a.dob>today()){er.textContent='Enter a valid date of birth.';return}
+ if(!a.doc){er.textContent='Enter the travel document number.';return}
+ const reasons=[],notes=[];let crit=0,minor=0,blocked=false,cd=false;
+ watchHits(a.name,a.dob,a.doc).forEach(w=>{if(w.lvl==='Ban'){blocked=true;reasons.push('On the BCD watchlist (ban): '+w.reason)}else notes.push('Watchlist alert: '+w.reason)});
+ const c=cooldownFor(a);if(c){blocked=true;cd=true;reasons.push('A previous application was denied on '+fmt(c.date)+'. Re-applying is blocked until '+fmt(c.until)+'.')}
+ const ans=[];let missing=0;
+ allQs().filter(q=>q.on!==false).forEach(q=>{const r=document.querySelector(`input[name="sq_${q.uid}"]:checked`),note=($('#sn_'+q.uid)||{}).value||'';if(!r){missing++;return}
+  const isBad=q.bad&&r.value===q.bad;ans.push({q:q.text,a:r.value,bad:isBad,sev:q.sev,note:note.trim()});
+  if(isBad){if(q.sev==='critical'){crit++;reasons.push('Critical answer: “'+q.text+'” — '+r.value)}else if(q.sev==='minor'){minor++}else notes.push('Review: “'+q.text+'” — '+r.value+(note.trim()?' ('+note.trim()+')':''))}});
+ if(!blocked&&missing){er.textContent='Answer every question ('+missing+' left).';return}
+ if(minor>=MINOR_LIMIT)reasons.push(minor+' minor concerns (limit is '+(MINOR_LIMIT-1)+')');
+ const denied=blocked||crit>0||minor>=MINOR_LIMIT;
+ if(!denied&&minor===1)notes.push('1 minor concern noted');
+ const app={uid:rid(),t:Date.now(),by:officer(),...a,res:denied?'denied':'approved',reasons,notes,ans,crit,minor,cd,passUid:''};
+ putItem('apps',app);showDecision(app)}
+function showDecision(app){
+ $('#scrres').innerHTML=`<div class="dec ${app.res==='approved'?'ok':'x'}"><h3>${app.res==='approved'?'✔ SCREENING PASSED':'✖ APPLICATION DENIED'}</h3><div><b>${esc(app.name)}</b> · ${esc(app.doc)}</div>
+${app.reasons.length?'<ul>'+app.reasons.map(r=>`<li>${esc(r)}</li>`).join('')+'</ul>':''}${app.notes.length?'<div class="wn">'+app.notes.map(esc).join('<br>')+'</div>':''}
+<div class="row" style="margin-top:12px">${app.res==='approved'?`<button class="btn gn" data-act="scrpass" data-u="${esc(app.uid)}">Continue to visitor pass →</button>`:`<button class="btn dg" data-act="scrwatch" data-u="${esc(app.uid)}">Add to watchlist</button>`}<button class="btn" data-act="scnew">New screening</button></div>
+${app.res==='denied'?'<p class="mu" style="margin:10px 0 0">The visitor is blocked from getting a pass. They cannot re-apply for '+COOLDOWN_DAYS+' days.</p>':'<p class="mu" style="margin:10px 0 0">This approval is valid for 24 hours.</p>'}</div>`;
+ $('#scrres').scrollIntoView({behavior:'smooth',block:'nearest'})}
+function renderApps(){const q=$('#aq').value.toLowerCase(),sf=$('#asf').value;
+ const rows=S.apps.filter(a=>(!sf||a.res===sf)&&[a.name,a.doc].join(' ').toLowerCase().includes(q)).sort((a,b)=>b.t-a.t).slice(0,150);
+ $('#appb').innerHTML=rows.length?rows.map(a=>`<tr><td>${when(a.t)}</td><td><b>${esc(a.name)}</b></td><td class="mono">${esc(a.doc)}</td><td><span class="tag ${a.res==='approved'?'':'x'}">${a.res.toUpperCase()}</span>${a.passUid?' <span class="tag b">PASS ISSUED</span>':''}</td><td style="white-space:normal;max-width:340px">${esc((a.reasons||[]).concat(a.notes||[]).join(' · '))||'—'}</td><td>${esc(a.by)||'—'}</td><td><button class="btn sm pr" data-act="appview" data-u="${esc(a.uid)}">View</button></td></tr>`).join(''):'<tr><td colspan="7" class="mu">No applications yet.</td></tr>'}
+$('#aq').oninput=renderApps;$('#asf').onchange=renderApps;
+function viewApp(u){const a=S.apps.find(x=>x.uid===u);if(!a)return;
+ openM(`<h2 style="margin:0 0 10px;letter-spacing:2px">APPLICATION · ${esc(a.name)}</h2><span class="tag ${a.res==='approved'?'':'x'}">${a.res.toUpperCase()}</span> <span class="mu">${when(a.t)} · ${esc(a.by)}</span>
+<div class="rg" style="margin:12px 0">${R('Date of birth',fmt(a.dob))}${R('Nationality',a.nat)}${R('Travel document no.',a.doc)}${R('Issued by',a.docc)}</div>
+${(a.reasons||[]).length?`<div class="an x"><b>Reasons</b><div class="b">${esc(a.reasons.join('\n'))}</div></div>`:''}${(a.notes||[]).length?`<div class="an w"><b>Notes</b><div class="b">${esc(a.notes.join('\n'))}</div></div>`:''}
+<div class="lab" style="margin-top:12px">Answers</div>${(a.ans||[]).map(x=>`<div class="qrow ${x.bad?'bad':''}"><b>${esc(x.q)}</b><div>${esc(x.a)}${x.bad?' <span class="tag x">'+(x.sev==='critical'?'CRITICAL':x.sev==='minor'?'MINOR':'REVIEW')+'</span>':''}</div>${x.note?`<div class="mu">${esc(x.note)}</div>`:''}</div>`).join('')||'<div class="mu">No answers recorded.</div>'}
+<div class="row" style="margin-top:14px">${a.res==='approved'&&!a.passUid?`<button class="btn gn" data-act="scrpass" data-u="${esc(a.uid)}">Continue to visitor pass →</button>`:''}${a.passUid?`<button class="btn" data-act="pview" data-u="${esc(a.passUid)}">View pass</button>`:''}${a.res==='denied'?`<button class="btn dg" data-act="scrwatch" data-u="${esc(a.uid)}">Add to watchlist</button>`:''}<button class="btn" data-act="mclose">Close</button></div>`)}
+function manageQs(){const qs=allQs();
+ openM(`<h2 style="margin:0 0 6px;letter-spacing:2px">SCREENING QUESTIONS</h2><p class="mu">“Bad answer” is the answer that counts against the visitor. Critical = deny on one. Minor = deny at ${MINOR_LIMIT}. Officer review = just shows a note. Untick “Use” to stop asking a question.</p>
+<div id="qm">${qs.map(q=>qRow(q)).join('')}</div><div class="row" style="margin:10px 0"><button class="btn" data-act="qadd">+ Add question</button></div><div class="row"><button class="btn gn" data-act="qsave">Save questions</button><button class="btn" data-act="mclose">Cancel</button></div>`)}
+const qRow=q=>`<div class="qrow" data-qu="${esc(q.uid)}"><input type="text" class="qt" value="${esc(q.text)}" placeholder="Question text"><div class="row" style="margin-top:6px"><label class="mu">Bad answer <select class="qb" style="width:auto"><option ${q.bad==='Yes'?'selected':''}>Yes</option><option ${q.bad==='No'?'selected':''}>No</option></select></label><label class="mu">Severity <select class="qs" style="width:auto"><option value="critical" ${q.sev==='critical'?'selected':''}>Critical</option><option value="minor" ${q.sev==='minor'?'selected':''}>Minor</option><option value="info" ${q.sev==='info'?'selected':''}>Officer review</option></select></label><label><input type="checkbox" class="qo" ${q.on!==false?'checked':''}> Use</label></div></div>`;
+function saveQs(){const rows=[...document.querySelectorAll('#qm .qrow')];const cur=new Map(allQs().map(q=>[q.uid,q]));let ord=0,n=0;
+ rows.forEach(r=>{ord++;const u=r.dataset.qu,text=r.querySelector('.qt').value.trim();if(!text&&!cur.has(u))return;
+  const q={uid:u,text:text||(cur.get(u)||{}).text,bad:r.querySelector('.qb').value,sev:r.querySelector('.qs').value,on:r.querySelector('.qo').checked,ord};
+  const b=cur.get(u);if(!b||b.text!==q.text||b.bad!==q.bad||b.sev!==q.sev||(b.on!==false)!==q.on||b.ord!==q.ord){S.qs=S.qs.filter(x=>x.uid!==u);S.qs.push({...q,upd:Date.now()});n++}});
+ saveAll();schedulePush();closeM();renderScrForm();toast(n?'Questions saved':'No changes')}
+
+/* ---- watchlist ---- */
+function renderWatch(){const rows=S.watch.slice().sort((a,b)=>(b.t||0)-(a.t||0));
+ $('#wb').innerHTML=rows.length?rows.map(w=>{const act=w.on!==false&&(!w.until||w.until>=today());return `<tr><td><b>${esc(w.name)}</b></td><td>${fmt(w.dob)||'—'}</td><td class="mono">${esc(w.doc)||'—'}</td><td><span class="tag ${w.lvl==='Ban'?'x':'w'}">${esc(w.lvl)}</span></td><td style="white-space:normal;max-width:300px">${esc(w.reason)}</td><td>${fmt(w.until)||'No end date'}</td><td>${esc(w.by)||'—'}</td><td><span class="tag ${act?'x':'g'}">${act?'ACTIVE':'INACTIVE'}</span></td><td>${w.on!==false?`<button class="btn sm" data-act="wlift" data-u="${esc(w.uid)}">Lift</button>`:`<button class="btn sm" data-act="wreact" data-u="${esc(w.uid)}">Reactivate</button>`}</td></tr>`}).join(''):'<tr><td colspan="9" class="mu">The watchlist is empty.</td></tr>'}
+function wform(pre){pre=pre||{};openM(`<h2 style="margin:0 0 12px;letter-spacing:3px">ADD TO WATCHLIST</h2><div class="fg"><div class="w"><div class="lab">Full name</div><input type="text" id="wf_name" value="${esc(pre.name)}"></div><div><div class="lab">Date of birth (optional)</div><input type="date" id="wf_dob" value="${esc(pre.dob)}"></div><div><div class="lab">Travel document no. (optional)</div><input type="text" id="wf_doc" value="${esc(pre.doc)}"></div><div><div class="lab">Level</div><select id="wf_lvl"><option value="Ban">Ban — blocks passes</option><option value="Alert">Alert — warns officers</option></select></div><div><div class="lab">Until (optional)</div><input type="date" id="wf_until" value="${esc(pre.until)}"></div><div class="w"><div class="lab">Reason</div><input type="text" id="wf_reason" value="${esc(pre.reason)}"></div></div><div class="er" id="wf_err" style="margin-top:8px"></div><div class="row"><button class="btn gn" data-act="wsave">Add</button><button class="btn" data-act="mclose">Cancel</button></div>`)}
+function saveWatch(){const g=k=>($('#wf_'+k).value||'').trim(),er=$('#wf_err');if(!g('name')){er.textContent='Enter a name.';return}if(!g('reason')){er.textContent='Enter a reason.';return}
+ if(g('dob')&&!okDate(g('dob'))){er.textContent='Invalid date of birth.';return}if(g('until')&&(!okDate(g('until'))||g('until')<today())){er.textContent='“Until” must be today or later.';return}
+ putItem('watch',{uid:rid(),name:g('name'),dob:g('dob'),doc:g('doc'),lvl:g('lvl'),reason:g('reason'),until:g('until'),on:true,by:officer(),t:Date.now()});closeM();toast('Added to watchlist')}
+
+/* ---- incidents ---- */
+const ITYPES=['Contraband seized','Refused entry','Forged document','Overstay','Suspicious activity','Altercation / threat','Medical','Lost property','Other'];
+function renderInc(){const sf=$('#isf').value;const rows=S.inc.filter(i=>!sf||i.status===sf).sort((a,b)=>b.t-a.t).slice(0,200);
+ $('#ib').innerHTML=rows.length?rows.map(i=>`<tr><td>${when(i.t)}</td><td>${esc(i.type)}</td><td><span class="tag ${i.sev==='High'?'x':i.sev==='Medium'?'w':'g'}">${esc(i.sev)}</span></td><td>${esc(i.subject)||'—'}</td><td class="mono">${esc(i.ref)||'—'}</td><td><span class="tag ${i.status==='Resolved'?'':'w'}">${esc(i.status)}</span></td><td>${esc(i.by)||'—'}</td><td><button class="btn sm pr" data-act="iview" data-u="${esc(i.uid)}">View</button></td></tr>`).join(''):'<tr><td colspan="8" class="mu">No incidents.</td></tr>'}
+$('#isf').onchange=renderInc;
+function iform(pre){pre=pre||{};openM(`<h2 style="margin:0 0 12px;letter-spacing:3px">NEW INCIDENT REPORT</h2><div class="fg"><div><div class="lab">Type</div><select id="if_type">${ITYPES.map(x=>`<option ${pre.type===x?'selected':''}>${x}</option>`).join('')}</select></div><div><div class="lab">Severity</div><select id="if_sev"><option>Low</option><option ${pre.sev==='Medium'?'selected':''}>Medium</option><option ${pre.sev==='High'?'selected':''}>High</option></select></div><div><div class="lab">Person involved</div><input type="text" id="if_subject" value="${esc(pre.subject)}"></div><div><div class="lab">Pass no. or ID code</div><input type="text" id="if_ref" value="${esc(pre.ref)}"></div><div class="w"><div class="lab">Location / checkpoint</div><input type="text" id="if_place"></div><div class="w"><div class="lab">What happened</div><textarea id="if_desc" rows="4">${esc(pre.desc)}</textarea></div></div><div class="er" id="if_err" style="margin-top:8px"></div><div class="row"><button class="btn gn" data-act="isave">File report</button><button class="btn" data-act="mclose">Cancel</button></div>`)}
+function saveInc(){const g=k=>($('#if_'+k).value||'').trim(),er=$('#if_err');if(!g('desc')){er.textContent='Describe what happened.';return}
+ putItem('inc',{uid:rid(),t:Date.now(),by:officer(),type:g('type'),sev:g('sev'),subject:g('subject'),ref:g('ref'),place:g('place'),desc:g('desc'),status:'Open',ups:[]});closeM();toast('Incident filed')}
+function viewInc(u){const i=S.inc.find(x=>x.uid===u);if(!i)return;
+ openM(`<h2 style="margin:0 0 8px;letter-spacing:2px">${esc(i.type).toUpperCase()}</h2><span class="tag ${i.sev==='High'?'x':i.sev==='Medium'?'w':'g'}">${esc(i.sev)}</span> <span class="tag ${i.status==='Resolved'?'':'w'}">${esc(i.status)}</span> <span class="mu">${when(i.t)} · ${esc(i.by)}</span>
+<div class="rg" style="margin:12px 0">${R('Person involved',i.subject)}${R('Reference',i.ref)}${R('Location',i.place,1)}${R('What happened',i.desc,1)}${i.status==='Resolved'?R('Resolution',(i.res||'')+' — '+(i.resBy||''),1):''}</div>
+<div class="lab">Updates</div><div class="tl">${(i.ups||[]).slice().reverse().map(x=>`<div><small>${when(x.t)} · ${esc(x.off)}</small><br>${esc(x.x)}</div>`).join('')||'<div class="mu">No updates.</div>'}</div>
+<div class="row" style="margin-top:14px"><button class="btn" data-act="iup" data-u="${esc(i.uid)}">Add update</button>${i.status==='Resolved'?`<button class="btn" data-act="ireopen" data-u="${esc(i.uid)}">Reopen</button>`:`<button class="btn gn" data-act="ires" data-u="${esc(i.uid)}">Resolve</button>`}<button class="btn" data-act="mclose">Close</button></div>`)}
+function incAct(a,u){const i0=S.inc.find(x=>x.uid===u);if(!i0)return;const i=JSON.parse(JSON.stringify(i0));
+ if(a==='up'){const t=prompt('Update to add:');if(!t||!t.trim())return;i.ups=(i.ups||[]).concat([{t:Date.now(),off:officer(),x:t.trim().slice(0,400)}])}
+ else if(a==='res'){const t=prompt('How was this resolved?');if(t===null)return;i.status='Resolved';i.res=t.trim().slice(0,300);i.resBy=officer()}
+ else if(a==='reopen'){i.status='Open'}
+ putItem('inc',i);viewInc(u)}
 
 /* ---- citizen directory ---- */
 function renderDir(){const b=$('#dirb');
@@ -360,21 +532,27 @@ function viewCit(u){if(lvl()>=2){toast('Records sealed');return}const c=db.find(
 <div class="row" style="margin-top:16px"><button class="btn" data-act="copy" data-v="${esc(c.id)}">Copy ID code</button><button class="btn" data-act="mclose">Close</button></div>`)}
 
 /* ---- rendering ---- */
-function renderAll(){renderLock();renderAnn();renderStats();renderLog();renderDir();renderPasses()}
+function renderAll(){renderLock();renderAnn();renderStats();renderAlerts();renderLog();renderDir();renderPasses();renderApps();renderWatch();renderInc()}
 function renderLock(){const n=lvl(),b=$('#lvbar'),L=$('#lock');
  b.className=n===1||n===2?'on l'+n:'';
- if(n===1||n===2)b.textContent='⚠ Level '+n+(n===1?' · Issuing freeze — new passes and extensions are paused; checks work normally':' · Records sealed — only name, photo and verdict are shown')+' · initiated by '+(LK.by||'authorized personnel');
- L.className=n===3?'on':'';clearInterval(lkT);
- if(n===3){$('#lkBy').textContent=LK.by||'authorized personnel';$('#lkSince').textContent=new Date(LK.t).toLocaleString();const tick=()=>{const d=Math.max(0,Math.floor((Date.now()-LK.t)/1000)),p=x=>String(x).padStart(2,'0');$('#lkTimer').textContent=p(Math.floor(d/3600))+':'+p(Math.floor(d%3600/60))+':'+p(d%60)};tick();lkT=setInterval(tick,1000);stopCam();closeM()}}
+ if(n===1||n===2)b.textContent='⚠ Level '+n+(n===1?' · Issuing freeze — new passes, screenings and extensions are paused; checks work normally':' · Records sealed — only name, photo and verdict are shown')+' · initiated by '+(LK.by||'authorized personnel');
+ const was=L.classList.contains('on');L.className=n===3?'on':'';
+ if(n===3){if(!was){clearInterval(lkT);$('#lkBy').textContent=LK.by||'authorized personnel';$('#lkSince').textContent=new Date(LK.t).toLocaleString();const tick=()=>{const d=Math.max(0,Math.floor((Date.now()-LK.t)/1000)),p=x=>String(x).padStart(2,'0');$('#lkTimer').textContent=p(Math.floor(d/3600))+':'+p(Math.floor(d%3600/60))+':'+p(d%60)};tick();lkT=setInterval(tick,1000);stopCam();closeM()}}else clearInterval(lkT)}
 const SEV={info:'INFORMATION',notice:'NOTICE',urgent:'URGENT'};
 function renderAnn(){const a=ann.filter(x=>!x.del&&(!x.exp||x.exp>=today())).sort((x,y)=>y.t-x.t);
  $('#anns').innerHTML=a.length?a.map(x=>`<div class="an ${esc(x.sev)}"><div class="t"><span class="tag ${x.sev==='urgent'?'x':x.sev==='notice'?'w':'b'}">${SEV[x.sev]||'NOTICE'}</span><b>${esc(x.title)}</b></div><div class="b">${esc(x.body)}</div></div>`).join(''):'<div class="mu">No active announcements.</div>'}
 function renderStats(){const C={};db.forEach(c=>{const s=status(c);C[s]=(C[s]||0)+1});const o=db.length-(C.Active||0)-(C.Expired||0);const t=(n,l)=>`<div class="st"><b>${n}</b>${l}</div>`;
- const vp=PASSES.filter(p=>pstat(p).v==='VALID').length,ins=PASSES.filter(inside).length;
- $('#stats').innerHTML=(loaded?t(db.length,'Citizens registered')+t(C.Active||0,'Active cards')+t(C.Expired||0,'Expired cards')+t(o,'Suspended / revoked / lost'):'<div class="mu" style="grid-column:1/-1">Registry not connected yet.</div>')+t(vp,'Valid visitor passes')+t(ins,'Visitors inside Avena')}
+ const vp=S.passes.filter(p=>pstat(p).v==='VALID').length,ins=S.passes.filter(inside).length,td=new Date().toDateString(),dn=S.apps.filter(a=>a.res==='denied'&&new Date(a.t).toDateString()===td).length;
+ $('#stats').innerHTML=(loaded?t(db.length,'Citizens registered')+t(C.Active||0,'Active cards')+t(C.Expired||0,'Expired cards')+t(o,'Suspended / revoked / lost'):'<div class="mu" style="grid-column:1/-1">Registry not connected yet.</div>')+t(vp,'Valid visitor passes')+t(ins,'Visitors inside Avena')+t(dn,'Applications denied today')+t(S.inc.filter(i=>i.status!=='Resolved').length,'Open incidents')}
+function renderAlerts(){const od=S.passes.filter(overstay),soon=S.passes.filter(p=>inside(p)&&p.st!=='Revoked'&&p.until>=today()&&p.until<=addD(today(),2)),oi=S.inc.filter(i=>i.status!=='Resolved'&&i.sev==='High'),bans=S.watch.filter(w=>w.on!==false&&w.lvl==='Ban'&&(!w.until||w.until>=today())).length;
+ let h='';
+ od.forEach(p=>{h+=`<div class="an x"><div class="t"><span class="tag x">OVERSTAY</span><b>${esc(p.name)}</b><span class="mono">${esc(p.num)}</span><span class="sp"></span><button class="btn sm pr" data-act="pview" data-u="${esc(p.uid)}">View</button></div><div class="b">Pass expired ${dayDiff(today(),p.until)} day(s) ago and the visitor is still inside Avena.</div></div>`});
+ soon.forEach(p=>{h+=`<div class="an w"><div class="t"><span class="tag w">EXPIRING</span><b>${esc(p.name)}</b><span class="mono">${esc(p.num)}</span><span class="sp"></span><button class="btn sm" data-act="pview" data-u="${esc(p.uid)}">View</button></div><div class="b">Pass ends ${fmt(p.until)} and the visitor is inside Avena.</div></div>`});
+ oi.forEach(i=>{h+=`<div class="an x"><div class="t"><span class="tag x">HIGH</span><b>${esc(i.type)}</b><span class="sp"></span><button class="btn sm" data-act="iview" data-u="${esc(i.uid)}">View</button></div><div class="b">${esc(i.desc).slice(0,160)}</div></div>`});
+ $('#alerts').innerHTML=(h||'<div class="mu">No alerts right now.</div>')+`<div class="mu" style="margin-top:8px">${bans} active watchlist ban${bans===1?'':'s'}</div>`}
 function renderLog(){
  $('#lg').innerHTML=LOG.length?LOG.slice(-60).reverse().map(x=>`<tr><td>${when(x.t)}</td><td>${esc(x.dir)}</td><td class="mono">${esc(x.id)}</td><td>${esc(x.name)||'—'}</td><td><span class="tag ${x.v==='VALID'?'':x.v==='EXPIRED'||x.v==='SUSPENDED'||x.v==='USED'||x.v==='NOT YET VALID'?'w':'x'}">${esc(x.v)}</span></td><td>${esc(x.off)||'—'}</td></tr>`).join(''):'<tr><td colspan="6" class="mu">No checks yet.</td></tr>';
- const all=[];PASSES.forEach(p=>(p.ev||[]).forEach(e=>all.push({...e,p})));all.sort((a,b)=>b.t-a.t);
+ const all=[];S.passes.forEach(p=>(p.ev||[]).forEach(e=>all.push({...e,p})));all.sort((a,b)=>b.t-a.t);
  $('#plg').innerHTML=all.length?all.slice(0,100).map(e=>`<tr><td>${when(e.t)}</td><td class="mono"><a href="#" data-act="pview" data-u="${esc(e.p.uid)}" style="color:#9fc4ff">${esc(e.p.num)}</a></td><td>${esc(e.p.name)}</td><td>${esc(EVN[e.y]||e.y)}</td><td style="white-space:normal">${esc(e.x)||'—'}</td><td>${esc(e.off)||'—'}</td></tr>`).join(''):'<tr><td colspan="6" class="mu">No pass activity yet.</td></tr>'}
 
 /* ---- verification ---- */
@@ -397,23 +575,24 @@ function verify(raw){
  showRes(`<div class="vd ${r.k}">${r.v}</div>`+(r.why?`<div class="ckw">⚠ ${esc(r.why)}</div>`:r.note?`<div class="ckw n">${esc(r.note)}</div>`:'')+body)}
 function verifyPass(raw){
  const g=k=>{const m=new RegExp('^'+k+':[ \\t]*(.*)$','im').exec(raw);return m?m[1].trim():''};
- const isQr=/^PASS:/im.test(raw),num=(isQr?g('PASS'):raw).toUpperCase(),p=PASSES.find(x=>x.num.toUpperCase()===num);let r;
+ const isQr=/^PASS:/im.test(raw),num=(isQr?g('PASS'):raw).toUpperCase(),p=S.passes.find(x=>x.num.toUpperCase()===num);let r;
  if(!p)r={v:'NOT FOUND',k:'nf'};
  else if(isQr&&g('NAME')&&g('NAME').toUpperCase()!==String(p.name).trim().toUpperCase())r={v:'FORGED',k:'bad f',why:'The name on this pass does not match the name registered to this pass number.'};
  else if(isQr&&g('SEAL')&&g('SEAL').toUpperCase()!==pseal(p))r={v:'FORGED',k:'bad f',why:'The security seal does not match the record. The pass was altered or counterfeited.'};
- else{r=pstat(p);r={...r};if(!isQr)r.note='Pass number entered without the QR code, so the security seal was not checked.'}
+ else{r={...pstat(p)};if(!isQr)r.note='Pass number entered without the QR code, so the security seal was not checked.';if(overstay(p)){r.why='OVERSTAY — this visitor is still inside Avena after the pass expired.'}}
+ const wh=p?watchHits(p.name,p.dob,p.doc):[];if(wh.length&&!r.why)r.why='WATCHLIST '+wh[0].lvl.toUpperCase()+': '+wh[0].reason;
  LOG.push({t:Date.now(),dir:$('#dir').value,id:num,name:p?p.name:'',v:r.v,off:officer()});saveLog();renderLog();feedback(r.k);
  let body;
  if(p){const q=JSON.parse(JSON.stringify(p));addEv(q,'check',r.v+' · '+$('#dir').value);putPass(q);
   const ph=typeof p.photo==='string'&&p.photo.startsWith('data:image/')?`<img src="${esc(p.photo)}" alt="">`:'<div class="np">No photo</div>',n=lvl();
   const det=n>=2?`<div class="kv"><i>Record</i>Sealed — Level ${n} lockdown</div>`:`<div class="kv"><i>Pass type</i>${esc(p.type)} · ${esc(p.purpose)||'—'}</div><div class="kv"><i>Nationality</i>${esc(p.nat)||'—'}</div><div class="kv"><i>Valid</i>${fmt(p.from)} – ${fmt(p.until)} · ${esc(p.entries)} entry</div><div class="kv"><i>Status</i>${inside(p)?'Currently inside Avena':'Not inside Avena'}</div>${p.cond?`<div class="kv"><i>Conditions</i>${esc(p.cond)}</div>`:''}`;
   body=`<div class="ckc">${ph}<div><h2>${esc(p.name)}</h2><div class="mono">${esc(p.num)}</div>${det}<div class="row" style="margin-top:10px"><button class="btn gn" data-act="pentry" data-u="${esc(p.uid)}">Record entry</button><button class="btn pr" data-act="pexit" data-u="${esc(p.uid)}">Record exit</button><button class="btn" data-act="pview" data-u="${esc(p.uid)}">Full pass</button></div></div></div>`}
- else body=`<div class="ckc"><div><h2>No pass found</h2><div class="mono">${esc(num)}</div><p>This pass number is not in the visitor pass database. Check that this device is connected to the pass repository.</p></div></div>`;
+ else body=`<div class="ckc"><div><h2>No pass found</h2><div class="mono">${esc(num)}</div><p>This pass number is not in the visitor pass database. Check that this device is connected to the BCD repository.</p></div></div>`;
  showRes(`<div class="vd ${r.k}">${r.v}</div>`+(r.why?`<div class="ckw">⚠ ${esc(r.why)}</div>`:r.note?`<div class="ckw n">${esc(r.note)}</div>`:'')+body)}
 $('#bGo').onclick=()=>{verify($('#idin').value);$('#idin').value=''};
 $('#idin').onkeydown=e=>{if(e.key==='Enter')$('#bGo').click()};
 
-/* ---- camera ---- */
+/* ---- camera (verify) ---- */
 let rd=null,lastT='',lastAt=0;
 function stopCam(){try{rd&&rd.reset()}catch(e){}rd=null;$('#cam').hidden=true;$('#bCam').textContent='Start camera'}
 $('#cam').hidden=true;
@@ -431,49 +610,101 @@ const q=v=>{let s=String(v??'');if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.r
 function dl(name,rows){const b=new Blob(['\ufeff'+rows.join('\r\n')],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 $('#bCsv').onclick=()=>{if(!LOG.length){toast('Nothing to export');return}dl('bcd-checks-'+today()+'.csv',[['Time','Crossing','Code','Name','Result','Officer'].map(q).join(',')].concat(LOG.map(x=>[new Date(x.t).toISOString(),x.dir,x.id,x.name,x.v,x.off].map(q).join(','))))};
 $('#bClr').onclick=()=>{if(!confirm('Clear the check log on this device?'))return;LOG=[];saveLog();renderLog()};
-function passCsv(){if(!PASSES.length){toast('No passes to export');return}
+function passCsv(){if(!S.passes.length){toast('No passes to export');return}
  const cols=['num','name','type','purpose','nat','dob','doc','docc','from','until','entries','port','trans','reg','host','stay','phone','group','goods','cond','notes','by'];
- dl('bcd-passes-'+today()+'.csv',[cols.concat(['status','inside','entries used']).map(q).join(',')].concat(PASSES.map(p=>cols.map(k=>q(p[k])).concat([q(pstat(p).v),q(inside(p)?'Yes':'No'),q(entriesN(p))]).join(','))))}
+ dl('bcd-passes-'+today()+'.csv',[cols.concat(['status','inside','entries used']).map(q).join(',')].concat(S.passes.map(p=>cols.map(k=>q(p[k])).concat([q(pstat(p).v),q(inside(p)?'Yes':'No'),q(entriesN(p))]).join(','))))}
 
 /* ---- navigation + click handling ---- */
-function tab(n){['verify','pass','dir','log'].forEach(t=>{$('#v_'+t).hidden=t!==n;$('#n_'+t).classList.toggle('on',t===n)});if(n==='dir')renderDir();if(n==='pass')renderPasses();if(n==='log')renderLog()}
+const TABS=['verify','scr','pass','watch','inc','dir','log'];
+function tab(n){TABS.forEach(t=>{$('#v_'+t).hidden=t!==n;$('#n_'+t).classList.toggle('on',t===n)});if(n==='dir')renderDir();if(n==='scr'&&!$('#sc_name'))renderScrForm();if(n==='log')renderLog()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b){if(e.target.id==='ov')closeM();return}
  const a=b.dataset.act,u=b.dataset.u;if(b.tagName==='A')e.preventDefault();
  if(a==='tab')tab(b.dataset.v);
  else if(a==='mclose')closeM();
- else if(a==='pnew')pform('');
+ else if(a==='pnew'){toast('Screen the visitor first — a pass can only be issued after screening');tab('scr')}
  else if(a==='pedit')pform(u);
  else if(a==='psave')savePass();
  else if(a==='pview')viewPass(u);
  else if(a==='pentry')passAct('entry',u);else if(a==='pexit')passAct('exit',u);
  else if(a==='pextend')passAct('extend',u);else if(a==='pnote')passAct('note',u);
  else if(a==='prevoke')passAct('revoke',u);else if(a==='preinstate')passAct('reinstate',u);else if(a==='pprint')passAct('print',u);
+ else if(a==='pinc'){const p=S.passes.find(x=>x.uid===u);iform({subject:p?p.name:'',ref:p?p.num:''})}
  else if(a==='pcsv')passCsv();
+ else if(a==='sceval')evaluate();
+ else if(a==='scnew')renderScrForm();
+ else if(a==='scrpass'){closeM();pform('',u)}
+ else if(a==='scrwatch'){const ap=S.apps.find(x=>x.uid===u);if(ap){closeM();wform({name:ap.name,dob:ap.dob,doc:ap.doc,reason:(ap.reasons||[]).join('; ').slice(0,200),until:addD(today(),30)});tab('watch')}}
+ else if(a==='appview')viewApp(u);
+ else if(a==='qmanage')manageQs();
+ else if(a==='qadd'){const d=document.createElement('div');d.innerHTML=qRow({uid:'n'+rid(),text:'',bad:'Yes',sev:'critical',on:true});$('#qm').appendChild(d.firstElementChild)}
+ else if(a==='qsave')saveQs();
+ else if(a==='wnew')wform();
+ else if(a==='wsave')saveWatch();
+ else if(a==='wlift'||a==='wreact'){const w=S.watch.find(x=>x.uid===u);if(w){putItem('watch',{...w,on:a==='wreact'});toast(a==='wlift'?'Lifted from the watchlist':'Reactivated')}}
+ else if(a==='inew')iform();
+ else if(a==='isave')saveInc();
+ else if(a==='iview')viewInc(u);
+ else if(a==='iup')incAct('up',u);else if(a==='ires')incAct('res',u);else if(a==='ireopen')incAct('reopen',u);
  else if(a==='cit')viewCit(u);
  else if(a==='copy'){const v=b.dataset.v;(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>toast('Copied '+v)).catch(()=>prompt('Copy this ID code',v))}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
 
+/* ---- setup codes (QR / paste) ---- */
+async function makeSetup(pin){const o={o:CFG.o,r:CFG.r,t:CFG.t||'',p:CFG.p,d:CFG.d||null};return 'BCD1.'+btoa(JSON.stringify(await seal(o,pin)))}
+function extractCode(txt){const m=/BCD1\.[A-Za-z0-9+/=%_-]+/.exec(String(txt||''));if(!m)return '';let c=m[0];if(/%/.test(c)){try{c=decodeURIComponent(c)}catch(e){}}return c}
+let pendingCode='';
+async function applySetup(){const m=$('#q_msg');m.className='er';const code=extractCode(pendingCode||$('#q_paste').value),pin=$('#q_pin').value;
+ if(!code){m.textContent='Paste or scan a setup code first.';return}
+ if(!pin){m.textContent='Enter the setup PIN.';return}
+ if(!window.crypto||!crypto.subtle){m.textContent='This page must be opened over https.';return}
+ try{const o=await unseal(JSON.parse(atob(code.slice(5))),pin);
+  $('#s_o').value=o.o||'';$('#s_r').value=o.r||'';$('#s_t').value=o.t||'';$('#s_p').value=o.p||'';
+  if(o.d){$('#s_dr').value=o.d.r||'';$('#s_dt').value=o.d.t||'';$('#s_dp').value=o.d.p||''}
+  pendingCode='';$('#q_paste').value='';$('#q_pin').value='';
+  if($('#s_off').value.trim()){m.className='er ok';m.textContent='Filled in — connecting…';$('#s_go').click()}
+  else{m.className='er ok';m.textContent='Filled in. Enter your officer name below, then press Connect.';$('#s_off').focus()}}
+ catch(e){m.textContent='Wrong PIN, or the code is damaged.'}}
+$('#q_apply').onclick=applySetup;
+$('#q_paste').oninput=()=>{pendingCode=''};
+let qrd=null;
+function stopQ(){try{qrd&&qrd.reset()}catch(e){}qrd=null;$('#q_sv').hidden=true;$('#q_scan').textContent='📷 Scan setup QR'}
+$('#q_scan').onclick=async()=>{if(qrd){stopQ();return}if(typeof ZXing==='undefined'){$('#q_msg').textContent='Scanner library did not load. Paste the code instead.';return}
+ $('#q_sv').hidden=false;$('#q_scan').textContent='Stop camera';qrd=new ZXing.BrowserMultiFormatReader();
+ try{await qrd.decodeFromVideoDevice(null,'q_sv',r=>{if(!r)return;const c=extractCode(r.getText());if(c){pendingCode=c;stopQ();$('#q_paste').value='(setup code scanned)';$('#q_msg').className='er ok';$('#q_msg').textContent='Code scanned. Enter the setup PIN, then press “Fill in from setup code”.';$('#q_pin').focus()}})}
+ catch(e){stopQ();$('#q_msg').textContent='Camera unavailable. Allow access, upload a photo of the QR, or paste the code.'}};
+$('#q_img').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(typeof ZXing==='undefined'){$('#q_msg').textContent='Scanner library did not load.';return}
+ const u=URL.createObjectURL(f);try{const r=await new ZXing.BrowserMultiFormatReader().decodeFromImageUrl(u);const c=extractCode(r.getText());if(!c)throw 0;pendingCode=c;$('#q_paste').value='(setup code scanned)';$('#q_msg').className='er ok';$('#q_msg').textContent='Code read. Enter the setup PIN, then press “Fill in from setup code”.';$('#q_pin').focus()}catch(x){$('#q_msg').className='er';$('#q_msg').textContent='No setup QR code found in that image.'}URL.revokeObjectURL(u)};
+$('#g_go').onclick=async()=>{const e=$('#g_err'),pin=$('#g_pin').value;e.textContent='';
+ if(!CFG){e.textContent='Sign in first.';return}if(pin.length<6){e.textContent='Choose a PIN of at least 6 characters.';return}
+ if(!window.crypto||!crypto.subtle){e.textContent='This page must be opened over https.';return}
+ const code=await makeSetup(pin),link=location.origin+location.pathname+'#bcd='+code;
+ $('#g_qr').innerHTML=qrSvg(link,'L');$('#g_code').value=code;$('#g_out').hidden=false;$('#g_out').dataset.link=link;$('#g_pin').value=''};
+const cp=(t,m)=>{(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast(m)).catch(()=>prompt('Copy this',t))};
+$('#g_cp').onclick=()=>cp($('#g_code').value,'Setup code copied');$('#g_cl').onclick=()=>cp($('#g_out').dataset.link||'','Setup link copied');
+
 /* ---- settings / sign-in ---- */
-function openSetup(){$('#s_err').textContent='';if(CFG){$('#s_off').value=CFG.off||'';$('#s_o').value=CFG.o;$('#s_r').value=CFG.r;if(CFG.d)$('#s_dr').value=CFG.d.r}['#s_t','#s_p','#s_dt','#s_dp'].forEach(i=>$(i).value='');$('#setup').classList.add('on')}
+function openSetup(){$('#s_err').textContent='';$('#q_msg').textContent='';$('#g_box').hidden=!CFG;$('#g_out').hidden=true;if(CFG){$('#s_off').value=CFG.off||'';$('#s_o').value=CFG.o;$('#s_r').value=CFG.r;if(CFG.d)$('#s_dr').value=CFG.d.r}['#s_t','#s_p','#s_dt','#s_dp','#q_pin','#g_pin'].forEach(i=>$(i).value='');$('#setup').classList.add('on')}
 $('#bSet').onclick=openSetup;
 $('#bRefresh').onclick=async()=>{if(!CFG){openSetup();return}chip('Refreshing…','#d98a00');await pull(true);if(PS())await pPull();toast('Refreshed')};
-$('#s_x').onclick=()=>{if(CFG)$('#setup').classList.remove('on')};
-$('#s_out').onclick=()=>{CFG=null;db=[];ann=[];LK={on:false};loaded=false;etag=null;clearInterval(pollT);try{localStorage.removeItem('bcd.cfg')}catch(e){}chip('Not connected');renderAll();showRes('<div class="vd nf" style="border-radius:12px;opacity:.6">READY TO SCAN</div>');$('#s_err').textContent='Signed out. Registry data cleared from this page (passes saved on this device are kept).'};
+$('#s_x').onclick=()=>{if(CFG){stopQ();$('#setup').classList.remove('on')}};
+$('#s_out').onclick=()=>{CFG=null;db=[];ann=[];LK={on:false};loaded=false;etag=null;clearInterval(pollT);try{localStorage.removeItem('bcd.cfg')}catch(e){}chip('Not connected');$('#g_box').hidden=true;renderAll();showRes('<div class="vd nf" style="border-radius:12px;opacity:.6">READY TO SCAN</div>');$('#s_err').textContent='Signed out. Registry data cleared from this page (BCD data saved on this device is kept).'};
 $('#s_go').onclick=async()=>{
  const same=CFG&&CFG.o===$('#s_o').value.trim()&&CFG.r===$('#s_r').value.trim();
  const off=$('#s_off').value.trim(),o=$('#s_o').value.trim(),r=$('#s_r').value.trim(),t=$('#s_t').value.trim()||(same?CFG.t:''),p=$('#s_p').value||(same?CFG.p:''),e=$('#s_err');
  const dr=$('#s_dr').value.trim(),oldd=CFG&&CFG.d&&CFG.d.r===dr?CFG.d:null,dt=$('#s_dt').value.trim()||(oldd?oldd.t:''),dp=$('#s_dp').value||(oldd?oldd.p:'');
  if(!off||!o||!r||!p){e.textContent='Enter your name, the GitHub account, the registry repository and the registry passphrase.';return}
  if(dr&&dp&&dp.length<8){e.textContent='The BCD passphrase must be at least 8 characters.';return}
- if(dr&&dp&&dp===p){e.textContent='Use a different passphrase for the BCD pass database than for the registry.';return}
+ if(dr&&dp&&dp===p){e.textContent='Use a different passphrase for the BCD database than for the registry.';return}
  if(!window.crypto||!crypto.subtle){e.textContent='This page must be opened over https.';return}
  if(/^ghp_/.test(t)||/^ghp_/.test(dt)){e.textContent='That looks like a classic token. Please use a fine-grained token limited to one repository.';return}
  e.textContent='Connecting…';const old=CFG;CFG={off,o,r,t,p,d:dr&&dp?{r:dr,t:dt,p:dp}:null};etag=null;
  const res=await pull(true);
- if(res===true){try{localStorage.setItem('bcd.cfg',JSON.stringify(CFG))}catch(x){}$('#setup').classList.remove('on');start();toast('Connected — registry loaded')}
+ if(res===true){try{localStorage.setItem('bcd.cfg',JSON.stringify(CFG))}catch(x){}stopQ();$('#setup').classList.remove('on');start();toast('Connected — registry loaded')}
  else{CFG=old;e.textContent={notfound:'Registry file not found. Check the account/repo, or add a token if the repo is private.',token:'GitHub rejected the registry token.',pass:'Wrong registry passphrase.',off:'Could not reach GitHub. Check your connection.'}[res]||'Could not connect.'}};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&CFG){pull(false);if(PS())pPull()}});
-renderAll();
-if(CFG)start();else{$('#setup').classList.add('on');pchip('saved on this device only')}
+renderAll();renderScrForm();
+if(location.hash.startsWith('#bcd=')){pendingCode=extractCode(location.hash.slice(5));history.replaceState(null,'',location.pathname+location.search);$('#setup').classList.add('on');$('#q_paste').value='(setup link opened)';$('#q_msg').className='er ok';$('#q_msg').textContent='Enter the setup PIN you were given, then press “Fill in from setup code”.'}
+else if(CFG)start();else{$('#setup').classList.add('on');pchip('saved on this device only')}
+if(CFG&&pendingCode===''&&!$('#setup').classList.contains('on')){}
 </script>
 </body></html>
