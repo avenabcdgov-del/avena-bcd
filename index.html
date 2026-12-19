@@ -283,7 +283,7 @@ async function pull(force){
   let r;try{r=await fetch(`https://api.github.com/repos/${encodeURIComponent(CFG.o)}/${encodeURIComponent(CFG.r)}/contents/data.json`,{headers:h,cache:'no-store'})}catch(e){lastErr='the browser could not reach api.github.com ('+((e&&e.message)||'network error')+')';chip('● Offline — retrying','#d98a00');return 'off'}
   if(r.status===304){chip('● Connected','#138a4b');return true}
   if(r.status===404){chip('● Registry not found','#c8202f');return 'notfound'}
-  if(r.status===401||r.status===403){chip('● Token rejected','#c8202f');return 'token'}
+  if(r.status===401||r.status===403){const rl=r.headers.get('x-ratelimit-remaining');if(r.status===403&&rl==='0'){lastErr='GitHub’s request limit was reached from this network. Wait up to an hour, or add a read-only token to raise the limit';chip('● Rate limited','#d98a00');return 'off'}chip('● Token rejected','#c8202f');return 'token'}
   if(!r.ok){lastErr='GitHub answered with status '+r.status;chip('● Offline — retrying','#d98a00');return 'off'}
   const txt=await r.text();let rem;
   try{rem=await unseal(JSON.parse(txt),CFG.p)}catch(e){chip('● Wrong passphrase','#c8202f');return 'pass'}
@@ -773,7 +773,7 @@ $('#s_go').onclick=async()=>{
  e.textContent='Connecting…';const old=CFG;CFG={off,o,r,t,p,d:dr&&dp?{r:dr,t:dt,p:dp}:null};etag=null;
  const res=await pull(true);
  if(res===true){try{localStorage.setItem('bcd.cfg',JSON.stringify(CFG))}catch(x){}stopQ();$('#setup').classList.remove('on');start();toast('Connected — registry loaded')}
- else{CFG=old;e.textContent={notfound:'Registry file not found. Check the account/repo, or add a token if the repo is private.',token:'GitHub rejected the registry token.',pass:'Wrong registry passphrase.',off:'Could not reach GitHub — '+lastErr,bug:'The registry loaded, but the page hit an error: '+lastErr}[res]||'Could not connect.'}};
+ else{CFG=old;e.textContent={notfound:'Registry file not found. Check the account/repo, or add a token if the repo is private.',token:'GitHub rejected the registry token. If the avena-id repo is public, clear the token box completely (and press Sign out first so no old token is reused). If the repo is now private, use a fine-grained token with Contents → Read-only on avena-id.',pass:'Wrong registry passphrase.',off:'Could not reach GitHub — '+lastErr,bug:'The registry loaded, but the page hit an error: '+lastErr}[res]||'Could not connect.'}};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&CFG){pull(false);if(PS())pPull()}});
 renderAll();renderScrForm();
 if(location.hash.startsWith('#bcd=')){pendingCode=extractCode(location.hash.slice(5));history.replaceState(null,'',location.pathname+location.search);$('#setup').classList.add('on');$('#q_paste').value='(setup link opened)';$('#q_msg').className='er ok';$('#q_msg').textContent='Enter the setup PIN you were given, then press “Fill in from setup code”.'}
