@@ -265,7 +265,7 @@ const KEYS=['passes','apps','watch','inc','qs'];
 const S={passes:[],apps:[],watch:[],inc:[],qs:[]};
 KEYS.forEach(k=>{try{S[k]=JSON.parse(localStorage.getItem('bcd.'+k)||'[]')}catch(e){}});
 const saveAll=()=>{try{KEYS.forEach(k=>localStorage.setItem('bcd.'+k,JSON.stringify(S[k])))}catch(e){toast('Browser storage is full')}};
-let CFG=null,db=[],LK={on:false},ann=[],etag=null,loaded=false,pollT=0,busy=false,lkT=0;
+let CFG=null,db=[],LK={on:false},ann=[],etag=null,loaded=false,pollT=0,busy=false,lkT=0,lastErr='';
 try{CFG=JSON.parse(localStorage.getItem('bcd.cfg')||'null')}catch(e){}
 let LOG=[];try{LOG=JSON.parse(localStorage.getItem('bcd.log')||'[]')}catch(e){}
 const saveLog=()=>{try{localStorage.setItem('bcd.log',JSON.stringify(LOG.slice(-500)))}catch(e){}};
@@ -280,11 +280,11 @@ async function pull(force){
  try{
   const h={'Accept':'application/vnd.github.raw+json','X-GitHub-Api-Version':'2022-11-28'};
   if(CFG.t)h.Authorization='Bearer '+CFG.t;if(etag&&!force)h['If-None-Match']=etag;
-  const r=await fetch(`https://api.github.com/repos/${encodeURIComponent(CFG.o)}/${encodeURIComponent(CFG.r)}/contents/data.json`,{headers:h,cache:'no-store'});
+  let r;try{r=await fetch(`https://api.github.com/repos/${encodeURIComponent(CFG.o)}/${encodeURIComponent(CFG.r)}/contents/data.json`,{headers:h,cache:'no-store'})}catch(e){lastErr='the browser could not reach api.github.com ('+((e&&e.message)||'network error')+')';chip('● Offline — retrying','#d98a00');return 'off'}
   if(r.status===304){chip('● Connected','#138a4b');return true}
   if(r.status===404){chip('● Registry not found','#c8202f');return 'notfound'}
   if(r.status===401||r.status===403){chip('● Token rejected','#c8202f');return 'token'}
-  if(!r.ok){chip('● Offline — retrying','#d98a00');return 'off'}
+  if(!r.ok){lastErr='GitHub answered with status '+r.status;chip('● Offline — retrying','#d98a00');return 'off'}
   const txt=await r.text();let rem;
   try{rem=await unseal(JSON.parse(txt),CFG.p)}catch(e){chip('● Wrong passphrase','#c8202f');return 'pass'}
   etag=r.headers.get('ETag');
@@ -292,7 +292,7 @@ async function pull(force){
   db=(rem.citizens||[]).filter(c=>!(dl[c.uid]&&(c.upd||0)<=dl[c.uid]));
   ann=Array.isArray(rem.ann)?rem.ann:[];LK=rem.lock||{on:false};
   loaded=true;chip('● Connected','#138a4b');renderAll();return true
- }catch(e){chip('● Offline — retrying','#d98a00');return 'off'}finally{busy=false}
+ }catch(e){lastErr=((e&&e.message)||String(e));chip('● Error','#c8202f');return 'bug'}finally{busy=false}
 }
 
 /* ---- BCD database (separate encrypted repo, optional) ---- */
@@ -371,7 +371,7 @@ function viewPass(u){const p=S.passes.find(x=>x.uid===u);if(!p)return;const s=ps
 ${wh.length?`<div class="an x"><b>⚠ Watchlist ${esc(wh[0].lvl)}:</b> ${esc(wh[0].reason)}</div>`:''}
 <div class="rg">${R('Date of birth',fmt(p.dob))}${R('Nationality',p.nat)}${R('Travel document no.',p.doc)}${R('Issued by (country)',p.docc)}${R('Purpose of visit',p.purpose)}${R('Valid',fmt(p.from)+' – '+fmt(p.until))}${R('Entries allowed',p.entries+' · used '+entriesN(p))}${R('Entry point',p.port)}${R('Transport',p.trans)}${R('Vehicle / registration',p.reg)}${R('Group size',p.group)}${R('Contact phone',p.phone)}${R('Host citizen ID',p.host?p.host+(h?' · '+h.name:' (not found in registry)'):'')}${R('Staying at',p.stay)}${R('Goods declared',p.goods,1)}${R('Conditions / restricted areas',p.cond,1)}${R('Notes',p.notes,1)}${R('Issued by',(p.by||'')+' · '+when(p.t||0))}${R('Security seal',pseal(p))}</div>
 ${cardPreview(p)}
-<div class="row" style="margin:6px 0 14px"><button class="btn gn" data-act="pentry" data-u="${esc(p.uid)}">Record entry</button><button class="btn pr" data-act="pexit" data-u="${esc(p.uid)}">Record exit</button><button class="btn" data-act="pextend" data-u="${esc(p.uid)}">Extend</button><button class="btn" data-act="pnote" data-u="${esc(p.uid)}">Add note</button><button class="btn" data-act="pedit" data-u="${esc(p.uid)}">Edit</button><button class="btn" data-act="pinc" data-u="${esc(p.uid)}">Report incident</button><button class="btn" data-act="pprint" data-u="${esc(p.uid)}">🖨 Print pass</button>${p.st==='Revoked'?`<button class="btn" data-act="preinstate" data-u="${esc(p.uid)}">Reinstate</button>`:`<button class="btn dg" data-act="prevoke" data-u="${esc(p.uid)}">Revoke</button>`}<button class="btn" data-act="mclose">Close</button></div>
+<div class="row" style="margin:6px 0 14px"><button class="btn gn" data-act="entrystart" data-u="${esc(p.uid)}">Entry check</button><button class="btn pr" data-act="pexit" data-u="${esc(p.uid)}">Record exit</button><button class="btn" data-act="pextend" data-u="${esc(p.uid)}">Extend</button><button class="btn" data-act="pnote" data-u="${esc(p.uid)}">Add note</button><button class="btn" data-act="pedit" data-u="${esc(p.uid)}">Edit</button><button class="btn" data-act="pinc" data-u="${esc(p.uid)}">Report incident</button><button class="btn" data-act="pprint" data-u="${esc(p.uid)}">🖨 Print pass</button>${p.st==='Revoked'?`<button class="btn" data-act="preinstate" data-u="${esc(p.uid)}">Reinstate</button>`:`<button class="btn dg" data-act="prevoke" data-u="${esc(p.uid)}">Revoke</button>`}<button class="btn" data-act="mclose">Close</button></div>
 <div class="lab">Activity on this pass</div><div class="tl">${evs(p).reverse().map(e=>`<div><b>${esc(EVN[e.y]||e.y)}</b> <small>${when(e.t)}${e.off?' · '+esc(e.off):''}</small>${e.x?`<br>${esc(e.x)}`:''}</div>`).join('')||'<div class="mu">No activity yet.</div>'}</div>`)}
 function passAct(a,u){const p0=S.passes.find(x=>x.uid===u);if(!p0)return;const p=JSON.parse(JSON.stringify(p0));
  if(a==='entry'||a==='exit'){if(lvl()>=3)return;const s=pstat(p);
@@ -537,6 +537,54 @@ function incAct(a,u){const i0=S.inc.find(x=>x.uid===u);if(!i0)return;const i=JSO
  else if(a==='reopen'){i.status='Open'}
  putItem('inc',i);viewInc(u)}
 
+/* ---- entry check (at the border, arriving with a pass) ---- */
+let ePass='',lastRefusal='',erd=null;
+function resetEntry(){ePass='';$('#eform').innerHTML='';$('#eres').innerHTML='';$('#ein').focus()}
+function stopE(){try{erd&&erd.reset()}catch(e){}erd=null;$('#ecam').hidden=true;$('#eCam').textContent='Start camera'}
+$('#ecam').hidden=true;
+$('#eCam').onclick=async()=>{if(erd){stopE();return}if(typeof ZXing==='undefined'){toast('Scanner library did not load');return}if(lvl()===3){toast('Lockdown in effect');return}
+ $('#ecam').hidden=false;erd=new ZXing.BrowserMultiFormatReader();$('#eCam').textContent='Stop camera';
+ try{await erd.decodeFromVideoDevice(null,'evid',r=>{if(!r)return;const t=r.getText();stopE();loadEntry(t)})}catch(e){stopE();toast('Camera unavailable — allow access, or type the pass number')}};
+$('#ein').onkeydown=e=>{if(e.key==='Enter'){loadEntry($('#ein').value);$('#ein').value=''}};
+function loadEntry(raw){
+ if(!loaded){toast('Not connected to the registry yet');return}
+ if(lvl()===3){toast('Lockdown in effect — entry checks are suspended');return}
+ raw=String(raw||'').trim();if(!raw)return;
+ const g=k=>{const m=new RegExp('^'+k+':[ \\t]*(.*)$','im').exec(raw);return m?m[1].trim():''};
+ const isQr=/^PASS:/im.test(raw),num=(isQr?g('PASS'):raw).toUpperCase(),p=S.passes.find(x=>x.num.toUpperCase()===num);
+ if(!p){ePass='';$('#eform').innerHTML='';$('#eres').innerHTML=`<div class="dec x"><h3>✖ NO PASS FOUND</h3><div class="mono">${esc(num)}</div><p>This pass number is not in the visitor pass database. Check that this device is connected to the BCD repository, or send the visitor to apply for a pass.</p></div>`;feedback('bad');return}
+ let why='';
+ if(isQr&&g('NAME')&&g('NAME').toUpperCase()!==String(p.name).trim().toUpperCase())why='The name on this pass does not match the registered pass (possible forgery).';
+ else if(isQr&&g('SEAL')&&g('SEAL').toUpperCase()!==pseal(p))why='The security seal does not match the record (possible forgery).';
+ entryPass(p,{why})}
+function entryPass(p,ctx){ePass=p.uid;$('#eres').innerHTML='';
+ const reasons=[];if(ctx.why)reasons.push(ctx.why);const s=pstat(p);if(s.v!=='VALID')reasons.push('Pass status is '+s.v+'.');
+ const wb=watchHits(p.name,p.dob,p.doc).find(w=>w.lvl==='Ban');if(wb)reasons.push('On the BCD watchlist (ban): '+wb.reason);
+ const wa=watchHits(p.name,p.dob,p.doc).filter(w=>w.lvl==='Alert');
+ const ph=typeof p.photo==='string'&&p.photo.startsWith('data:image/')?`<img src="${esc(p.photo)}" alt="">`:'<div class="np">No photo</div>';
+ const summary=`<div class="ckc" style="border-radius:12px;margin:12px 0">${ph}<div><h2>${esc(p.name)}</h2><div class="mono">${esc(p.num)}</div><div class="kv"><i>Pass</i>${esc(p.type)} · ${esc(p.purpose)||'—'}</div><div class="kv"><i>Valid</i>${fmt(p.from)} – ${fmt(p.until)} · ${esc(p.entries)} entry</div><div class="kv"><i>Nationality</i>${esc(p.nat)||'—'}</div>${p.cond?`<div class="kv"><i>Conditions</i>${esc(p.cond)}</div>`:''}${inside(p)?'<div class="kv" style="color:#f2b24c">Already recorded as inside Avena</div>':''}</div></div>`;
+ if(reasons.length){refuseEntry(p,reasons,[],summary,0,0);return}
+ $('#eform').innerHTML=summary+(wa.length?`<div class="an w"><b>Watchlist alert:</b> ${esc(wa[0].reason)}</div>`:'')+'<div class="an"><b>Pass checks passed automatically.</b> Compare the photo with the person, then ask the questions.</div>'+qBlock('entry')+'<div class="er" id="e_err"></div><div class="row"><button class="btn gn" data-act="eeval">Decide entry</button><button class="btn" data-act="enew">Cancel</button></div>'}
+function refuseEntry(p,reasons,ans,summary,crit,minor){
+ const q=JSON.parse(JSON.stringify(p));addEv(q,'refused',reasons.join(' | ').slice(0,400));putPass(q);
+ putItem('apps',{uid:rid(),kind:'entry',t:Date.now(),by:officer(),name:p.name,dob:p.dob,nat:p.nat,doc:p.num,docc:'',res:'denied',reasons,notes:[],ans,crit,minor,cd:true,passUid:p.uid});
+ lastRefusal='Entry refused for '+p.name+' ('+p.num+'): '+reasons.join('; ');feedback('bad');
+ $('#eform').innerHTML='';
+ $('#eres').innerHTML=summary+`<div class="dec x"><h3>✖ ENTRY REFUSED</h3><ul>${reasons.map(r=>`<li>${esc(r)}</li>`).join('')}</ul><div class="row" style="margin-top:12px"><button class="btn dg" data-act="einc" data-u="${esc(p.uid)}">File incident report</button><button class="btn" data-act="enew">Next visitor</button></div></div>`}
+function evalEntry(){const p=S.passes.find(x=>x.uid===ePass);if(!p)return;const er=$('#e_err');er.textContent='';
+ const cl=collect('entry');if(cl.missing){er.textContent='Answer every question ('+cl.missing+' left).';return}
+ const reasons=cl.reasons.slice();if(cl.minor>=MINOR_LIMIT)reasons.push(cl.minor+' minor concerns (limit is '+(MINOR_LIMIT-1)+')');
+ const sm=$('#eform .ckc'),summary=sm?sm.outerHTML:'';
+ if(reasons.length){refuseEntry(p,reasons,cl.ans,summary,cl.crit,cl.minor);return}
+ if(inside(p)&&!confirm('This visitor is already recorded as inside Avena. Record another entry?'))return;
+ const notes=cl.notes.slice();if(cl.minor===1)notes.push('1 minor concern noted');
+ const q=JSON.parse(JSON.stringify(p));addEv(q,'entry','Entry screening passed'+(notes.length?' · '+notes.join(' · ').slice(0,300):''));putPass(q);
+ putItem('apps',{uid:rid(),kind:'entry',t:Date.now(),by:officer(),name:p.name,dob:p.dob,nat:p.nat,doc:p.num,docc:'',res:'approved',reasons:[],notes,ans:cl.ans,crit:0,minor:cl.minor,cd:true,passUid:p.uid});
+ feedback('ok');$('#eform').innerHTML='';
+ $('#eres').innerHTML=summary+`<div class="dec ok"><h3>✔ ENTRY APPROVED</h3><div>Entry has been recorded on pass <b>${esc(p.num)}</b>.</div>${notes.length?'<div class="wn" style="margin-top:6px">'+notes.map(esc).join('<br>')+'</div>':''}<div class="row" style="margin-top:12px"><button class="btn" data-act="enew">Next visitor</button></div></div>`}
+function renderEntries(){const rows=S.apps.filter(a=>a.kind==='entry').sort((a,b)=>b.t-a.t).slice(0,100);
+ $('#entb').innerHTML=rows.length?rows.map(a=>`<tr><td>${when(a.t)}</td><td><b>${esc(a.name)}</b></td><td class="mono">${esc(a.doc)}</td><td><span class="tag ${a.res==='approved'?'':'x'}">${a.res==='approved'?'ADMITTED':'REFUSED'}</span></td><td style="white-space:normal;max-width:340px">${esc((a.reasons||[]).concat(a.notes||[]).join(' · '))||'—'}</td><td>${esc(a.by)||'—'}</td><td><button class="btn sm pr" data-act="appview" data-u="${esc(a.uid)}">View</button></td></tr>`).join(''):'<tr><td colspan="7" class="mu">No entry checks yet.</td></tr>'}
+
 /* ---- citizen directory ---- */
 function renderDir(){const b=$('#dirb');
  if(!loaded){b.innerHTML='<tr><td colspan="7" class="mu">Not connected to the registry yet.</td></tr>';$('#dcnt').textContent='';return}
@@ -606,7 +654,7 @@ function verifyPass(raw){
  if(p){const q=JSON.parse(JSON.stringify(p));addEv(q,'check',r.v+' · '+$('#dir').value);putPass(q);
   const ph=typeof p.photo==='string'&&p.photo.startsWith('data:image/')?`<img src="${esc(p.photo)}" alt="">`:'<div class="np">No photo</div>',n=lvl();
   const det=n>=2?`<div class="kv"><i>Record</i>Sealed — Level ${n} lockdown</div>`:`<div class="kv"><i>Pass type</i>${esc(p.type)} · ${esc(p.purpose)||'—'}</div><div class="kv"><i>Nationality</i>${esc(p.nat)||'—'}</div><div class="kv"><i>Valid</i>${fmt(p.from)} – ${fmt(p.until)} · ${esc(p.entries)} entry</div><div class="kv"><i>Status</i>${inside(p)?'Currently inside Avena':'Not inside Avena'}</div>${p.cond?`<div class="kv"><i>Conditions</i>${esc(p.cond)}</div>`:''}`;
-  body=`<div class="ckc">${ph}<div><h2>${esc(p.name)}</h2><div class="mono">${esc(p.num)}</div>${det}<div class="row" style="margin-top:10px"><button class="btn gn" data-act="pentry" data-u="${esc(p.uid)}">Record entry</button><button class="btn pr" data-act="pexit" data-u="${esc(p.uid)}">Record exit</button><button class="btn" data-act="pview" data-u="${esc(p.uid)}">Full pass</button></div></div></div>`}
+  body=`<div class="ckc">${ph}<div><h2>${esc(p.name)}</h2><div class="mono">${esc(p.num)}</div>${det}<div class="row" style="margin-top:10px"><button class="btn gn" data-act="entrystart" data-u="${esc(p.uid)}">Start entry check</button><button class="btn pr" data-act="pexit" data-u="${esc(p.uid)}">Record exit</button><button class="btn" data-act="pview" data-u="${esc(p.uid)}">Full pass</button></div></div></div>`}
  else body=`<div class="ckc"><div><h2>No pass found</h2><div class="mono">${esc(num)}</div><p>This pass number is not in the visitor pass database. Check that this device is connected to the BCD repository.</p></div></div>`;
  showRes(`<div class="vd ${r.k}">${r.v}</div>`+(r.why?`<div class="ckw">⚠ ${esc(r.why)}</div>`:r.note?`<div class="ckw n">${esc(r.note)}</div>`:'')+body)}
 $('#bGo').onclick=()=>{verify($('#idin').value);$('#idin').value=''};
@@ -635,7 +683,7 @@ function passCsv(){if(!S.passes.length){toast('No passes to export');return}
  dl('bcd-passes-'+today()+'.csv',[cols.concat(['status','inside','entries used']).map(q).join(',')].concat(S.passes.map(p=>cols.map(k=>q(p[k])).concat([q(pstat(p).v),q(inside(p)?'Yes':'No'),q(entriesN(p))]).join(','))))}
 
 /* ---- navigation + click handling ---- */
-const TABS=['verify','scr','pass','watch','inc','dir','log'];
+const TABS=['verify','scr','entry','pass','watch','inc','dir','log'];
 function tab(n){TABS.forEach(t=>{$('#v_'+t).hidden=t!==n;$('#n_'+t).classList.toggle('on',t===n)});if(n==='dir')renderDir();if(n==='scr'&&!$('#sc_name'))renderScrForm();if(n==='log')renderLog()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b){if(e.target.id==='ov')closeM();return}
  const a=b.dataset.act,u=b.dataset.u;if(b.tagName==='A')e.preventDefault();
@@ -652,6 +700,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
  else if(a==='pcsv')passCsv();
  else if(a==='sceval')evaluate();
  else if(a==='scnew')renderScrForm();
+ else if(a==='eload'){loadEntry($('#ein').value);$('#ein').value=''}
+ else if(a==='eeval')evalEntry();
+ else if(a==='enew')resetEntry();
+ else if(a==='einc'){const p=S.passes.find(x=>x.uid===u);iform({type:'Refused entry',subject:p?p.name:'',ref:p?p.num:'',desc:lastRefusal})}
+ else if(a==='entrystart'){const p=S.passes.find(x=>x.uid===u);if(p){closeM();tab('entry');entryPass(p,{})}}
  else if(a==='scrpass'){closeM();pform('',u)}
  else if(a==='scrwatch'){const ap=S.apps.find(x=>x.uid===u);if(ap){closeM();wform({name:ap.name,dob:ap.dob,doc:ap.doc,reason:(ap.reasons||[]).join('; ').slice(0,200),until:addD(today(),30)});tab('watch')}}
  else if(a==='appview')viewApp(u);
@@ -720,7 +773,7 @@ $('#s_go').onclick=async()=>{
  e.textContent='Connecting…';const old=CFG;CFG={off,o,r,t,p,d:dr&&dp?{r:dr,t:dt,p:dp}:null};etag=null;
  const res=await pull(true);
  if(res===true){try{localStorage.setItem('bcd.cfg',JSON.stringify(CFG))}catch(x){}stopQ();$('#setup').classList.remove('on');start();toast('Connected — registry loaded')}
- else{CFG=old;e.textContent={notfound:'Registry file not found. Check the account/repo, or add a token if the repo is private.',token:'GitHub rejected the registry token.',pass:'Wrong registry passphrase.',off:'Could not reach GitHub. Check your connection.'}[res]||'Could not connect.'}};
+ else{CFG=old;e.textContent={notfound:'Registry file not found. Check the account/repo, or add a token if the repo is private.',token:'GitHub rejected the registry token.',pass:'Wrong registry passphrase.',off:'Could not reach GitHub — '+lastErr,bug:'The registry loaded, but the page hit an error: '+lastErr}[res]||'Could not connect.'}};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&CFG){pull(false);if(PS())pPull()}});
 renderAll();renderScrForm();
 if(location.hash.startsWith('#bcd=')){pendingCode=extractCode(location.hash.slice(5));history.replaceState(null,'',location.pathname+location.search);$('#setup').classList.add('on');$('#q_paste').value='(setup link opened)';$('#q_msg').className='er ok';$('#q_msg').textContent='Enter the setup PIN you were given, then press “Fill in from setup code”.'}
