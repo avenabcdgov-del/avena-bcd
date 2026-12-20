@@ -781,7 +781,7 @@ const cp=(t,m)=>{(navigator.clipboard?navigator.clipboard.writeText(t):Promise.r
 $('#g_cp').onclick=()=>cp($('#g_code').value,'Setup code copied');$('#g_cl').onclick=()=>cp($('#g_out').dataset.link||'','Setup link copied');
 
 /* ---- BCD lockdown (start / release) ---- */
-const MASTER='eb4814528e1412fc137d07fab00291e0da99db302ce6a0ea580521d3f2f629d3';
+const MASTER='f69b8ed975b856e68aae360820a43eb0e09b40ee51f9f368e1847086cff387e1';
 const hh=async(t,salt)=>{const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(t),'PBKDF2',false,['deriveBits']),b=await crypto.subtle.deriveBits({name:'PBKDF2',salt:new TextEncoder().encode(salt),iterations:100000,hash:'SHA-256'},k,256);return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')};
 function lkForm(){openM(`<h2 style="margin:0 0 10px;letter-spacing:3px;color:#ff8a8a">INITIATE BCD LOCKDOWN</h2><div class="mu" style="margin-bottom:10px">${PS()?'Applies on every BCD device that shares the BCD database (within about a minute).':'⚠ The BCD database is not connected, so this lockdown only applies on this device.'}</div>
 <div class="fg"><div class="w"><div class="lab">Lockdown level</div><select id="lf_lv"><option value="1">Level 1 — Issuing freeze (no new applications, passes, edits, extensions or printing)</option><option value="2">Level 2 — Records sealed (+ records hidden, new entries suspended)</option><option value="3" selected>Level 3 — Full lockdown (everything suspended)</option></select></div>
