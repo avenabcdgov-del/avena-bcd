@@ -77,6 +77,10 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px;bord
 .dec{border-radius:12px;padding:16px;margin-top:14px;border:2px solid var(--ln)}.dec.ok{border-color:var(--gn);background:#0f2a1b}.dec.x{border-color:var(--rd);background:#2a1014}
 .dec h3{margin:0 0 6px;font:700 30px 'Barlow Semi Condensed',sans-serif;letter-spacing:5px}
 .setqr{width:min(320px,100%);aspect-ratio:1;background:#fff;padding:12px;border-radius:8px;margin:auto}.setqr svg{width:100%;height:100%;display:block}
+#wl{position:fixed;inset:0;z-index:85;display:none;place-items:center;padding:16px;background:#000d;overflow:auto}#wl.on{display:grid}
+.wlbox{max-width:560px;width:100%;border-radius:14px;overflow:hidden;border:3px solid var(--am);background:#14100a;margin:auto}.wlbox.ban{border-color:var(--rd);background:#1a0a0d}
+.wlh{padding:16px;text-align:center;font:700 34px 'Barlow Semi Condensed',sans-serif;letter-spacing:6px;background:var(--am);color:#1a1000}.wlbox.ban .wlh{background:var(--rd);color:#fff;animation:wlf .6s steps(2) infinite}
+@keyframes wlf{50%{background:#5e0b14}}.wlb{padding:16px}
 #toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0));transform:translate(-50%,30px);background:#1b2634;border:1px solid var(--ln);padding:10px 18px;border-radius:8px;opacity:0;transition:.3s;pointer-events:none;z-index:99}#toast.on{opacity:1;transform:translate(-50%,0)}
 /* visitor pass card: 856x540 design px (85.6x54 mm at 10px/mm) */
 .pcard{position:relative;width:856px;height:540px;border-radius:32px;overflow:hidden;color:#14202e;font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;background:linear-gradient(135deg,#fbfaf5,#e9efe9 55%,#e1e8f3);text-align:left;box-shadow:0 12px 30px #0006}
@@ -169,7 +173,7 @@ body{background:#fff}
 <main id="v_watch" hidden>
 <section class="pnl full"><div class="row" style="margin-bottom:12px"><h2 style="margin:0">Watchlist</h2><span class="sp"></span><button class="btn gn" data-act="wnew">+ Add to watchlist</button></div>
 <p class="mu" style="margin:0 0 12px">“Ban” stops a person from getting a pass. “Alert” shows a warning to officers but does not block.</p>
-<div class="tw"><table><thead><tr><th>Name</th><th>Date of birth</th><th>Document no.</th><th>Level</th><th>Reason</th><th>Until</th><th>Added by</th><th>Status</th><th></th></tr></thead><tbody id="wb"></tbody></table></div></section>
+<div class="tw"><table><thead><tr><th>Name</th><th>Date of birth</th><th>ID code / pass / document</th><th>Level</th><th>Reason</th><th>Until</th><th>Added by</th><th>Scans</th><th>Status</th><th></th></tr></thead><tbody id="wb"></tbody></table></div></section>
 </main>
 
 <!-- INCIDENTS -->
@@ -225,7 +229,7 @@ body{background:#fff}
 <div class="row"><button class="btn pr" id="g_go">Create setup code</button></div><div class="er" id="g_err"></div>
 <div id="g_out" hidden><div class="setqr" id="g_qr"></div><textarea id="g_code" rows="3" readonly style="font:12px monospace;margin-top:10px" onclick="this.select()"></textarea><div class="row" style="margin-top:8px"><button class="btn sm pr" id="g_cp">Copy code</button><button class="btn sm" id="g_cl">Copy link</button></div></div></div>
 </div></div>
-<div id="ov"><div id="mb"></div></div>
+<div id="wl"></div><div id="ov"><div id="mb"></div></div>
 <div id="sheet"></div><div id="toast"></div>
 
 <script>
@@ -375,14 +379,21 @@ function cardPreview(p){const sc=Math.min(.55,(innerWidth-90)/856);return `<div 
 function openM(h){$('#mb').innerHTML=h;$('#ov').classList.add('on')}
 function closeM(){$('#ov').classList.remove('on');$('#mb').innerHTML=''}
 const R=(l,v,w)=>`<div class="rr ${w?'w':''}"><i>${l}</i><b>${esc(v)||'—'}</b></div>`;
-function watchHits(name,dob,doc){const n=x=>String(x||'').trim().toLowerCase().replace(/\s+/g,' ');
- return S.watch.filter(w=>w.on!==false&&(!w.until||w.until>=today())&&((doc&&w.doc&&n(doc)===n(w.doc))||(n(name)&&n(name)===n(w.name)&&(!w.dob||!dob||w.dob===dob))))}
-function viewPass(u){if(sealedGuard())return;const p=S.passes.find(x=>x.uid===u);if(!p)return;const s=pstat(p),h=p.host?citById(p.host):null,wh=watchHits(p.name,p.dob,p.doc);
+function wMatch(w,x){const n=v=>String(v||'').trim().toLowerCase().replace(/\s+/g,' ');
+ if(w.idc&&x.idc&&n(w.idc)===n(x.idc))return 'ID code';
+ if(w.pass&&x.pass&&n(w.pass)===n(x.pass))return 'pass number';
+ if(w.doc&&x.doc&&n(w.doc)===n(x.doc))return 'travel document';
+ const nm=n(w.name)&&n(w.name)===n(x.name);
+ if(nm&&w.dob&&x.dob&&w.dob===x.dob)return 'name and date of birth';
+ if(nm&&!w.idc&&!w.pass&&!w.doc&&!w.dob)return 'name';
+ return ''}
+function watchHits(name,dob,doc,idc,pass){const x={name,dob,doc,idc,pass};return S.watch.filter(w=>w.on!==false&&(!w.until||w.until>=today())).map(w=>({...w,_m:wMatch(w,x)})).filter(w=>w._m)}
+function viewPass(u){if(sealedGuard())return;const p=S.passes.find(x=>x.uid===u);if(!p)return;const s=pstat(p),h=p.host?citById(p.host):null,wh=watchHits(p.name,p.dob,p.doc,'',p.num);
  openM(`<div class="rh">${typeof p.photo==='string'&&p.photo.startsWith('data:image/')?`<img src="${esc(p.photo)}" alt="" style="border-radius:6px;object-fit:cover">`:'<div class="np">No photo</div>'}<div><h2>${esc(p.name)}</h2><div class="mono" style="margin-bottom:6px">${esc(p.num)}</div><span class="tag ${tagK(s.k)}">${s.v}</span> ${overstay(p)?'<span class="tag x">OVERSTAY</span>':inside(p)?'<span class="tag b">INSIDE AVENA</span>':''} <span class="tag g">${esc(p.type)}</span></div></div>
 ${wh.length?`<div class="an x"><b>⚠ Watchlist ${esc(wh[0].lvl)}:</b> ${esc(wh[0].reason)}</div>`:''}
 <div class="rg">${R('Date of birth',fmt(p.dob))}${R('Nationality',p.nat)}${R('Travel document no.',p.doc)}${R('Issued by (country)',p.docc)}${R('Purpose of visit',p.purpose)}${R('Valid',fmt(p.from)+' – '+fmt(p.until))}${R('Entries allowed',p.entries+' · used '+entriesN(p))}${R('Entry point',p.port)}${R('Transport',p.trans)}${R('Vehicle / registration',p.reg)}${R('Group size',p.group)}${R('Contact phone',p.phone)}${R('Host citizen ID',p.host?p.host+(h?' · '+h.name:' (not found in registry)'):'')}${R('Staying at',p.stay)}${R('Goods declared',p.goods,1)}${R('Conditions / restricted areas',p.cond,1)}${R('Notes',p.notes,1)}${R('Issued by',(p.by||'')+' · '+when(p.t||0))}${R('Security seal',pseal(p))}</div>
 ${cardPreview(p)}
-<div class="row" style="margin:6px 0 14px"><button class="btn gn" data-act="entrystart" data-u="${esc(p.uid)}">Entry check</button><button class="btn pr" data-act="pexit" data-u="${esc(p.uid)}">Record exit</button><button class="btn" data-act="pextend" data-u="${esc(p.uid)}">Extend</button><button class="btn" data-act="pnote" data-u="${esc(p.uid)}">Add note</button><button class="btn" data-act="pedit" data-u="${esc(p.uid)}">Edit</button><button class="btn" data-act="pinc" data-u="${esc(p.uid)}">Report incident</button><button class="btn" data-act="pprint" data-u="${esc(p.uid)}">🖨 Print pass</button>${p.st==='Revoked'?`<button class="btn" data-act="preinstate" data-u="${esc(p.uid)}">Reinstate</button>`:`<button class="btn dg" data-act="prevoke" data-u="${esc(p.uid)}">Revoke</button>`}<button class="btn" data-act="mclose">Close</button></div>
+<div class="row" style="margin:6px 0 14px"><button class="btn gn" data-act="entrystart" data-u="${esc(p.uid)}">Entry check</button><button class="btn pr" data-act="pexit" data-u="${esc(p.uid)}">Record exit</button><button class="btn" data-act="pextend" data-u="${esc(p.uid)}">Extend</button><button class="btn" data-act="pnote" data-u="${esc(p.uid)}">Add note</button><button class="btn" data-act="pedit" data-u="${esc(p.uid)}">Edit</button><button class="btn" data-act="pinc" data-u="${esc(p.uid)}">Report incident</button><button class="btn dg" data-act="wfrompass" data-u="${esc(p.uid)}">Add to watchlist</button><button class="btn" data-act="pprint" data-u="${esc(p.uid)}">🖨 Print pass</button>${p.st==='Revoked'?`<button class="btn" data-act="preinstate" data-u="${esc(p.uid)}">Reinstate</button>`:`<button class="btn dg" data-act="prevoke" data-u="${esc(p.uid)}">Revoke</button>`}<button class="btn" data-act="mclose">Close</button></div>
 <div class="lab">Activity on this pass</div><div class="tl">${evs(p).reverse().map(e=>`<div><b>${esc(EVN[e.y]||e.y)}</b> <small>${when(e.t)}${e.off?' · '+esc(e.off):''}</small>${e.x?`<br>${esc(e.x)}`:''}</div>`).join('')||'<div class="mu">No activity yet.</div>'}</div>`)}
 function passAct(a,u){const p0=S.passes.find(x=>x.uid===u);if(!p0)return;const p=JSON.parse(JSON.stringify(p0));
  if(a==='entry'||a==='exit'){if(lvl()>=3)return;if(a==='entry'&&noEntries())return;const s=pstat(p);
@@ -420,7 +431,7 @@ function hostHint(){const e=$('#pf_hn');if(!e)return;const id=$('#pf_host').valu
 function photoIn(f){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const W=240,H=310,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d'),s=Math.max(W/im.width,H/im.height),w=im.width*s,h=im.height*s;x.fillStyle='#dfe5ea';x.fillRect(0,0,W,H);x.drawImage(im,(W-w)/2,(H-h)*.2,w,h);pfPhoto=cv.toDataURL('image/jpeg',.7);const t=$('#pf_th');if(t){t.style.backgroundImage=`url(${pfPhoto})`;t.textContent=''}};im.onerror=()=>toast('Could not read that image');im.src=r.result};r.readAsDataURL(f)}
 document.addEventListener('change',e=>{if(e.target.id==='pf_ph'||e.target.id==='pf_ph2'){const f=e.target.files[0];e.target.value='';if(f)photoIn(f)}
  if(e.target.id==='pf_dur'&&e.target.value){const f=$('#pf_from').value;if(okDate(f))$('#pf_until').value=addD(f,+e.target.value-1)}});
-document.addEventListener('input',e=>{if(e.target.id==='pf_host')hostHint()});
+document.addEventListener('input',e=>{if(e.target.id==='pf_host')hostHint();if(e.target.id==='wf_q')wfSearch()});
 function savePass(){if(frozenPass())return;const g=k=>($('#pf_'+k).value||'').trim(),er=$('#pf_err'),p0=editU?S.passes.find(x=>x.uid===editU):null;
  const o={...(p0?JSON.parse(JSON.stringify(p0)):{}),type:g('type'),entries:g('entries'),from:g('from'),until:g('until'),trans:g('trans'),photo:pfPhoto};
  FLD.forEach(([k])=>{o[k]=g(k)});
@@ -487,7 +498,8 @@ function evaluate(){
  if(!a.name){er.textContent='Enter the applicant’s full name.';return}
  if(!okDate(a.dob)||a.dob>today()){er.textContent='Enter a valid date of birth.';return}
  const reasons=[],notes=[];let crit=0,minor=0,blocked=false,cd=false;
- watchHits(a.name,a.dob,a.doc).forEach(w=>{if(w.lvl==='Ban'){blocked=true;reasons.push('On the BCD watchlist (ban): '+w.reason)}else notes.push('Watchlist alert: '+w.reason)});
+ const wlh=watchHits(a.name,a.dob,a.doc);if(wlh.length)wlAlert(wlh,{name:a.name,ref:a.doc,where:'Pass application'});
+ wlh.forEach(w=>{if(w.lvl==='Ban'){blocked=true;reasons.push('On the BCD watchlist (ban): '+w.reason)}else notes.push('Watchlist alert: '+w.reason)});
  const c=cooldownFor(a);if(c){blocked=true;cd=true;reasons.push('A previous application was denied on '+fmt(c.date)+'. Re-applying is blocked until '+fmt(c.until)+'.')}
  const cl=collect('apply'),ans=cl.ans,missing=cl.missing;crit+=cl.crit;minor+=cl.minor;reasons.push(...cl.reasons);notes.push(...cl.notes);
  if(!blocked&&missing){er.textContent='Answer every question ('+missing+' left).';return}
@@ -523,12 +535,41 @@ function saveQs(){if(frozenPass())return;const rows=[...document.querySelectorAl
  saveAll();schedulePush();closeM();renderScrForm();toast(n?'Questions saved':'No changes')}
 
 /* ---- watchlist ---- */
-function renderWatch(){if(sealedNow()){$('#wb').innerHTML=sealedRow(9);return}const rows=S.watch.slice().sort((a,b)=>(b.t||0)-(a.t||0));
- $('#wb').innerHTML=rows.length?rows.map(w=>{const act=w.on!==false&&(!w.until||w.until>=today());return `<tr><td><b>${esc(w.name)}</b></td><td>${fmt(w.dob)||'—'}</td><td class="mono">${esc(w.doc)||'—'}</td><td><span class="tag ${w.lvl==='Ban'?'x':'w'}">${esc(w.lvl)}</span></td><td style="white-space:normal;max-width:300px">${esc(w.reason)}</td><td>${fmt(w.until)||'No end date'}</td><td>${esc(w.by)||'—'}</td><td><span class="tag ${act?'x':'g'}">${act?'ACTIVE':'INACTIVE'}</span></td><td>${w.on!==false?`<button class="btn sm" data-act="wlift" data-u="${esc(w.uid)}">Lift</button>`:`<button class="btn sm" data-act="wreact" data-u="${esc(w.uid)}">Reactivate</button>`}</td></tr>`}).join(''):'<tr><td colspan="9" class="mu">The watchlist is empty.</td></tr>'}
-function wform(pre){pre=pre||{};openM(`<h2 style="margin:0 0 12px;letter-spacing:3px">ADD TO WATCHLIST</h2><div class="fg"><div class="w"><div class="lab">Full name</div><input type="text" id="wf_name" value="${esc(pre.name)}"></div><div><div class="lab">Date of birth (optional)</div><input type="date" id="wf_dob" value="${esc(pre.dob)}"></div><div><div class="lab">Travel document no. (optional)</div><input type="text" id="wf_doc" value="${esc(pre.doc)}"></div><div><div class="lab">Level</div><select id="wf_lvl"><option value="Ban">Ban — blocks passes</option><option value="Alert">Alert — warns officers</option></select></div><div><div class="lab">Until (optional)</div><input type="date" id="wf_until" value="${esc(pre.until)}"></div><div class="w"><div class="lab">Reason</div><input type="text" id="wf_reason" value="${esc(pre.reason)}"></div></div><div class="er" id="wf_err" style="margin-top:8px"></div><div class="row"><button class="btn gn" data-act="wsave">Add</button><button class="btn" data-act="mclose">Cancel</button></div>`)}
+function renderWatch(){if(sealedNow()){$('#wb').innerHTML=sealedRow(10);return}const rows=S.watch.slice().sort((a,b)=>(b.t||0)-(a.t||0));
+ $('#wb').innerHTML=rows.length?rows.map(w=>{const act=w.on!==false&&(!w.until||w.until>=today()),h=w.hits||[],l=h[h.length-1],ids=[w.idc?'ID '+w.idc:'',w.pass?'Pass '+w.pass:'',w.doc?'Doc '+w.doc:''].filter(Boolean);
+  return `<tr><td><b>${esc(w.name)}</b></td><td>${fmt(w.dob)||'—'}</td><td class="mono" style="white-space:normal">${ids.map(esc).join('<br>')||'—'}</td><td><span class="tag ${w.lvl==='Ban'?'x':'w'}">${esc(w.lvl)}</span></td><td style="white-space:normal;max-width:300px">${esc(w.reason)}</td><td>${fmt(w.until)||'No end date'}</td><td>${esc(w.by)||'—'}</td><td>${l?h.length+' scan'+(h.length===1?'':'s')+'<br><span class="mu">last '+when(l.t)+(l.where?' · '+esc(l.where):'')+'</span>':'—'}</td><td><span class="tag ${act?'x':'g'}">${act?'ACTIVE':'INACTIVE'}</span></td><td><div class="row"><button class="btn sm" data-act="wedit" data-u="${esc(w.uid)}">Edit</button>${w.on!==false?`<button class="btn sm" data-act="wlift" data-u="${esc(w.uid)}">Lift</button>`:`<button class="btn sm" data-act="wreact" data-u="${esc(w.uid)}">Reactivate</button>`}</div></td></tr>`}).join(''):'<tr><td colspan="10" class="mu">The watchlist is empty.</td></tr>'}
+let editWU='',wlLast=null;
+function wform(pre,uid){pre=pre||{};editWU=uid||'';openM(`<h2 style="margin:0 0 12px;letter-spacing:3px">${uid?'EDIT WATCHLIST ENTRY':'ADD TO WATCHLIST'}</h2>
+<div class="fg"><div class="w"><div class="lab">Find a citizen in the registry (optional)</div><input type="text" id="wf_q" placeholder="Search by name or ID code…" autocomplete="off"><div id="wf_res"></div></div>
+<div class="w"><div class="lab">Full name</div><input type="text" id="wf_name" value="${esc(pre.name)}"></div>
+<div><div class="lab">Citizen ID code</div><input type="text" id="wf_idc" value="${esc(pre.idc)}" autocomplete="off"></div>
+<div><div class="lab">Visitor pass number</div><input type="text" id="wf_pass" value="${esc(pre.pass)}" placeholder="VP-2026-12345" autocomplete="off"></div>
+<div><div class="lab">Travel document no.</div><input type="text" id="wf_doc" value="${esc(pre.doc)}" autocomplete="off"></div>
+<div><div class="lab">Date of birth</div><input type="date" id="wf_dob" value="${esc(pre.dob)}"></div>
+<div><div class="lab">Level</div><select id="wf_lvl"><option value="Ban" ${pre.lvl!=='Alert'?'selected':''}>Ban — red alert, blocks passes</option><option value="Alert" ${pre.lvl==='Alert'?'selected':''}>Alert — amber warning</option></select></div>
+<div><div class="lab">Until (optional)</div><input type="date" id="wf_until" value="${esc(pre.until)}"></div>
+<div class="w"><div class="lab">Reason</div><input type="text" id="wf_reason" value="${esc(pre.reason)}"></div></div>
+<div class="mu" style="margin-top:8px">Add at least one of: ID code, pass number, travel document or date of birth. Whenever any of these is scanned or typed in, officers get a full-screen alert.</div>
+<div class="er" id="wf_err" style="margin-top:8px"></div><div class="row"><button class="btn gn" data-act="wsave">${uid?'Save changes':'Add'}</button><button class="btn" data-act="mclose">Cancel</button></div>`)}
+function wfSearch(){const q=($('#wf_q').value||'').trim().toLowerCase(),box=$('#wf_res');if(!box)return;
+ if(lvl()>=2){box.innerHTML='<div class="mu">Registry search is unavailable while records are sealed.</div>';return}
+ if(!loaded){box.innerHTML='<div class="mu">Registry not loaded yet.</div>';return}
+ if(q.length<2){box.innerHTML='';return}
+ const r=db.filter(c=>[c.name,c.id,c.pref].join(' ').toLowerCase().includes(q)).slice(0,6);
+ box.innerHTML=r.length?r.map(c=>`<div class="row" style="margin:5px 0"><button class="btn sm pr" data-act="wpick" data-u="${esc(c.uid)}">Use</button><span><b>${esc(c.name)}</b> <span class="mono">${esc(c.id)}</span></span></div>`).join(''):'<div class="mu">No citizens found.</div>'}
 function saveWatch(){const g=k=>($('#wf_'+k).value||'').trim(),er=$('#wf_err');if(!g('name')){er.textContent='Enter a name.';return}if(!g('reason')){er.textContent='Enter a reason.';return}
+ if(!g('idc')&&!g('pass')&&!g('doc')&&!g('dob')){er.textContent='Add an ID code, pass number, travel document or date of birth so only the right person is flagged.';return}
  if(g('dob')&&!okDate(g('dob'))){er.textContent='Invalid date of birth.';return}if(g('until')&&(!okDate(g('until'))||g('until')<today())){er.textContent='“Until” must be today or later.';return}
- putItem('watch',{uid:rid(),name:g('name'),dob:g('dob'),doc:g('doc'),lvl:g('lvl'),reason:g('reason'),until:g('until'),on:true,by:officer(),t:Date.now()});closeM();toast('Added to watchlist')}
+ const old=editWU?S.watch.find(x=>x.uid===editWU):null;
+ putItem('watch',{...(old||{}),uid:old?old.uid:rid(),name:g('name'),dob:g('dob'),idc:g('idc'),pass:g('pass').toUpperCase(),doc:g('doc'),lvl:g('lvl'),reason:g('reason'),until:g('until'),on:old?old.on:true,by:old?old.by:officer(),t:old?old.t:Date.now()});closeM();toast(old?'Watchlist entry updated':'Added to watchlist')}
+const wlBanner=h=>h.length?h.map(w=>`<div class="ckw ${w.lvl==='Ban'?'':'a'}"><b>⚠ WATCHLIST ${esc(String(w.lvl).toUpperCase())}</b> — ${esc(w.reason)}</div>`).join(''):'';
+function wlAlert(hits,subj){
+ hits.forEach(h=>{const {_m,...w}=h;putItem('watch',{...w,hits:(w.hits||[]).concat([{t:Date.now(),off:officer(),where:subj.where||'',ref:subj.ref||''}]).slice(-30)})});
+ const box=$('#wl');if(box.classList.contains('on'))return;
+ wlLast={hits,subj};const ban=hits.some(w=>w.lvl==='Ban');
+ box.innerHTML=`<div class="wlbox ${ban?'ban':'alert'}"><div class="wlh">⚠ WATCHLIST ${ban?'BAN':'ALERT'}</div><div class="wlb"><div class="row" style="align-items:flex-start;flex-wrap:nowrap;gap:14px;margin-bottom:12px">${typeof subj.photo==='string'&&subj.photo.startsWith('data:image/')?`<img src="${esc(subj.photo)}" alt="" style="width:84px;height:108px;object-fit:cover;border-radius:6px">`:''}<div><div style="font:700 28px/1.1 'Barlow Semi Condensed',sans-serif;text-transform:uppercase">${esc(subj.name||hits[0].name)}</div><div class="mono">${esc(subj.ref)}</div><div class="mu">${esc(subj.where)}</div></div></div>${hits.map(w=>`<div class="an ${w.lvl==='Ban'?'x':'w'}"><div class="t"><span class="tag ${w.lvl==='Ban'?'x':'w'}">${esc(w.lvl)}</span><b>${esc(w.name)}</b></div><div class="b">${esc(w.reason)}</div><div class="mu">Matched on ${esc(w._m)}${w.until?' · until '+fmt(w.until):''} · added by ${esc(w.by)||'—'}</div></div>`).join('')}<div class="row" style="margin-top:12px"><button class="btn pr" data-act="wlack">Acknowledge</button><button class="btn dg" data-act="wlinc">File incident report</button></div></div></div>`;
+ box.classList.add('on');
+ [0,380,760].forEach(d=>setTimeout(()=>beep(ban?190:520,.3),d));try{navigator.vibrate&&navigator.vibrate(ban?[300,120,300,120,300]:[200,100,200])}catch(e){}}
 
 /* ---- incidents ---- */
 const ITYPES=['Contraband seized','Refused entry','Forged document','Overstay','Suspicious activity','Altercation / threat','Medical','Lost property','Other'];
@@ -564,15 +605,16 @@ function loadEntry(raw){
  raw=String(raw||'').trim();if(!raw)return;
  const g=k=>{const m=new RegExp('^'+k+':[ \\t]*(.*)$','im').exec(raw);return m?m[1].trim():''};
  const isQr=/^PASS:/im.test(raw),num=(isQr?g('PASS'):raw).toUpperCase(),p=S.passes.find(x=>x.num.toUpperCase()===num);
- if(!p){ePass='';$('#eform').innerHTML='';$('#eres').innerHTML=`<div class="dec x"><h3>✖ NO PASS FOUND</h3><div class="mono">${esc(num)}</div><p>This pass number is not in the visitor pass database. Check that this device is connected to the BCD repository, or send the visitor to apply for a pass.</p></div>`;feedback('bad');return}
+ if(!p){const wn=watchHits('','','','',num);if(wn.length)wlAlert(wn,{name:wn[0].name,ref:num,where:'Entry check (pass not in database)'});ePass='';$('#eform').innerHTML='';$('#eres').innerHTML=`<div class="dec x"><h3>✖ NO PASS FOUND</h3><div class="mono">${esc(num)}</div><p>This pass number is not in the visitor pass database. Check that this device is connected to the BCD repository, or send the visitor to apply for a pass.</p></div>`;feedback('bad');return}
  let why='';
  if(isQr&&g('NAME')&&g('NAME').toUpperCase()!==String(p.name).trim().toUpperCase())why='The name on this pass does not match the registered pass (possible forgery).';
  else if(isQr&&g('SEAL')&&g('SEAL').toUpperCase()!==pseal(p))why='The security seal does not match the record (possible forgery).';
  entryPass(p,{why})}
 function entryPass(p,ctx){ePass=p.uid;$('#eres').innerHTML='';
  const reasons=[];if(ctx.why)reasons.push(ctx.why);const s=pstat(p);if(s.v!=='VALID')reasons.push('Pass status is '+s.v+'.');
- const wb=watchHits(p.name,p.dob,p.doc).find(w=>w.lvl==='Ban');if(wb)reasons.push('On the BCD watchlist (ban): '+wb.reason);
- const wa=watchHits(p.name,p.dob,p.doc).filter(w=>w.lvl==='Alert');
+ const wlh=watchHits(p.name,p.dob,p.doc,'',p.num);if(wlh.length)wlAlert(wlh,{name:p.name,photo:p.photo,ref:p.num,where:'Entry check'});
+ const wb=wlh.find(w=>w.lvl==='Ban');if(wb)reasons.push('On the BCD watchlist (ban): '+wb.reason);
+ const wa=wlh.filter(w=>w.lvl==='Alert');
  const ph=typeof p.photo==='string'&&p.photo.startsWith('data:image/')?`<img src="${esc(p.photo)}" alt="">`:'<div class="np">No photo</div>';
  const summary=`<div class="ckc" style="border-radius:12px;margin:12px 0">${ph}<div><h2>${esc(p.name)}</h2><div class="mono">${esc(p.num)}</div><div class="kv"><i>Pass</i>${esc(p.type)} · ${esc(p.purpose)||'—'}</div><div class="kv"><i>Valid</i>${fmt(p.from)} – ${fmt(p.until)} · ${esc(p.entries)} entry</div><div class="kv"><i>Nationality</i>${esc(p.nat)||'—'}</div>${p.cond?`<div class="kv"><i>Conditions</i>${esc(p.cond)}</div>`:''}${inside(p)?'<div class="kv" style="color:#f2b24c">Already recorded as inside Avena</div>':''}</div></div>`;
  if(reasons.length){refuseEntry(p,reasons,[],summary,0,0);return}
@@ -609,7 +651,7 @@ $('#dq').oninput=renderDir;$('#dsf').onchange=renderDir;
 function viewCit(u){if(lvl()>=2){toast('Records sealed');return}const c=db.find(x=>x.uid===u);if(!c)return;const s=status(c);
  openM(`<div class="rh">${typeof c.photo==='string'&&c.photo.startsWith('data:image/')?`<img src="${esc(c.photo)}" alt="" style="border-radius:6px;object-fit:cover">`:'<div class="np">No photo</div>'}<div><h2>${esc(c.name)}</h2><div class="mono" style="font-size:22px;margin-bottom:6px">ID ${esc(c.id)}</div><span class="tag ${s==='Active'?'':s==='Expired'||s==='Suspended'?'w':'x'}">${s}</span></div></div>
 <div class="rg">${R('Preferred name',c.pref)}${R('Citizenship',c.cit)}${R('Nationality',c.nat)}${R('Date of birth',fmt(c.dob))}${R('Position',c.role)}${R('Province / territory',c.prov)}${R('Residence',c.res)}${R('Issued',fmt(c.issue))}${R('Expires',fmt(c.expiry))}${R('Clearance',c.clr)}${flagged(c)?R('Record','⚠ Record on file — refer to the proper authority',1):''}</div>
-<div class="row" style="margin-top:16px"><button class="btn" data-act="copy" data-v="${esc(c.id)}">Copy ID code</button><button class="btn" data-act="mclose">Close</button></div>`)}
+<div class="row" style="margin-top:16px"><button class="btn" data-act="copy" data-v="${esc(c.id)}">Copy ID code</button><button class="btn dg" data-act="wfromcit" data-u="${esc(c.uid)}">Add to watchlist</button><button class="btn" data-act="mclose">Close</button></div>`)}
 
 /* ---- rendering ---- */
 function renderAll(){renderLock();renderAnn();renderStats();renderAlerts();renderLog();renderDir();renderPasses();renderApps();renderEntries();renderWatch();renderInc()}
@@ -657,12 +699,14 @@ function verify(raw){
  if(/^PASS:/im.test(raw)||/^VP-/i.test(raw))return verifyPass(raw);
  const p=parseScan(raw),id=p.id;if(!id)return;
  const c=citById(id),r=check(c,p),n=lvl();
+ const wlc=watchHits(c?c.name:'',c?c.dob:'','',id,'');if(wlc.length)wlAlert(wlc,{name:c?c.name:wlc[0].name,photo:c?c.photo:'',ref:id,where:'ID check'});
  LOG.push({t:Date.now(),dir:$('#dir').value,id,name:c?c.name:'',v:r.v,off:officer()});saveLog();renderLog();feedback(r.k);
  let body;
  if(c){const ph=typeof c.photo==='string'&&c.photo.startsWith('data:image/')?`<img src="${esc(c.photo)}" alt="">`:'<div class="np">No photo</div>';
   const det=n>=2?`<div class="kv"><i>Record</i>Sealed — Level ${n} lockdown</div>`:`<div class="kv"><i>Citizenship</i>${esc(c.cit)||'—'}</div><div class="kv"><i>Date of birth</i>${fmt(c.dob)||'—'}</div><div class="kv"><i>Position</i>${esc(c.role)||'—'}</div><div class="kv"><i>Expires</i>${fmt(c.expiry)||'—'}</div>${flagged(c)?'<div class="kv" style="color:#ff8a8a">⚠ Record on file — refer to the proper authority</div>':''}`;
   body=`<div class="ckc">${ph}<div><h2>${esc(c.name)}</h2><div class="mono">ID ${esc(c.id)}</div>${det}</div></div>`}
  else body=`<div class="ckc"><div><h2>No record</h2><div class="mono">${esc(id)}</div><p>This code is not registered in the national database.</p></div></div>`;
+ body=wlBanner(wlc)+body;
  showRes(`<div class="vd ${r.k}">${r.v}</div>`+(r.why?`<div class="ckw">⚠ ${esc(r.why)}</div>`:r.note?`<div class="ckw n">${esc(r.note)}</div>`:'')+body)}
 function verifyPass(raw){
  const g=k=>{const m=new RegExp('^'+k+':[ \\t]*(.*)$','im').exec(raw);return m?m[1].trim():''};
@@ -671,7 +715,7 @@ function verifyPass(raw){
  else if(isQr&&g('NAME')&&g('NAME').toUpperCase()!==String(p.name).trim().toUpperCase())r={v:'FORGED',k:'bad f',why:'The name on this pass does not match the name registered to this pass number.'};
  else if(isQr&&g('SEAL')&&g('SEAL').toUpperCase()!==pseal(p))r={v:'FORGED',k:'bad f',why:'The security seal does not match the record. The pass was altered or counterfeited.'};
  else{r={...pstat(p)};if(!isQr)r.note='Pass number entered without the QR code, so the security seal was not checked.';if(overstay(p)){r.why='OVERSTAY — this visitor is still inside Avena after the pass expired.'}}
- const wh=p?watchHits(p.name,p.dob,p.doc):[];if(wh.length&&!r.why)r.why='WATCHLIST '+wh[0].lvl.toUpperCase()+': '+wh[0].reason;
+ const wh=watchHits(p?p.name:'',p?p.dob:'',p?p.doc:'','',num);if(wh.length&&!r.why)r.why='WATCHLIST '+wh[0].lvl.toUpperCase()+': '+wh[0].reason;if(wh.length)wlAlert(wh,{name:p?p.name:wh[0].name,photo:p?p.photo:'',ref:num,where:'Pass check'});
  LOG.push({t:Date.now(),dir:$('#dir').value,id:num,name:p?p.name:'',v:r.v,off:officer()});saveLog();renderLog();feedback(r.k);
  let body;
  if(p){const q=JSON.parse(JSON.stringify(p));addEv(q,'check',r.v+' · '+$('#dir').value);putPass(q);
@@ -679,6 +723,7 @@ function verifyPass(raw){
   const det=n>=2?`<div class="kv"><i>Record</i>Sealed — Level ${n} lockdown</div>`:`<div class="kv"><i>Pass type</i>${esc(p.type)} · ${esc(p.purpose)||'—'}</div><div class="kv"><i>Nationality</i>${esc(p.nat)||'—'}</div><div class="kv"><i>Valid</i>${fmt(p.from)} – ${fmt(p.until)} · ${esc(p.entries)} entry</div><div class="kv"><i>Status</i>${inside(p)?'Currently inside Avena':'Not inside Avena'}</div>${p.cond?`<div class="kv"><i>Conditions</i>${esc(p.cond)}</div>`:''}`;
   body=`<div class="ckc">${ph}<div><h2>${esc(p.name)}</h2><div class="mono">${esc(p.num)}</div>${det}<div class="row" style="margin-top:10px">${n>=2?'':`<button class="btn gn" data-act="entrystart" data-u="${esc(p.uid)}">Start entry check</button>`}<button class="btn pr" data-act="pexit" data-u="${esc(p.uid)}">Record exit</button>${n>=2?'':`<button class="btn" data-act="pview" data-u="${esc(p.uid)}">Full pass</button>`}</div></div></div>`}
  else body=`<div class="ckc"><div><h2>No pass found</h2><div class="mono">${esc(num)}</div><p>This pass number is not in the visitor pass database. Check that this device is connected to the BCD repository.</p></div></div>`;
+ body=wlBanner(wh)+body;
  showRes(`<div class="vd ${r.k}">${r.v}</div>`+(r.why?`<div class="ckw">⚠ ${esc(r.why)}</div>`:r.note?`<div class="ckw n">${esc(r.note)}</div>`:'')+body)}
 $('#bGo').onclick=()=>{verify($('#idin').value);$('#idin').value=''};
 $('#idin').onkeydown=e=>{if(e.key==='Enter')$('#bGo').click()};
@@ -737,6 +782,12 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
  else if(a==='qadd'){const d=document.createElement('div');d.innerHTML=qRow({uid:'n'+rid(),text:'',bad:'Yes',sev:'critical',on:true});$('#qm').appendChild(d.firstElementChild)}
  else if(a==='qsave')saveQs();
  else if(a==='wnew')wform();
+ else if(a==='wedit'){const w=S.watch.find(x=>x.uid===u);if(w)wform(w,w.uid)}
+ else if(a==='wpick'){const c=db.find(x=>x.uid===u);if(c){$('#wf_name').value=c.name||'';$('#wf_dob').value=c.dob||'';$('#wf_idc').value=c.id||'';$('#wf_q').value='';$('#wf_res').innerHTML=''}}
+ else if(a==='wfromcit'){const c=db.find(x=>x.uid===u);if(c){closeM();wform({name:c.name,dob:c.dob,idc:c.id});tab('watch')}}
+ else if(a==='wfrompass'){const p=S.passes.find(x=>x.uid===u);if(p){closeM();wform({name:p.name,dob:p.dob,pass:p.num,doc:p.doc});tab('watch')}}
+ else if(a==='wlack'){$('#wl').classList.remove('on');$('#wl').innerHTML=''}
+ else if(a==='wlinc'){const L=wlLast;$('#wl').classList.remove('on');$('#wl').innerHTML='';if(L)iform({type:'Suspicious activity',sev:L.hits.some(w=>w.lvl==='Ban')?'High':'Medium',subject:L.subj.name||'',ref:L.subj.ref||'',desc:'Watchlist hit ('+(L.subj.where||'')+'): '+L.hits.map(w=>w.name+' — '+w.reason).join('; ')})}
  else if(a==='wsave')saveWatch();
  else if(a==='wlift'||a==='wreact'){const w=S.watch.find(x=>x.uid===u);if(w){putItem('watch',{...w,on:a==='wreact'});toast(a==='wlift'?'Lifted from the watchlist':'Reactivated')}}
  else if(a==='inew')iform();
