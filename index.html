@@ -63,7 +63,7 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px;bord
 .lg{background:var(--pn);border-radius:12px;padding:24px;max-width:480px;width:100%;border-top:5px solid var(--bl);display:grid;gap:12px;margin:auto}.lg h2{margin:0;font-size:22px;letter-spacing:3px}.lg>svg{width:70px;height:46px;border-radius:3px}
 .lg h3{margin:6px 0 0;font-size:13px;letter-spacing:3px;text-transform:uppercase;color:var(--mu)}
 .lg .box{border:1px solid var(--ln);border-radius:10px;padding:12px;background:var(--in);display:grid;gap:10px}
-#ov{position:fixed;inset:0;background:#000b;z-index:60;display:none;place-items:start center;padding:16px;overflow:auto}#ov.on{display:grid}
+#ov{position:fixed;inset:0;background:#000b;z-index:78;display:none;place-items:start center;padding:16px;overflow:auto}#ov.on{display:grid}
 #mb{background:var(--pn);border-radius:12px;border-top:5px solid var(--bl);max-width:860px;width:100%;padding:20px;margin:auto}
 .rh{display:flex;gap:18px;align-items:center;margin-bottom:14px;flex-wrap:wrap}.rh img,.rh .np{width:96px;height:123px}.rh h2{margin:0 0 4px;font-size:26px;letter-spacing:1px;text-transform:uppercase}
 .rg{display:grid;grid-template-columns:1fr 1fr;gap:10px 20px}@media(max-width:600px){.rg{grid-template-columns:1fr}}
@@ -81,6 +81,16 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px;bord
 .wlbox{max-width:560px;width:100%;border-radius:14px;overflow:hidden;border:3px solid var(--am);background:#14100a;margin:auto}.wlbox.ban{border-color:var(--rd);background:#1a0a0d}
 .wlh{padding:16px;text-align:center;font:700 34px 'Barlow Semi Condensed',sans-serif;letter-spacing:6px;background:var(--am);color:#1a1000}.wlbox.ban .wlh{background:var(--rd);color:#fff;animation:wlf .6s steps(2) infinite}
 @keyframes wlf{50%{background:#5e0b14}}.wlb{padding:16px}
+#ckp{position:fixed;inset:0;z-index:74;background:#070b11;display:none;flex-direction:column;overflow:auto}#ckp.on{display:flex}
+.ckh{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 18px 16px;padding-top:calc(12px + env(safe-area-inset-top,0px));background:#0d1b2e;position:relative}
+.ckh::after{content:'';position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,var(--rd) 33%,var(--gn) 0 66%,var(--bl) 0)}
+.ckh svg{width:54px;height:36px;border-radius:3px}.ckh b{display:block;font-size:20px;letter-spacing:5px}.ckh small{font-size:12px;letter-spacing:2px;opacity:.75;text-transform:uppercase}
+.ckbody{flex:1;display:grid;grid-template-columns:minmax(280px,420px) minmax(0,1fr);gap:18px;padding:18px;align-items:start;max-width:1400px;width:100%;margin:0 auto}
+@media(max-width:900px){.ckbody{grid-template-columns:minmax(0,1fr)}}
+#ckseg .btn.on{background:var(--bl);border-color:var(--bl);color:#fff}
+#ckp .vd{font-size:clamp(38px,8vw,84px);padding:26px 16px}
+#ckp .ckc img,#ckp .ckc .np{width:150px;height:193px}#ckp .ckc h2{font-size:34px}#ckp .kv{font-size:19px}#ckp .ckw{font-size:17px}
+#ckbar{display:none;padding:8px 18px;font:700 14px 'Barlow Semi Condensed',sans-serif;letter-spacing:2px;text-transform:uppercase;color:#1a1000;background:#ffb020}#ckbar.on{display:block}#ckbar.l2{background:#ff7a1a}
 #toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0));transform:translate(-50%,30px);background:#1b2634;border:1px solid var(--ln);padding:10px 18px;border-radius:8px;opacity:0;transition:.3s;pointer-events:none;z-index:99}#toast.on{opacity:1;transform:translate(-50%,0)}
 /* visitor pass card: 856x540 design px (85.6x54 mm at 10px/mm) */
 .pcard{position:relative;width:856px;height:540px;border-radius:32px;overflow:hidden;color:#14202e;font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;background:linear-gradient(135deg,#fbfaf5,#e9efe9 55%,#e1e8f3);text-align:left;box-shadow:0 12px 30px #0006}
@@ -115,7 +125,7 @@ body{background:#fff}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="flag" viewBox="0 0 96 64"><rect width="96" height="21.4" fill="#c8202f"/><rect y="21.3" width="96" height="21.5" fill="#138a4b"/><rect y="42.7" width="96" height="21.3" fill="#1747a6"/><rect x="74.6" width="21.4" height="21.4" fill="#fff"/><polygon fill="#000" points="85.3,2.7 87.2,8.1 92.9,8.2 88.3,11.7 90,17.2 85.3,13.9 80.6,17.2 82.3,11.7 77.7,8.2 83.4,8.1"/></symbol></defs></svg>
 
-<header><div class="hw"><svg><use href="#flag"/></svg><div><h1>BORDER CONTROL DEPARTMENT</h1><p>Government of Avena · BCD · Authorized officers only</p></div><span class="sp"></span><span class="chip" id="chip">Not connected</span><button class="btn" id="bRefresh">↻ Refresh</button><button class="btn" id="bLock" style="border-color:#c8202f;color:#ff8a8a">🔒 Lockdown</button><button class="btn" id="bSet">Settings</button></div></header>
+<header><div class="hw"><svg><use href="#flag"/></svg><div><h1>BORDER CONTROL DEPARTMENT</h1><p>Government of Avena · BCD · Authorized officers only</p></div><span class="sp"></span><span class="chip" id="chip">Not connected</span><button class="btn" id="bRefresh">↻ Refresh</button><button class="btn" id="bCk">⌖ Checkpoint Mode</button><button class="btn" id="bLock" style="border-color:#c8202f;color:#ff8a8a">🔒 Lockdown</button><button class="btn" id="bSet">Settings</button></div></header>
 <div id="lvbar"><span id="lvt"></span><button class="btn" id="lvrel" hidden>Release</button></div>
 <nav>
 <button class="btn on" id="n_verify" data-act="tab" data-v="verify">Verify</button>
@@ -229,6 +239,13 @@ body{background:#fff}
 <div class="row"><button class="btn pr" id="g_go">Create setup code</button></div><div class="er" id="g_err"></div>
 <div id="g_out" hidden><div class="setqr" id="g_qr"></div><textarea id="g_code" rows="3" readonly style="font:12px monospace;margin-top:10px" onclick="this.select()"></textarea><div class="row" style="margin-top:8px"><button class="btn sm pr" id="g_cp">Copy code</button><button class="btn sm" id="g_cl">Copy link</button></div></div></div>
 </div></div>
+<div id="ckp"><div class="ckh"><svg><use href="#flag"/></svg><div><b>AVENA CHECKPOINT</b><small>Border Control Department · <span id="ckoff"></span></small></div><span class="sp"></span>
+<span class="row" id="ckseg" style="gap:6px"><button class="btn" data-act="ckdir" data-v="Entry">Entry</button><button class="btn" data-act="ckdir" data-v="Exit">Exit</button><button class="btn" data-act="ckdir" data-v="Spot check">Spot check</button></span>
+<span class="mu" id="ckcount"></span><button class="btn" data-act="cklock" style="border-color:#c8202f;color:#ff8a8a">🔒 Lockdown</button><button class="btn" data-act="ckclose">Exit</button></div><div id="ckbar"></div>
+<div class="ckbody"><div><div class="cam" id="ckcam"><video id="ckvid" muted playsinline></video><div class="rt"></div></div><div class="mu" id="ckcamnote"></div>
+<div class="row" style="margin:10px 0"><button class="btn" id="ckcambtn" data-act="ckcam">Camera off</button></div>
+<div class="lab">Handheld scanner / type a code</div><div class="idr"><input type="text" id="ckin" placeholder="ID code or VP-… pass number" autocomplete="off"><button class="btn pr" data-act="ckgo">Check</button></div>
+<p class="mu" style="margin:10px 0 0">Scan an ID card or visitor pass. For a visitor arriving with a pass, choose “Start entry check” on the result.</p></div><div id="ckres"></div></div></div>
 <div id="wl"></div><div id="ov"><div id="mb"></div></div>
 <div id="sheet"></div><div id="toast"></div>
 
@@ -399,7 +416,7 @@ function passAct(a,u){const p0=S.passes.find(x=>x.uid===u);if(!p0)return;const p
  if(a==='entry'||a==='exit'){if(lvl()>=3)return;if(a==='entry'&&noEntries())return;const s=pstat(p);
   if(a==='entry'){if(s.v!=='VALID'&&!confirm('This pass is '+s.v+'. Record the entry anyway?'))return;if(inside(p)&&!confirm('This visitor is already recorded as inside Avena. Record another entry?'))return;addEv(p,'entry')}
   else{if(!inside(p)&&!confirm('This visitor is not recorded as inside Avena. Record an exit anyway?'))return;addEv(p,'exit',overstay(p)?'Left after pass expired':'')}
-  putPass(p);viewPass(u);toast(a==='entry'?'Entry recorded':'Exit recorded');return}
+  putPass(p);if(ckOn&&a==='exit')ckShow('<div class="vd ok">EXIT RECORDED</div><div class="ckc" style="border-radius:0 0 12px 12px"><div><h2>'+esc(p.name)+'</h2><div class="mono">'+esc(p.num)+'</div></div></div>');else viewPass(u);toast(a==='entry'?'Entry recorded':'Exit recorded');return}
  if(a==='extend'){if(frozenPass())return;const d=prompt('New valid-until date (YYYY-MM-DD):',addD(p.until<today()?today():p.until,7));if(d===null)return;if(!okDate(d)||d<p.from){toast('Enter a valid date after the start date');return}const o=p.until;p.until=d;addEv(p,'extended','From '+fmt(o)+' to '+fmt(d));putPass(p);viewPass(u);return}
  if(a==='note'){const t=prompt('Note to add to this pass:');if(!t||!t.trim())return;addEv(p,'note',t.trim().slice(0,300));putPass(p);viewPass(u);return}
  if(a==='revoke'){const t=prompt('Reason for revoking this pass:');if(t===null)return;p.st='Revoked';addEv(p,'revoked',t.trim().slice(0,300));putPass(p);viewPass(u);toast('Pass revoked');return}
@@ -669,6 +686,7 @@ function renderLock(){const a=activeLock(),n=a?a.lvl:0,b=$('#lvbar'),L=$('#lock'
   stopCam();try{stopE()}catch(e){}closeM()}
  else{clearInterval(lkT);lkKey=''}
  const eg=$('#eguard');if(eg)eg.innerHTML=n>=2?'<div class="an x"><b>Entries suspended</b> — Level '+n+' lockdown. New entries cannot be recorded until it is lifted.</div>':'';
+ ckBar();if(n===3)ckClose();
  if(changed)renderScrForm()}
 const SEV={info:'INFORMATION',notice:'NOTICE',urgent:'URGENT'};
 function renderAnn(){const a=ann.filter(x=>!x.del&&(!x.exp||x.exp>=today())).sort((x,y)=>y.t-x.t);
@@ -691,7 +709,7 @@ function renderLog(){
 /* ---- verification ---- */
 let ac;const beep=(f,d)=>{try{ac=ac||new(window.AudioContext||webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.value=.15;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}};
 function feedback(k){beep(k==='ok'?880:k.includes('f')?180:300,k==='ok'?.15:k.includes('f')?.7:.4);try{navigator.vibrate&&navigator.vibrate(k==='ok'?60:[120,60,120])}catch(e){}}
-function showRes(html){$('#res').innerHTML=html;if(innerWidth<=900&&!$('#v_verify').hidden)$('#res').scrollIntoView({behavior:'smooth',block:'start'})}
+function showRes(html){$('#res').innerHTML=html;if(ckOn)ckShow(html);if(innerWidth<=900&&!$('#v_verify').hidden&&!ckOn)$('#res').scrollIntoView({behavior:'smooth',block:'start'})}
 function verify(raw){
  if(!loaded){toast('Not connected to the registry yet');return}
  if(lvl()===3){toast('Lockdown in effect — checks are suspended');return}
@@ -768,13 +786,18 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
  else if(a==='pcsv')passCsv();
  else if(a==='sceval')evaluate();
  else if(a==='scnew')renderScrForm();
+ else if(a==='ckdir'){$('#dir').value=b.dataset.v;ckSeg();$('#ckin').focus()}
+ else if(a==='ckclose')ckClose();
+ else if(a==='ckcam')ckCamToggle();
+ else if(a==='ckgo'){verify($('#ckin').value);$('#ckin').value='';$('#ckin').focus()}
+ else if(a==='cklock'){if(lvl()<3)lkForm()}
  else if(a==='lkgo')lkActivate();
  else if(a==='rlgo'){releaseBcd($('#rl_pin').value,$('#rl_e')).then(ok=>{if(ok)closeM()})}
  else if(a==='eload'){loadEntry($('#ein').value);$('#ein').value=''}
  else if(a==='eeval')evalEntry();
  else if(a==='enew')resetEntry();
  else if(a==='einc'){const p=S.passes.find(x=>x.uid===u);iform({type:'Refused entry',subject:p?p.name:'',ref:p?p.num:'',desc:lastRefusal})}
- else if(a==='entrystart'){if(noEntries())return;const p=S.passes.find(x=>x.uid===u);if(p){closeM();tab('entry');entryPass(p,{})}}
+ else if(a==='entrystart'){if(noEntries())return;const p=S.passes.find(x=>x.uid===u);if(p){ckClose();closeM();tab('entry');entryPass(p,{})}}
  else if(a==='scrpass'){closeM();pform('',u)}
  else if(a==='scrwatch'){const ap=S.apps.find(x=>x.uid===u);if(ap){closeM();wform({name:ap.name,dob:ap.dob,doc:ap.doc,reason:(ap.reasons||[]).join('; ').slice(0,200),until:addD(today(),30)});tab('watch')}}
  else if(a==='appview')viewApp(u);
@@ -786,7 +809,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
  else if(a==='wpick'){const c=db.find(x=>x.uid===u);if(c){$('#wf_name').value=c.name||'';$('#wf_dob').value=c.dob||'';$('#wf_idc').value=c.id||'';$('#wf_q').value='';$('#wf_res').innerHTML=''}}
  else if(a==='wfromcit'){const c=db.find(x=>x.uid===u);if(c){closeM();wform({name:c.name,dob:c.dob,idc:c.id});tab('watch')}}
  else if(a==='wfrompass'){const p=S.passes.find(x=>x.uid===u);if(p){closeM();wform({name:p.name,dob:p.dob,pass:p.num,doc:p.doc});tab('watch')}}
- else if(a==='wlack'){$('#wl').classList.remove('on');$('#wl').innerHTML=''}
+ else if(a==='wlack'){$('#wl').classList.remove('on');$('#wl').innerHTML='';if(ckOn)$('#ckin').focus()}
  else if(a==='wlinc'){const L=wlLast;$('#wl').classList.remove('on');$('#wl').innerHTML='';if(L)iform({type:'Suspicious activity',sev:L.hits.some(w=>w.lvl==='Ban')?'High':'Medium',subject:L.subj.name||'',ref:L.subj.ref||'',desc:'Watchlist hit ('+(L.subj.where||'')+'): '+L.hits.map(w=>w.name+' — '+w.reason).join('; ')})}
  else if(a==='wsave')saveWatch();
  else if(a==='wlift'||a==='wreact'){const w=S.watch.find(x=>x.uid===u);if(w){putItem('watch',{...w,on:a==='wreact'});toast(a==='wlift'?'Lifted from the watchlist':'Reactivated')}}
@@ -861,6 +884,30 @@ $('#lkRb').onclick=()=>{$('#lkRb').hidden=true;$('#lkRel').hidden=false;$('#lkPi
 async function lkRelease(){const ok=await releaseBcd($('#lkPin').value,$('#lkErr'));if(ok){$('#lkPin').value='';$('#lkErr').textContent='';$('#lkRel').hidden=true;$('#lkRb').hidden=false}}
 $('#lkGo').onclick=lkRelease;$('#lkPin').onkeydown=e=>{if(e.key==='Enter')lkRelease()};
 $('#lvrel').onclick=()=>openM(`<h2 style="margin:0 0 10px;letter-spacing:3px">RELEASE BCD LOCKDOWN</h2><input type="password" id="rl_pin" placeholder="Release PIN" autocomplete="off"><div class="er" id="rl_e" style="margin-top:8px"></div><div class="row"><button class="btn gn" data-act="rlgo">Release</button><button class="btn" data-act="mclose">Cancel</button></div>`);
+
+/* ---- checkpoint mode (full-screen scanning kiosk) ---- */
+let ckOn=false,ckrd=null,ckT=0,ckLastT='',ckLastAt=0,ckWl=null;
+const ckReset=()=>{$('#ckres').innerHTML='<div class="vd nf" style="border-radius:12px;opacity:.6">READY TO SCAN</div>'};
+function ckCount(){const d=new Date().toDateString();$('#ckcount').textContent='Checks today: '+LOG.filter(x=>new Date(x.t).toDateString()===d).length}
+function ckSeg(){document.querySelectorAll('#ckseg .btn').forEach(b=>b.classList.toggle('on',b.dataset.v===$('#dir').value))}
+function ckShow(html){$('#ckres').innerHTML=html;ckCount();clearTimeout(ckT);ckT=setTimeout(ckReset,15000)}
+function ckBar(){const a=activeLock(),n=a?a.lvl:0,b=$('#ckbar');if(n===1||n===2){b.className='on l'+n;b.textContent='⚠ '+LV[n].bar+(n===1?' · issuing frozen, checks continue':' · records sealed, new entries suspended')+' · '+SRCN[a.src]}else b.className=''}
+async function ckCamStart(){$('#ckcam').hidden=false;$('#ckcambtn').textContent='Camera off';$('#ckcamnote').textContent='';
+ if(typeof ZXing==='undefined'){$('#ckcam').hidden=true;$('#ckcamnote').textContent='Scanner library did not load — type the code or use a handheld scanner.';return}
+ try{ckrd=new ZXing.BrowserMultiFormatReader();await ckrd.decodeFromVideoDevice(null,'ckvid',r=>{if(!r)return;const t=r.getText(),n=Date.now();if(t===ckLastT&&n-ckLastAt<4000){ckLastAt=n;return}ckLastT=t;ckLastAt=n;verify(t)})}
+ catch(e){ckrd=null;$('#ckcam').hidden=true;$('#ckcambtn').textContent='Camera on';$('#ckcamnote').textContent='Camera unavailable — allow access, or type / use a handheld scanner.'}}
+function ckCamStop(){try{ckrd&&ckrd.reset()}catch(e){}ckrd=null}
+function ckCamToggle(){if(ckrd){ckCamStop();$('#ckcam').hidden=true;$('#ckcambtn').textContent='Camera on'}else ckCamStart()}
+function ckOpen(){if(!loaded){toast('Connect to the registry first');return}if(lvl()===3)return;
+ ckOn=true;stopCam();try{stopE()}catch(e){}closeM();$('#ckoff').textContent=officer();$('#ckp').classList.add('on');document.body.style.overflow='hidden';
+ try{const d=document.documentElement;if(d.requestFullscreen)d.requestFullscreen().catch(()=>{})}catch(e){}
+ try{if(navigator.wakeLock)navigator.wakeLock.request('screen').then(w=>{ckWl=w}).catch(()=>{})}catch(e){}
+ ckSeg();ckCount();ckBar();ckReset();ckCamStart();$('#ckin').focus()}
+function ckClose(){if(!ckOn)return;ckOn=false;ckCamStop();clearTimeout(ckT);$('#ckp').classList.remove('on');document.body.style.overflow='';
+ try{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}try{ckWl&&ckWl.release()}catch(e){}ckWl=null}
+$('#bCk').onclick=ckOpen;
+$('#ckin').onkeydown=e=>{if(e.key==='Enter'){verify($('#ckin').value);$('#ckin').value=''}};
+$('#ckp').addEventListener('click',e=>{if(!e.target.closest('button,select,input,a,textarea'))$('#ckin').focus()});
 
 /* ---- settings / sign-in ---- */
 function openSetup(){$('#s_err').textContent='';$('#q_msg').textContent='';$('#g_box').hidden=!CFG;$('#g_out').hidden=true;if(CFG){$('#s_off').value=CFG.off||'';$('#s_o').value=CFG.o;$('#s_r').value=CFG.r;if(CFG.d)$('#s_dr').value=CFG.d.r}['#s_t','#s_p','#s_dt','#s_dp','#q_pin','#g_pin'].forEach(i=>$(i).value='');$('#setup').classList.add('on')}
