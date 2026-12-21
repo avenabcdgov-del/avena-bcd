@@ -98,6 +98,17 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px;bord
 #ckp .vd{font-size:clamp(38px,8vw,84px);padding:26px 16px}
 #ckp .ckc img,#ckp .ckc .np{width:150px;height:193px}#ckp .ckc h2{font-size:34px}#ckp .kv{font-size:19px}#ckp .ckw{font-size:17px}
 #ckbar{display:none;padding:8px 18px;font:700 14px 'Barlow Semi Condensed',sans-serif;letter-spacing:2px;text-transform:uppercase;color:#1a1000;background:#ffb020}#ckbar.on{display:block}#ckbar.l2{background:#ff7a1a}
+.pbtn{position:relative;overflow:hidden;background:#8d1320;border:1px solid #ff4a5c;color:#fff;font-weight:700;letter-spacing:1px;padding:8px 14px;border-radius:7px;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.pbtn::after{content:'';position:absolute;left:0;top:0;bottom:0;width:0;background:#ff4a5c88;pointer-events:none}
+.pbtn.hold::after{width:100%;transition:width 2s linear}
+.pbtn.big{font-size:20px;padding:16px 30px;margin-top:22px}
+#pkc,#pk{position:fixed;inset:0;display:none;place-items:center;padding:16px;overflow:auto;text-align:center}
+#pkc{z-index:90;background:#000d}#pkc.on{display:grid}
+#pk{z-index:95;background:#4a0008;animation:pkf 1s infinite}#pk.on{display:grid}#pk.mine{animation:none;background:#3a1a00}
+@keyframes pkf{0%,100%{background:#4a0008}50%{background:#b30012}}
+#pk h1{font-size:clamp(34px,8vw,72px);letter-spacing:.12em;margin:6px 0;color:#fff}
+#pk .pbx{background:#0008;border:1px solid #fff5;border-radius:12px;padding:16px 22px;margin:14px auto;max-width:560px;font-size:20px}
+#pkc .pcard2{background:var(--pn);border:1px solid #ff4a5c;border-radius:12px;padding:20px;max-width:460px;width:100%;text-align:left}
 #toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0));transform:translate(-50%,30px);background:#1b2634;border:1px solid var(--ln);padding:10px 18px;border-radius:8px;opacity:0;transition:.3s;pointer-events:none;z-index:99}#toast.on{opacity:1;transform:translate(-50%,0)}
 /* visitor pass card: 856x540 design px (85.6x54 mm at 10px/mm) */
 .pcard{position:relative;width:856px;height:540px;border-radius:32px;overflow:hidden;color:#14202e;font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;background:linear-gradient(135deg,#fbfaf5,#e9efe9 55%,#e1e8f3);text-align:left;box-shadow:0 12px 30px #0006}
@@ -147,7 +158,7 @@ body{background:#fff}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="flag" viewBox="0 0 96 64"><rect width="96" height="21.4" fill="#c8202f"/><rect y="21.3" width="96" height="21.5" fill="#138a4b"/><rect y="42.7" width="96" height="21.3" fill="#1747a6"/><rect x="74.6" width="21.4" height="21.4" fill="#fff"/><polygon fill="#000" points="85.3,2.7 87.2,8.1 92.9,8.2 88.3,11.7 90,17.2 85.3,13.9 80.6,17.2 82.3,11.7 77.7,8.2 83.4,8.1"/></symbol></defs></svg>
 
-<header><div class="hw"><svg><use href="#flag"/></svg><div><h1>BORDER CONTROL DEPARTMENT</h1><p>Government of Avena · BCD · Authorized officers only</p></div><span class="sp"></span><span class="chip" id="chip">Not connected</span><button class="btn" id="bInst" hidden>⬇ Install app</button><button class="btn" id="bRefresh">↻ Refresh</button><button class="btn" id="bCk">⌖ Checkpoint Mode</button><button class="btn" id="bLock" style="border-color:#c8202f;color:#ff8a8a">🔒 Lockdown</button><button class="btn" id="bSet">Settings</button></div></header>
+<header><div class="hw"><svg><use href="#flag"/></svg><div><h1>BORDER CONTROL DEPARTMENT</h1><p>Government of Avena · BCD · Authorized officers only</p></div><span class="sp"></span><span class="chip" id="chip">Not connected</span><button class="pbtn" id="bPanic" title="Press and hold for 2 seconds">🚨 PANIC</button><button class="btn" id="bInst" hidden>⬇ Install app</button><button class="btn" id="bRefresh">↻ Refresh</button><button class="btn" id="bCk">⌖ Checkpoint Mode</button><button class="btn" id="bLock" style="border-color:#c8202f;color:#ff8a8a">🔒 Lockdown</button><button class="btn" id="bSet">Settings</button></div></header>
 <div id="offbar" hidden></div>
 <div id="lvbar"><span id="lvt"></span><button class="btn" id="lvrel" hidden>Release</button></div>
 <nav>
@@ -241,7 +252,7 @@ body{background:#fff}
 <p class="mu" style="margin:10px 0 0">This site never changes citizen records. Passes, screenings, the watchlist and incidents are stored in their own encrypted database.</p></section>
 </main>
 
-<div id="lock"><div><svg><use href="#flag"/></svg><div class="mu" id="lkSrc" style="letter-spacing:4px;text-transform:uppercase">Government of Avena · Border Control Department</div><h1>LOCKDOWN IN EFFECT</h1><p>All identification services are suspended. Do not process crossings until the lockdown is lifted.</p><p>Initiated by <b id="lkBy"></b> · <span id="lkSince"></span></p><div class="mono" id="lkTimer" style="font-size:28px;color:#ff2a3d">00:00:00</div>
+<div id="lock"><div><svg><use href="#flag"/></svg><div class="mu" id="lkSrc" style="letter-spacing:4px;text-transform:uppercase">Government of Avena · Border Control Department</div><h1>LOCKDOWN IN EFFECT</h1><button class="pbtn big" title="Press and hold for 2 seconds">🚨 HOLD FOR PANIC ALERT</button><p>All identification services are suspended. Do not process crossings until the lockdown is lifted.</p><p>Initiated by <b id="lkBy"></b> · <span id="lkSince"></span></p><div class="mono" id="lkTimer" style="font-size:28px;color:#ff2a3d">00:00:00</div>
 <div id="lkRelBox" hidden style="margin-top:18px"><button class="btn" id="lkRb">Release lockdown</button><div id="lkRel" hidden class="row" style="justify-content:center;margin-top:10px"><input type="password" id="lkPin" placeholder="Release PIN" autocomplete="off" style="max-width:220px"><button class="btn pr" id="lkGo">Release</button></div><div class="er" id="lkErr"></div></div>
 <p id="lkIdNote" class="mu" hidden>This lockdown was started in the ID app. It can only be lifted there, by the person with its release PIN.</p></div></div>
 
@@ -273,12 +284,12 @@ body{background:#fff}
 </div></div>
 <div id="ckp"><div class="ckh"><svg><use href="#flag"/></svg><div><b>AVENA CHECKPOINT</b><small>Border Control Department · <span id="ckoff"></span></small></div><span class="sp"></span>
 <span class="row" id="ckseg" style="gap:6px"><button class="btn" data-act="ckdir" data-v="Entry">Entry</button><button class="btn" data-act="ckdir" data-v="Exit">Exit</button><button class="btn" data-act="ckdir" data-v="Spot check">Spot check</button></span>
-<span class="mu" id="ckcount"></span><button class="btn" data-act="cklock" style="border-color:#c8202f;color:#ff8a8a">🔒 Lockdown</button><button class="btn" data-act="ckclose">Exit</button></div><div id="ckbar"></div>
+<span class="mu" id="ckcount"></span><button class="pbtn" title="Press and hold for 2 seconds">🚨 PANIC</button><button class="btn" data-act="cklock" style="border-color:#c8202f;color:#ff8a8a">🔒 Lockdown</button><button class="btn" data-act="ckclose">Exit</button></div><div id="ckbar"></div>
 <div class="ckbody"><div><div class="cam" id="ckcam"><video id="ckvid" muted playsinline></video><div class="rt"></div></div><div class="mu" id="ckcamnote"></div>
 <div class="row" style="margin:10px 0"><button class="btn" id="ckcambtn" data-act="ckcam">Camera off</button></div>
 <div class="lab">Handheld scanner / type a code</div><div class="idr"><input type="text" id="ckin" placeholder="ID code or VP-… pass number" autocomplete="off"><button class="btn pr" data-act="ckgo">Check</button></div>
 <p class="mu" style="margin:10px 0 0">Scan an ID card or visitor pass. For a visitor arriving with a pass, choose “Start entry check” on the result.</p></div><div id="ckres"></div></div></div>
-<div id="wl"></div><div id="ov"><div id="mb"></div></div>
+<div id="wl"></div><div id="pkc"></div><div id="pk"></div><div id="ov"><div id="mb"></div></div>
 <div id="sheet"></div><div id="toast"></div>
 
 <script>
@@ -383,7 +394,7 @@ async function pPush(n){if(pBusy){pt=setTimeout(()=>pPush(n),700);return}pBusy=t
   if(r.status===409||r.status===422)retry=true;else if(r.status===401||r.status===403||r.status===404)pchip('token or repository problem');else if(!r.ok)throw 0;else{pEtag='';pchip('shared · synced')}}
  catch(e){if(e&&e.name==='OperationError')pchip('wrong BCD passphrase');else if(e&&e.status==='rate'){pchip('GitHub limit reached — will retry in 10 minutes');setTimeout(schedulePush,10*60e3)}else if(e&&(e.status===401||e.status===403))pchip('token or repository problem');else{pchip('offline — will retry');setTimeout(schedulePush,15000)}}finally{pBusy=false}
  if(retry&&n<3)pPush(n+1)}
-function start(){clearInterval(pollT);if(!CFG)return;chip('Connecting…','#d98a00');pullC(true);if(PS())pPull(true);else pchip('saved on this device only');pollT=setInterval(()=>{if(document.hidden)return;pullC(false);if(PS())pPull()},45000)}
+function start(){clearInterval(pollT);if(!CFG)return;chip('Connecting…','#d98a00');pullC(true);if(PS())pPull(true);else pchip('saved on this device only');let tk=0;pollT=setInterval(()=>{tk++;if(!document.hidden&&tk%3===0)pullC(false);if(PS())pPull()},15000)}
 function putItem(k,item){item.upd=Date.now();const i=S[k].findIndex(x=>x.uid===item.uid);i>=0?S[k][i]=item:S[k].push(item);saveAll();renderAll();schedulePush()}
 
 /* ---- visitor passes ---- */
@@ -705,7 +716,7 @@ function viewCit(u){if(lvl()>=2){toast('Records sealed');return}const c=db.find(
 <div class="row" style="margin-top:16px"><button class="btn" data-act="copy" data-v="${esc(c.id)}">Copy ID code</button><button class="btn dg" data-act="wfromcit" data-u="${esc(c.uid)}">Add to watchlist</button><button class="btn" data-act="mclose">Close</button></div>`)}
 
 /* ---- rendering ---- */
-function renderAll(){renderLock();renderAnn();renderStats();renderAlerts();renderLog();renderDir();renderPasses();renderApps();renderEntries();renderWatch();renderInc();if(!$('#v_stats').hidden)renderReport()}
+function renderAll(){renderLock();renderAnn();renderStats();renderAlerts();renderLog();renderDir();renderPasses();renderApps();renderEntries();renderWatch();renderInc();if(!$('#v_stats').hidden)renderReport();panicCheck()}
 const LV={1:{bar:'Level 1 · Issuing freeze'},2:{bar:'Level 2 · Records sealed'},3:{bar:'Level 3 · Full lockdown'}};
 const SRCN={bcd:'Border Control Department',id:'National Identification Office'};
 let prevLv=0,lkKey='';
@@ -906,6 +917,45 @@ function rpCsv(){if(sealedGuard())return;const d=rpData();const cols=['Period','
 function rpPrint(){if(sealedGuard())return;const d=rpData(),rg=$('#rp_r').selectedOptions[0].textContent;
  $('#sheet').innerHTML=`<div class="rep"><h1>BORDER CONTROL DEPARTMENT — STATISTICS REPORT</h1><p>Government of Avena · ${esc(rg)} (${fmt(dk(d.t0))} to ${fmt(today())}) · Prepared ${when(Date.now())} by ${esc(officer())}</p>${rpHtml(d)}</div>`;setTimeout(()=>window.print(),200)}
 
+
+/* ================= PANIC BUTTON ================= */
+let pkMute=false,pkHold=null,pkBtn=null,pac=null,sirT=0,title0=document.title;
+const devId=()=>{try{let d=localStorage.getItem('bcd.dev');if(!d){d=rid();localStorage.setItem('bcd.dev',d)}return d}catch(e){return 'x'}};
+const PKACK=()=>{try{return new Set(JSON.parse(localStorage.getItem('bcd.pk')||'[]'))}catch(e){return new Set()}};
+const savePK=a=>{try{localStorage.setItem('bcd.pk',JSON.stringify([...a].slice(-60)))}catch(e){}};
+function holdStart(b){if(pkHold||!b)return;pkBtn=b;b.classList.add('hold');pkHold=setTimeout(()=>{pkHold=null;b.classList.remove('hold');try{navigator.vibrate&&navigator.vibrate(80)}catch(e){}panicConfirm()},2000)}
+function holdStop(){if(pkHold){clearTimeout(pkHold);pkHold=null;toast('Keep holding the panic button for 2 seconds')}if(pkBtn){pkBtn.classList.remove('hold');pkBtn=null}}
+document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('.pbtn');if(b){e.preventDefault();holdStart(b)}});
+['pointerup','pointercancel','pointerleave'].forEach(t=>document.addEventListener(t,e=>{if(pkBtn&&(t!=='pointerleave'||e.target===pkBtn))holdStop()},true));
+document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('.pbtn'))e.preventDefault()});
+document.addEventListener('keydown',e=>{const b=e.target.closest&&e.target.closest('.pbtn');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();if(!e.repeat)holdStart(b)}});
+document.addEventListener('keyup',e=>{if(pkBtn&&(e.key==='Enter'||e.key===' '))holdStop()});
+function panicConfirm(){let pl='';try{pl=localStorage.getItem('bcd.pkplace')||''}catch(e){}
+ $('#pkc').innerHTML=`<div class="pcard2"><h2 style="margin:0 0 8px;letter-spacing:2px;color:#ff8a8a">SEND EMERGENCY ALERT?</h2><p class="mu" style="margin:0 0 12px">Every officer connected to BCD will get a flashing full-screen alarm showing your name and location.</p><div class="lab">Where are you? (checkpoint / location)</div><input type="text" id="pkc_pl" value="${esc(pl)}" placeholder="e.g. North gate"><div class="lab" style="margin-top:10px">What is happening? (optional)</div><input type="text" id="pkc_ms" placeholder="e.g. Threat at the booth, need backup"><div class="row" style="margin-top:16px"><button class="btn" style="background:#c8202f;border-color:#c8202f;color:#fff" data-act="pksend">SEND ALERT NOW</button><button class="btn" data-act="pkcancel">Cancel</button></div></div>`;
+ $('#pkc').classList.add('on');setTimeout(()=>{try{$('#pkc_pl').focus()}catch(e){}},50)}
+function panicSend(){const place=($('#pkc_pl').value||'').trim().slice(0,120),msg=($('#pkc_ms').value||'').trim().slice(0,300);
+ try{localStorage.setItem('bcd.pkplace',place)}catch(e){}
+ const o=officer()||'An officer';
+ putItem('inc',{uid:rid(),t:Date.now(),type:'PANIC ALERT',sev:'High',subject:o,ref:'',place,desc:'Emergency alert raised by '+o+(place?' at '+place:'')+'.'+(msg?' '+msg:''),status:'Open',by:officer(),panic:true,msg,dev:devId(),ups:[]});
+ $('#pkc').classList.remove('on');toast(navigator.onLine?'Emergency alert sent to all officers':'Offline — alert saved here and will send when you reconnect')}
+const panicList=()=>{const a=PKACK(),lim=Date.now()-12*36e5;return S.inc.filter(i=>i.panic&&i.status==='Open'&&i.t>lim&&!a.has(i.uid)).sort((x,y)=>y.t-x.t)};
+function sirenStart(){if(pkMute)return;try{pac=pac||new (window.AudioContext||window.webkitAudioContext)();pac.resume&&pac.resume()}catch(e){return}
+ clearInterval(sirT);let n=0;const beep=()=>{if(pkMute||!pac)return;try{const o=pac.createOscillator(),g=pac.createGain();o.type='square';o.frequency.value=n++%2?660:880;g.gain.value=.12;o.connect(g);g.connect(pac.destination);o.start();o.stop(pac.currentTime+.4)}catch(e){}};beep();sirT=setInterval(beep,600);try{navigator.vibrate&&navigator.vibrate([400,200,400,200,400])}catch(e){}}
+function sirenStop(){clearInterval(sirT);sirT=0;try{navigator.vibrate&&navigator.vibrate(0)}catch(e){}}
+function panicCheck(){const b=$('#pk');if(!b)return;const l=panicList();
+ if(!l.length){if(b.classList.contains('on')){b.classList.remove('on','mine');sirenStop();document.title=title0}return}
+ const i=l[0],mine=i.dev===devId(),was=b.classList.contains('on');
+ b.classList.toggle('mine',mine);
+ b.innerHTML=`<div><div style="font-size:64px">🚨</div><h1>${mine?'YOUR ALERT IS ACTIVE':'EMERGENCY ALERT'}</h1>
+ <div class="pbx"><b>${esc(i.by||'Unknown officer')}</b> needs help<br>${i.place?'Location: <b>'+esc(i.place)+'</b><br>':''}${i.msg?esc(i.msg)+'<br>':''}<span class="mu" style="font-size:15px">${when(i.t)}${l.length>1?' · '+(l.length-1)+' more active alert'+(l.length>2?'s':''):''}</span>${mine?'<br><span style="font-size:15px">All connected officers have been alerted.</span>':''}</div>
+ <div class="row" style="justify-content:center"><button class="btn" data-act="pkack" data-u="${esc(i.uid)}">${mine?'Hide this screen':'Acknowledge — I am responding'}</button><button class="btn gn" data-act="pkclear" data-u="${esc(i.uid)}">All clear (end alert for everyone)</button>${mine?'':`<button class="btn" data-act="pkmute">${pkMute?'Unmute siren':'Mute siren'}</button>`}</div></div>`;
+ b.classList.add('on');
+ if(!mine){if(!was)sirenStart();document.title='🚨 EMERGENCY — BCD'}else{sirenStop();document.title=title0}}
+function panicAck(u){const a=PKACK();a.add(u);savePK(a);const i=S.inc.find(x=>x.uid===u);
+ if(i&&i.dev!==devId()){const c=JSON.parse(JSON.stringify(i));c.ups=(c.ups||[]).concat([{t:Date.now(),off:officer(),x:'Acknowledged — responding'}]);putItem('inc',c)}else renderAll()}
+function panicClear(u){if(!confirm('End this emergency alert for ALL officers?'))return;const i=S.inc.find(x=>x.uid===u);if(!i)return;const c=JSON.parse(JSON.stringify(i));
+ c.status='Resolved';c.res='All clear';c.resBy=officer();c.ups=(c.ups||[]).concat([{t:Date.now(),off:officer(),x:'All clear'}]);putItem('inc',c);toast('Alert ended')}
+
 /* ---- navigation + click handling ---- */
 const TABS=['verify','scr','entry','pass','watch','inc','dir','stats','log'];
 function tab(n){TABS.forEach(t=>{$('#v_'+t).hidden=t!==n;$('#n_'+t).classList.toggle('on',t===n)});if(n==='dir')renderDir();if(n==='scr'&&!$('#sc_name'))renderScrForm();if(n==='log')renderLog();if(n==='stats')renderReport()}
@@ -931,6 +981,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
  else if(a==='ckcam')ckCamToggle();
  else if(a==='ckgo'){verify($('#ckin').value);$('#ckin').value='';$('#ckin').focus()}
  else if(a==='cklock'){if(lvl()<3)lkForm()}
+ else if(a==='pksend')panicSend();else if(a==='pkcancel')$('#pkc').classList.remove('on');
+ else if(a==='pkack')panicAck(u);else if(a==='pkclear')panicClear(u);else if(a==='pkmute'){pkMute=!pkMute;pkMute?sirenStop():sirenStart();panicCheck()}
  else if(a==='lkgo')lkActivate();
  else if(a==='rlgo'){releaseBcd($('#rl_pin').value,$('#rl_e')).then(ok=>{if(ok)closeM()})}
  else if(a==='eload'){loadEntry($('#ein').value);$('#ein').value=''}
