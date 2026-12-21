@@ -3,6 +3,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>BCD – Border Control Department · Government of Avena</title>
 <meta name="theme-color" content="#0d1b2e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="BCD">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="robots" content="noindex,nofollow">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js"></script>
@@ -113,6 +120,21 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px;bord
 .pcard .ft{left:0;right:0;bottom:0;height:56px;background:#0d1b2e;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 36px;font-size:17px;letter-spacing:5px}
 .pcard .ft .mono{font-size:14px;letter-spacing:2px;opacity:.85}.pcard .pill{font-size:14px;letter-spacing:3px;padding:3px 14px;border-radius:99px;background:#138a4b}.pcard .pill.x{background:#c8202f}.pcard .pill.w{background:#d98a00}
 #sheet{display:none}
+#offbar{background:#7a4a00;color:#fff;padding:8px 20px;font-size:14px;text-align:center;border-bottom:1px solid #b86e00}
+.bbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:#10283f;border:1px solid var(--bl);border-radius:9px;padding:8px 12px;margin-bottom:10px}
+.bbar select{max-width:260px}.bbar b{letter-spacing:1px}
+td.bc,th.bc{width:34px;text-align:center}input.bsel,input.ball{width:18px;height:18px;cursor:pointer;accent-color:var(--bl)}
+.kp{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:16px}
+.kt{background:var(--in);border:1px solid var(--ln);border-radius:10px;padding:12px 14px}.kt b{display:block;font-size:28px;line-height:1.1}.kt span{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--mu)}
+.rg2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin-bottom:16px}
+.cb{background:var(--in);border:1px solid var(--ln);border-radius:10px;padding:14px}.cb h3{margin:0 0 10px;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--mu)}
+.cb svg{width:100%;height:auto;display:block}.cb svg text{fill:var(--mu);font-size:11px;font-family:inherit}
+.lgd{display:flex;gap:14px;font-size:12px;color:var(--mu);margin-bottom:6px}.lgd i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+.hb{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,2fr) 38px;gap:6px 10px;align-items:center;font-size:14px}
+.hb .l{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hb .t{background:#1b2634;border-radius:4px;height:12px}.hb .t i{display:block;height:100%;border-radius:4px;background:var(--bl)}.hb .n{text-align:right;font-weight:700}
+.rep{color:#000;font-family:Arial,sans-serif}.rep h1{font-size:20px;margin:0 0 2px}.rep h3{font-size:13px;margin:14px 0 6px}.rep p{margin:0 0 10px;font-size:12px}
+.rep .kp{grid-template-columns:repeat(4,1fr)}.rep .kt,.rep .cb{background:#fff;border:1px solid #999;color:#000;break-inside:avoid}.rep .kt span,.rep .cb h3,.rep .lgd,.rep svg text{color:#333;fill:#333}
+.rep .rg2{grid-template-columns:1fr 1fr}.rep .hb .t{background:#ddd}.rep table{width:100%;border-collapse:collapse;font-size:12px}.rep td,.rep th{border:1px solid #999;padding:3px 6px;text-align:left;color:#000}
 @media print{
 @page{margin:10mm}
 body>*:not(#sheet){display:none!important}
@@ -125,7 +147,8 @@ body{background:#fff}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="flag" viewBox="0 0 96 64"><rect width="96" height="21.4" fill="#c8202f"/><rect y="21.3" width="96" height="21.5" fill="#138a4b"/><rect y="42.7" width="96" height="21.3" fill="#1747a6"/><rect x="74.6" width="21.4" height="21.4" fill="#fff"/><polygon fill="#000" points="85.3,2.7 87.2,8.1 92.9,8.2 88.3,11.7 90,17.2 85.3,13.9 80.6,17.2 82.3,11.7 77.7,8.2 83.4,8.1"/></symbol></defs></svg>
 
-<header><div class="hw"><svg><use href="#flag"/></svg><div><h1>BORDER CONTROL DEPARTMENT</h1><p>Government of Avena · BCD · Authorized officers only</p></div><span class="sp"></span><span class="chip" id="chip">Not connected</span><button class="btn" id="bRefresh">↻ Refresh</button><button class="btn" id="bCk">⌖ Checkpoint Mode</button><button class="btn" id="bLock" style="border-color:#c8202f;color:#ff8a8a">🔒 Lockdown</button><button class="btn" id="bSet">Settings</button></div></header>
+<header><div class="hw"><svg><use href="#flag"/></svg><div><h1>BORDER CONTROL DEPARTMENT</h1><p>Government of Avena · BCD · Authorized officers only</p></div><span class="sp"></span><span class="chip" id="chip">Not connected</span><button class="btn" id="bInst" hidden>⬇ Install app</button><button class="btn" id="bRefresh">↻ Refresh</button><button class="btn" id="bCk">⌖ Checkpoint Mode</button><button class="btn" id="bLock" style="border-color:#c8202f;color:#ff8a8a">🔒 Lockdown</button><button class="btn" id="bSet">Settings</button></div></header>
+<div id="offbar" hidden></div>
 <div id="lvbar"><span id="lvt"></span><button class="btn" id="lvrel" hidden>Release</button></div>
 <nav>
 <button class="btn on" id="n_verify" data-act="tab" data-v="verify">Verify</button>
@@ -135,6 +158,7 @@ body{background:#fff}
 <button class="btn" id="n_watch" data-act="tab" data-v="watch">Watchlist</button>
 <button class="btn" id="n_inc" data-act="tab" data-v="inc">Incidents</button>
 <button class="btn" id="n_dir" data-act="tab" data-v="dir">Citizen ID codes</button>
+<button class="btn" id="n_stats" data-act="tab" data-v="stats">Statistics</button>
 <button class="btn" id="n_log" data-act="tab" data-v="log">Activity log</button></nav>
 
 <!-- VERIFY -->
@@ -176,20 +200,23 @@ body{background:#fff}
 <main id="v_pass" hidden>
 <section class="pnl full"><div class="row" style="margin-bottom:12px"><h2 style="margin:0">Visitor passes</h2><span class="sp"></span><span class="mu" id="pchip"></span><button class="btn gn" data-act="pnew">+ New visitor pass</button><button class="btn sm" data-act="pcsv">Export CSV</button></div>
 <div class="row" style="margin-bottom:10px"><input type="text" id="pq" placeholder="Search name, pass number, document, host ID…" style="max-width:340px"><select id="psf" style="max-width:240px"><option value="">Show: All passes</option><option value="VALID">Valid</option><option value="inside">Currently inside Avena</option><option value="overstay">Overstaying</option><option value="EXPIRED">Expired</option><option value="USED">Used</option><option value="REVOKED">Revoked</option></select></div>
-<div class="tw"><table><thead><tr><th>Pass no.</th><th>Visitor</th><th>Type</th><th>Purpose</th><th>Valid until</th><th>Status</th><th>Inside</th><th></th></tr></thead><tbody id="pb"></tbody></table></div></section>
+<div class="bbar" id="bb_passes" hidden></div>
+<div class="tw"><table><thead><tr><th class="bc"><input type="checkbox" class="ball" data-k="passes" title="Select all shown"></th><th>Pass no.</th><th>Visitor</th><th>Type</th><th>Purpose</th><th>Valid until</th><th>Status</th><th>Inside</th><th></th></tr></thead><tbody id="pb"></tbody></table></div></section>
 </main>
 
 <!-- WATCHLIST -->
 <main id="v_watch" hidden>
 <section class="pnl full"><div class="row" style="margin-bottom:12px"><h2 style="margin:0">Watchlist</h2><span class="sp"></span><button class="btn gn" data-act="wnew">+ Add to watchlist</button></div>
 <p class="mu" style="margin:0 0 12px">“Ban” stops a person from getting a pass. “Alert” shows a warning to officers but does not block.</p>
-<div class="tw"><table><thead><tr><th>Name</th><th>Date of birth</th><th>ID code / pass / document</th><th>Level</th><th>Reason</th><th>Until</th><th>Added by</th><th>Scans</th><th>Status</th><th></th></tr></thead><tbody id="wb"></tbody></table></div></section>
+<div class="bbar" id="bb_watch" hidden></div>
+<div class="tw"><table><thead><tr><th class="bc"><input type="checkbox" class="ball" data-k="watch" title="Select all shown"></th><th>Name</th><th>Date of birth</th><th>ID code / pass / document</th><th>Level</th><th>Reason</th><th>Until</th><th>Added by</th><th>Scans</th><th>Status</th><th></th></tr></thead><tbody id="wb"></tbody></table></div></section>
 </main>
 
 <!-- INCIDENTS -->
 <main id="v_inc" hidden>
 <section class="pnl full"><div class="row" style="margin-bottom:12px"><h2 style="margin:0">Incident reports</h2><span class="sp"></span><select id="isf" style="max-width:180px"><option value="Open">Open</option><option value="Resolved">Resolved</option><option value="">All</option></select><button class="btn gn" data-act="inew">+ New incident</button></div>
-<div class="tw"><table><thead><tr><th>Time</th><th>Type</th><th>Severity</th><th>Subject</th><th>Reference</th><th>Status</th><th>Officer</th><th></th></tr></thead><tbody id="ib"></tbody></table></div></section>
+<div class="bbar" id="bb_inc" hidden></div>
+<div class="tw"><table><thead><tr><th class="bc"><input type="checkbox" class="ball" data-k="inc" title="Select all shown"></th><th>Time</th><th>Type</th><th>Severity</th><th>Subject</th><th>Reference</th><th>Status</th><th>Officer</th><th></th></tr></thead><tbody id="ib"></tbody></table></div></section>
 </main>
 
 <!-- CITIZEN IDS -->
@@ -201,6 +228,11 @@ body{background:#fff}
 </main>
 
 <!-- LOG -->
+<main id="v_stats" hidden>
+<section class="pnl full"><div class="row" style="margin-bottom:14px"><h2 style="margin:0">Statistics</h2><span class="sp"></span><select id="rp_r" style="max-width:200px"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option><option value="all">All time</option></select><button class="btn sm" data-act="rpcsv">Export CSV</button><button class="btn sm pr" data-act="rpprint">Print report</button></div>
+<div id="rp_body"></div></section>
+</main>
+
 <main id="v_log" hidden>
 <section class="pnl full"><div class="row" style="margin-bottom:10px"><h2 style="margin:0">Visitor pass activity (shared)</h2></div>
 <div class="tw"><table><thead><tr><th>Time</th><th>Pass</th><th>Visitor</th><th>Event</th><th>Detail</th><th>Officer</th></tr></thead><tbody id="plg"></tbody></table></div></section>
@@ -232,7 +264,7 @@ body{background:#fff}
 <div><div class="lab">BCD repository</div><input type="text" id="s_dr" autocomplete="off" value="avena-bcd-data"></div>
 <div><div class="lab">Token that can write to the BCD repository only</div><input type="password" id="s_dt" autocomplete="off"></div>
 <div><div class="lab">BCD passphrase (different from the registry one)</div><input type="password" id="s_dp" autocomplete="off"></div>
-<div class="row"><button class="btn pr" id="s_go">Connect</button><button class="btn" id="s_x">Cancel</button><button class="btn dg" id="s_out">Sign out</button></div><div class="er" id="s_err"></div>
+<div class="row"><button class="btn pr" id="s_go">Connect</button><button class="btn" id="s_x">Cancel</button><button class="btn dg" id="s_out">Sign out</button></div><div class="er" id="s_err"></div><p class="mu" style="margin:8px 0 0">Offline use: once connected on this device, the registry is kept in encrypted form so checks still work with no signal. Use “Install app” (or your browser’s “Add to Home Screen”) for the best result. Lockdown status shown offline may be out of date.</p>
 <div class="box" id="g_box" hidden><h3 style="margin:0">Set up another device</h3>
 <div class="mu">Creates a QR code and a code to paste that fill in the sign-in details on a new device. It is locked with a PIN you choose. Give the PIN to the officer in person or by a different channel — never post the code or PIN publicly.</div>
 <input type="password" id="g_pin" placeholder="Choose a setup PIN (6+ characters)" autocomplete="off">
@@ -285,6 +317,7 @@ async function seal(o,pw){const salt=crypto.getRandomValues(new Uint8Array(16)),
 
 /* ---- state ---- */
 const KEYS=['passes','apps','watch','inc','qs','lk'];
+const selSet={passes:new Set(),watch:new Set(),inc:new Set()},vis={passes:[],watch:[],inc:[]};
 const S={passes:[],apps:[],watch:[],inc:[],qs:[],lk:[]};
 KEYS.forEach(k=>{try{S[k]=JSON.parse(localStorage.getItem('bcd.'+k)||'[]')}catch(e){}});
 const saveAll=()=>{try{KEYS.forEach(k=>localStorage.setItem('bcd.'+k,JSON.stringify(S[k])))}catch(e){toast('Browser storage is full')}};
@@ -308,17 +341,16 @@ async function pull(force){
   const h={'Accept':'application/vnd.github.raw+json','X-GitHub-Api-Version':'2022-11-28'};
   if(CFG.t)h.Authorization='Bearer '+CFG.t;if(etag&&!force)h['If-None-Match']=etag;
   let r;try{r=await fetch(`https://api.github.com/repos/${encodeURIComponent(CFG.o)}/${encodeURIComponent(CFG.r)}/contents/data.json`,{headers:h,cache:'no-store'})}catch(e){lastErr='the browser could not reach api.github.com ('+((e&&e.message)||'network error')+')';chip('● Offline — retrying','#d98a00');return 'off'}
-  if(r.status===304){chip('● Connected','#138a4b');return true}
+  if(r.status===304){offAt=0;offUI();chip('● Connected','#138a4b');return true}
   if(r.status===404){chip('● Registry not found','#c8202f');return 'notfound'}
   if(r.status===401||r.status===403){const rl=r.headers.get('x-ratelimit-remaining');if(r.status===403&&rl==='0'){lastErr='GitHub’s request limit was reached from this network. Wait up to an hour, or add a read-only token to raise the limit';holdUntil=Date.now()+10*60e3;chip('● Rate limited','#d98a00');return 'off'}chip('● Token rejected','#c8202f');return 'token'}
   if(!r.ok){lastErr='GitHub answered with status '+r.status;chip('● Offline — retrying','#d98a00');return 'off'}
   const txt=await r.text();let rem;
   try{rem=await unseal(JSON.parse(txt),CFG.p)}catch(e){chip('● Wrong passphrase','#c8202f');return 'pass'}
   etag=r.headers.get('ETag');
-  const dl=rem.deleted||{};
-  db=(rem.citizens||[]).filter(c=>!(dl[c.uid]&&(c.upd||0)<=dl[c.uid]));
-  ann=Array.isArray(rem.ann)?rem.ann:[];LK=rem.lock||{on:false};
-  loaded=true;chip('● Connected','#138a4b');renderAll();return true
+  idbSet('reg',{o:CFG.o,r:CFG.r,t:Date.now(),txt}).catch(()=>{});
+  applyReg(rem);offAt=0;offUI();
+  chip('● Connected','#138a4b');renderAll();return true
  }catch(e){lastErr=((e&&e.message)||String(e));chip('● Error','#c8202f');return 'bug'}finally{busy=false}
 }
 
@@ -351,7 +383,7 @@ async function pPush(n){if(pBusy){pt=setTimeout(()=>pPush(n),700);return}pBusy=t
   if(r.status===409||r.status===422)retry=true;else if(r.status===401||r.status===403||r.status===404)pchip('token or repository problem');else if(!r.ok)throw 0;else{pEtag='';pchip('shared · synced')}}
  catch(e){if(e&&e.name==='OperationError')pchip('wrong BCD passphrase');else if(e&&e.status==='rate'){pchip('GitHub limit reached — will retry in 10 minutes');setTimeout(schedulePush,10*60e3)}else if(e&&(e.status===401||e.status===403))pchip('token or repository problem');else{pchip('offline — will retry');setTimeout(schedulePush,15000)}}finally{pBusy=false}
  if(retry&&n<3)pPush(n+1)}
-function start(){clearInterval(pollT);if(!CFG)return;chip('Connecting…','#d98a00');pull(true);if(PS())pPull(true);else pchip('saved on this device only');pollT=setInterval(()=>{if(document.hidden)return;pull(false);if(PS())pPull()},45000)}
+function start(){clearInterval(pollT);if(!CFG)return;chip('Connecting…','#d98a00');pullC(true);if(PS())pPull(true);else pchip('saved on this device only');pollT=setInterval(()=>{if(document.hidden)return;pullC(false);if(PS())pPull()},45000)}
 function putItem(k,item){item.upd=Date.now();const i=S[k].findIndex(x=>x.uid===item.uid);i>=0?S[k][i]=item:S[k].push(item);saveAll();renderAll();schedulePush()}
 
 /* ---- visitor passes ---- */
@@ -376,9 +408,10 @@ const noEntries=()=>{const n=lvl();if(n<2)return false;toast('Lockdown Level '+n
 const sealedRow=c=>'<tr><td colspan="'+c+'" class="wn">🔒 Records sealed during the Level '+lvl()+' lockdown.</td></tr>';
 const frozenNote=()=>'<div class="an w"><b>Lockdown Level '+lvl()+'</b> — new applications are suspended until the lockdown is lifted.</div>';
 
-function renderPasses(){if(sealedNow()){$('#pb').innerHTML=sealedRow(8);return}const q=$('#pq').value.toLowerCase(),sf=$('#psf').value;
+function renderPasses(){if(sealedNow()){selSet.passes.clear();vis.passes=[];renderBulk('passes');$('#pb').innerHTML=sealedRow(9);return}const q=$('#pq').value.toLowerCase(),sf=$('#psf').value;
  const rows=S.passes.filter(p=>{const s=pstat(p).v;if(sf==='inside'&&!inside(p))return false;if(sf==='overstay'&&!overstay(p))return false;if(sf&&sf!=='inside'&&sf!=='overstay'&&s!==sf)return false;return [p.num,p.name,p.doc,p.host,p.nat,p.type].join(' ').toLowerCase().includes(q)}).sort((a,b)=>(b.t||0)-(a.t||0)).slice(0,300);
- $('#pb').innerHTML=rows.length?rows.map(p=>{const s=pstat(p);return `<tr><td class="mono">${esc(p.num)}</td><td><b>${esc(p.name)}</b></td><td>${esc(p.type)}</td><td>${esc(p.purpose)||'—'}</td><td>${fmt(p.until)}</td><td><span class="tag ${tagK(s.k)}">${s.v}</span></td><td>${overstay(p)?'<span class="tag x">OVERSTAY</span>':inside(p)?'<span class="tag b">INSIDE</span>':'—'}</td><td><button class="btn sm pr" data-act="pview" data-u="${esc(p.uid)}">View</button></td></tr>`}).join(''):'<tr><td colspan="8" class="mu">No visitor passes yet. Screen a visitor first, then issue the pass.</td></tr>'}
+ vis.passes=rows.map(p=>p.uid);renderBulk('passes');
+ $('#pb').innerHTML=rows.length?rows.map(p=>{const s=pstat(p);return `<tr><td class="bc">${bchk('passes',p.uid)}</td><td class="mono">${esc(p.num)}</td><td><b>${esc(p.name)}</b></td><td>${esc(p.type)}</td><td>${esc(p.purpose)||'—'}</td><td>${fmt(p.until)}</td><td><span class="tag ${tagK(s.k)}">${s.v}</span></td><td>${overstay(p)?'<span class="tag x">OVERSTAY</span>':inside(p)?'<span class="tag b">INSIDE</span>':'—'}</td><td><button class="btn sm pr" data-act="pview" data-u="${esc(p.uid)}">View</button></td></tr>`}).join(''):'<tr><td colspan="9" class="mu">No visitor passes yet. Screen a visitor first, then issue the pass.</td></tr>'}
 $('#pq').oninput=renderPasses;$('#psf').onchange=renderPasses;
 
 function passText(p){return `AVENA VISITOR PASS\nPASS: ${p.num}\nNAME: ${p.name}\nVALID: ${p.from} to ${p.until}\nSEAL: ${pseal(p)}`}
@@ -552,9 +585,9 @@ function saveQs(){if(frozenPass())return;const rows=[...document.querySelectorAl
  saveAll();schedulePush();closeM();renderScrForm();toast(n?'Questions saved':'No changes')}
 
 /* ---- watchlist ---- */
-function renderWatch(){if(sealedNow()){$('#wb').innerHTML=sealedRow(10);return}const rows=S.watch.slice().sort((a,b)=>(b.t||0)-(a.t||0));
+function renderWatch(){if(sealedNow()){selSet.watch.clear();vis.watch=[];renderBulk('watch');$('#wb').innerHTML=sealedRow(11);return}const rows=S.watch.slice().sort((a,b)=>(b.t||0)-(a.t||0));vis.watch=rows.map(w=>w.uid);renderBulk('watch');
  $('#wb').innerHTML=rows.length?rows.map(w=>{const act=w.on!==false&&(!w.until||w.until>=today()),h=w.hits||[],l=h[h.length-1],ids=[w.idc?'ID '+w.idc:'',w.pass?'Pass '+w.pass:'',w.doc?'Doc '+w.doc:''].filter(Boolean);
-  return `<tr><td><b>${esc(w.name)}</b></td><td>${fmt(w.dob)||'—'}</td><td class="mono" style="white-space:normal">${ids.map(esc).join('<br>')||'—'}</td><td><span class="tag ${w.lvl==='Ban'?'x':'w'}">${esc(w.lvl)}</span></td><td style="white-space:normal;max-width:300px">${esc(w.reason)}</td><td>${fmt(w.until)||'No end date'}</td><td>${esc(w.by)||'—'}</td><td>${l?h.length+' scan'+(h.length===1?'':'s')+'<br><span class="mu">last '+when(l.t)+(l.where?' · '+esc(l.where):'')+'</span>':'—'}</td><td><span class="tag ${act?'x':'g'}">${act?'ACTIVE':'INACTIVE'}</span></td><td><div class="row"><button class="btn sm" data-act="wedit" data-u="${esc(w.uid)}">Edit</button>${w.on!==false?`<button class="btn sm" data-act="wlift" data-u="${esc(w.uid)}">Lift</button>`:`<button class="btn sm" data-act="wreact" data-u="${esc(w.uid)}">Reactivate</button>`}</div></td></tr>`}).join(''):'<tr><td colspan="10" class="mu">The watchlist is empty.</td></tr>'}
+  return `<tr><td class="bc">${bchk('watch',w.uid)}</td><td><b>${esc(w.name)}</b></td><td>${fmt(w.dob)||'—'}</td><td class="mono" style="white-space:normal">${ids.map(esc).join('<br>')||'—'}</td><td><span class="tag ${w.lvl==='Ban'?'x':'w'}">${esc(w.lvl)}</span></td><td style="white-space:normal;max-width:300px">${esc(w.reason)}</td><td>${fmt(w.until)||'No end date'}</td><td>${esc(w.by)||'—'}</td><td>${l?h.length+' scan'+(h.length===1?'':'s')+'<br><span class="mu">last '+when(l.t)+(l.where?' · '+esc(l.where):'')+'</span>':'—'}</td><td><span class="tag ${act?'x':'g'}">${act?'ACTIVE':'INACTIVE'}</span></td><td><div class="row"><button class="btn sm" data-act="wedit" data-u="${esc(w.uid)}">Edit</button>${w.on!==false?`<button class="btn sm" data-act="wlift" data-u="${esc(w.uid)}">Lift</button>`:`<button class="btn sm" data-act="wreact" data-u="${esc(w.uid)}">Reactivate</button>`}</div></td></tr>`}).join(''):'<tr><td colspan="11" class="mu">The watchlist is empty.</td></tr>'}
 let editWU='',wlLast=null;
 function wform(pre,uid){pre=pre||{};editWU=uid||'';openM(`<h2 style="margin:0 0 12px;letter-spacing:3px">${uid?'EDIT WATCHLIST ENTRY':'ADD TO WATCHLIST'}</h2>
 <div class="fg"><div class="w"><div class="lab">Find a citizen in the registry (optional)</div><input type="text" id="wf_q" placeholder="Search by name or ID code…" autocomplete="off"><div id="wf_res"></div></div>
@@ -590,8 +623,9 @@ function wlAlert(hits,subj){
 
 /* ---- incidents ---- */
 const ITYPES=['Contraband seized','Refused entry','Forged document','Overstay','Suspicious activity','Altercation / threat','Medical','Lost property','Other'];
-function renderInc(){if(sealedNow()){$('#ib').innerHTML=sealedRow(8);return}const sf=$('#isf').value;const rows=S.inc.filter(i=>!sf||i.status===sf).sort((a,b)=>b.t-a.t).slice(0,200);
- $('#ib').innerHTML=rows.length?rows.map(i=>`<tr><td>${when(i.t)}</td><td>${esc(i.type)}</td><td><span class="tag ${i.sev==='High'?'x':i.sev==='Medium'?'w':'g'}">${esc(i.sev)}</span></td><td>${esc(i.subject)||'—'}</td><td class="mono">${esc(i.ref)||'—'}</td><td><span class="tag ${i.status==='Resolved'?'':'w'}">${esc(i.status)}</span></td><td>${esc(i.by)||'—'}</td><td><button class="btn sm pr" data-act="iview" data-u="${esc(i.uid)}">View</button></td></tr>`).join(''):'<tr><td colspan="8" class="mu">No incidents.</td></tr>'}
+function renderInc(){if(sealedNow()){selSet.inc.clear();vis.inc=[];renderBulk('inc');$('#ib').innerHTML=sealedRow(9);return}const sf=$('#isf').value;const rows=S.inc.filter(i=>!sf||i.status===sf).sort((a,b)=>b.t-a.t).slice(0,200);
+ vis.inc=rows.map(i=>i.uid);renderBulk('inc');
+ $('#ib').innerHTML=rows.length?rows.map(i=>`<tr><td class="bc">${bchk('inc',i.uid)}</td><td>${when(i.t)}</td><td>${esc(i.type)}</td><td><span class="tag ${i.sev==='High'?'x':i.sev==='Medium'?'w':'g'}">${esc(i.sev)}</span></td><td>${esc(i.subject)||'—'}</td><td class="mono">${esc(i.ref)||'—'}</td><td><span class="tag ${i.status==='Resolved'?'':'w'}">${esc(i.status)}</span></td><td>${esc(i.by)||'—'}</td><td><button class="btn sm pr" data-act="iview" data-u="${esc(i.uid)}">View</button></td></tr>`).join(''):'<tr><td colspan="9" class="mu">No incidents.</td></tr>'}
 $('#isf').onchange=renderInc;
 function iform(pre){pre=pre||{};openM(`<h2 style="margin:0 0 12px;letter-spacing:3px">NEW INCIDENT REPORT</h2><div class="fg"><div><div class="lab">Type</div><select id="if_type">${ITYPES.map(x=>`<option ${pre.type===x?'selected':''}>${x}</option>`).join('')}</select></div><div><div class="lab">Severity</div><select id="if_sev"><option>Low</option><option ${pre.sev==='Medium'?'selected':''}>Medium</option><option ${pre.sev==='High'?'selected':''}>High</option></select></div><div><div class="lab">Person involved</div><input type="text" id="if_subject" value="${esc(pre.subject)}"></div><div><div class="lab">Pass no. or ID code</div><input type="text" id="if_ref" value="${esc(pre.ref)}"></div><div class="w"><div class="lab">Location / checkpoint</div><input type="text" id="if_place"></div><div class="w"><div class="lab">What happened</div><textarea id="if_desc" rows="4">${esc(pre.desc)}</textarea></div></div><div class="er" id="if_err" style="margin-top:8px"></div><div class="row"><button class="btn gn" data-act="isave">File report</button><button class="btn" data-act="mclose">Cancel</button></div>`)}
 function saveInc(){const g=k=>($('#if_'+k).value||'').trim(),er=$('#if_err');if(!g('desc')){er.textContent='Describe what happened.';return}
@@ -671,7 +705,7 @@ function viewCit(u){if(lvl()>=2){toast('Records sealed');return}const c=db.find(
 <div class="row" style="margin-top:16px"><button class="btn" data-act="copy" data-v="${esc(c.id)}">Copy ID code</button><button class="btn dg" data-act="wfromcit" data-u="${esc(c.uid)}">Add to watchlist</button><button class="btn" data-act="mclose">Close</button></div>`)}
 
 /* ---- rendering ---- */
-function renderAll(){renderLock();renderAnn();renderStats();renderAlerts();renderLog();renderDir();renderPasses();renderApps();renderEntries();renderWatch();renderInc()}
+function renderAll(){renderLock();renderAnn();renderStats();renderAlerts();renderLog();renderDir();renderPasses();renderApps();renderEntries();renderWatch();renderInc();if(!$('#v_stats').hidden)renderReport()}
 const LV={1:{bar:'Level 1 · Issuing freeze'},2:{bar:'Level 2 · Records sealed'},3:{bar:'Level 3 · Full lockdown'}};
 const SRCN={bcd:'Border Control Department',id:'National Identification Office'};
 let prevLv=0,lkKey='';
@@ -764,13 +798,117 @@ const q=v=>{let s=String(v??'');if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.r
 function dl(name,rows){const b=new Blob(['\ufeff'+rows.join('\r\n')],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 $('#bCsv').onclick=()=>{if(!LOG.length){toast('Nothing to export');return}dl('bcd-checks-'+today()+'.csv',[['Time','Crossing','Code','Name','Result','Officer'].map(q).join(',')].concat(LOG.map(x=>[new Date(x.t).toISOString(),x.dir,x.id,x.name,x.v,x.off].map(q).join(','))))};
 $('#bClr').onclick=()=>{if(!confirm('Clear the check log on this device?'))return;LOG=[];saveLog();renderLog()};
-function passCsv(){if(!S.passes.length){toast('No passes to export');return}
+function passCsv(list){list=list||S.passes;if(!list.length){toast('No passes to export');return}
  const cols=['num','name','type','purpose','nat','dob','doc','docc','from','until','entries','port','trans','reg','host','stay','phone','group','goods','cond','notes','by'];
- dl('bcd-passes-'+today()+'.csv',[cols.concat(['status','inside','entries used']).map(q).join(',')].concat(S.passes.map(p=>cols.map(k=>q(p[k])).concat([q(pstat(p).v),q(inside(p)?'Yes':'No'),q(entriesN(p))]).join(','))))}
+ dl('bcd-passes-'+today()+'.csv',[cols.concat(['status','inside','entries used']).map(q).join(',')].concat(list.map(p=>cols.map(k=>q(p[k])).concat([q(pstat(p).v),q(inside(p)?'Yes':'No'),q(entriesN(p))]).join(','))))}
+
+
+/* ================= OFFLINE MODE ================= */
+const IDB=()=>new Promise((ok,no)=>{try{const r=indexedDB.open('bcd-offline',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}catch(e){no(e)}});
+const idbGet=k=>IDB().then(d=>new Promise((ok,no)=>{const q=d.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)}));
+const idbSet=(k,v)=>IDB().then(d=>new Promise((ok,no)=>{const t=d.transaction('kv','readwrite');v==null?t.objectStore('kv').delete(k):t.objectStore('kv').put(v,k);t.oncomplete=()=>ok();t.onerror=()=>no(t.error)}));
+let offAt=0;
+function applyReg(rem){const dl=rem.deleted||{};db=(rem.citizens||[]).filter(c=>!(dl[c.uid]&&(c.upd||0)<=dl[c.uid]));ann=Array.isArray(rem.ann)?rem.ann:[];LK=rem.lock||{on:false};loaded=true}
+async function useCache(){try{const c=await idbGet('reg');if(!c||!CFG||c.o!==CFG.o||c.r!==CFG.r)return false;const rem=await unseal(JSON.parse(c.txt),CFG.p);applyReg(rem);offAt=c.t;chip('● Offline · saved '+when(c.t),'#d98a00');offUI();renderAll();return true}catch(e){return false}}
+async function pullC(force){const r=await pull(force);if(r==='off'){if(!loaded)await useCache();else if(offAt){chip('● Offline · saved '+when(offAt),'#d98a00')}}return r}
+function offUI(){const b=$('#offbar');if(!b)return;const off=!navigator.onLine||offAt;b.hidden=!off;if(off)b.textContent=(navigator.onLine?'Could not reach GitHub':'You are offline')+' — working from data saved on this device'+(offAt?' ('+when(offAt)+')':'')+'. Registry and lockdown status may be out of date. Anything you record is kept on this device and syncs when you reconnect.'}
+window.addEventListener('offline',()=>{offUI();chip('● Offline','#d98a00')});
+window.addEventListener('online',()=>{offUI();if(CFG){pullC(true);if(PS()){pPull(true);schedulePush()}}});
+let instEv=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;$('#bInst').hidden=false});
+window.addEventListener('appinstalled',()=>{instEv=null;$('#bInst').hidden=true});
+$('#bInst').onclick=async()=>{if(!instEv)return;instEv.prompt();try{await instEv.userChoice}catch(e){}instEv=null;$('#bInst').hidden=true};
+try{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1'))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+offUI();
+
+/* ================= BULK ACTIONS ================= */
+const BACT={passes:[['extend','Extend valid-until date…'],['revoke','Revoke…'],['reinstate','Reinstate'],['exit','Record exit'],['note','Add a note…'],['csv','Export selected to CSV']],watch:[['lift','Lift (deactivate)'],['react','Reactivate'],['until','Set end date…']],inc:[['resolve','Mark resolved…'],['reopen','Reopen'],['upd','Add an update…']]};
+const BNAME={passes:'pass',watch:'watchlist entr',inc:'incident'};
+const bchk=(k,u)=>`<input type="checkbox" class="bsel" data-k="${k}" data-u="${esc(u)}"${selSet[k].has(u)?' checked':''}>`;
+function renderBulk(k){const el=$('#bb_'+k);if(!el)return;const st=selSet[k];[...st].forEach(u=>{if(!vis[k].includes(u))st.delete(u)});
+ const keep=(el.querySelector('select')||{}).value;el.hidden=!st.size;
+ if(st.size){el.innerHTML=`<b>${st.size} selected</b><select id="ba_${k}">${BACT[k].map(x=>`<option value="${x[0]}">${x[1]}</option>`).join('')}</select><button class="btn sm pr" data-act="bapply" data-k="${k}">Apply to selected</button><button class="btn sm" data-act="bclear" data-k="${k}">Clear selection</button>`;if(keep)$('#ba_'+k).value=keep}
+ const h=document.querySelector('.ball[data-k="'+k+'"]');if(h)h.checked=!!vis[k].length&&vis[k].every(u=>st.has(u))}
+document.addEventListener('change',e=>{const c=e.target;if(!c||!c.classList)return;
+ if(c.classList.contains('bsel')){const k=c.dataset.k;c.checked?selSet[k].add(c.dataset.u):selSet[k].delete(c.dataset.u);renderBulk(k)}
+ else if(c.classList.contains('ball')){const k=c.dataset.k;if(c.checked)vis[k].forEach(u=>selSet[k].add(u));else selSet[k].clear();document.querySelectorAll('.bsel[data-k="'+k+'"]').forEach(x=>x.checked=c.checked);renderBulk(k)}});
+function putMany(k,items){const n=Date.now();items.forEach(x=>{x.upd=n});saveAll();renderAll();schedulePush()}
+function bulkApply(k){if(sealedGuard())return;const act=($('#ba_'+k)||{}).value,list=S[k].filter(x=>selSet[k].has(x.uid));if(!list.length||!act){toast('Nothing selected');return}
+ const N=list.length,done=[];let skip=0;const ok=x=>done.push(x);
+ const nm=N+' '+(k==='passes'?'pass'+(N===1?'':'es'):k==='watch'?(N===1?'watchlist entry':'watchlist entries'):'incident'+(N===1?'':'s'));
+ if(k==='passes'){
+  if(act==='csv'){passCsv(list);return}
+  if(act==='extend'){if(frozenPass())return;const v=prompt('Extend '+nm+'.\nEnter a number of days to add, or a new valid-until date (YYYY-MM-DD):','7');if(v===null)return;const t=v.trim(),days=/^\d{1,3}$/.test(t)?+t:null;if(days===null&&!okDate(t)){toast('Enter a number of days or a valid date');return}
+   list.forEach(p=>{if(p.st==='Revoked'){skip++;return}const nu=days!==null?addD(p.until<today()?today():p.until,days):t;if(nu<p.from||nu===p.until){skip++;return}const o=p.until;p.until=nu;addEv(p,'extended','Bulk: from '+fmt(o)+' to '+fmt(nu));ok(p)})}
+  else if(act==='revoke'){const r=prompt('Reason for revoking '+nm+':');if(r===null)return;list.forEach(p=>{if(p.st==='Revoked'){skip++;return}p.st='Revoked';addEv(p,'revoked','Bulk: '+r.trim().slice(0,300));ok(p)})}
+  else if(act==='reinstate'){if(frozenPass())return;list.forEach(p=>{if(p.st!=='Revoked'){skip++;return}p.st='Active';addEv(p,'reinstated','Bulk');ok(p)})}
+  else if(act==='exit'){if(!confirm('Record an exit for '+nm+'? Only visitors recorded as inside Avena will be changed.'))return;list.forEach(p=>{if(!inside(p)){skip++;return}addEv(p,'exit','Bulk exit'+(overstay(p)?' · left after pass expired':''));ok(p)})}
+  else if(act==='note'){const t=prompt('Note to add to '+nm+':');if(!t||!t.trim())return;list.forEach(p=>{addEv(p,'note','Bulk: '+t.trim().slice(0,300));ok(p)})}}
+ else if(k==='watch'){
+  if(act==='lift')list.forEach(w=>{if(w.on===false){skip++;return}w.on=false;ok(w)});
+  else if(act==='react')list.forEach(w=>{if(w.on!==false){skip++;return}w.on=true;ok(w)});
+  else if(act==='until'){const v=prompt('End date for '+nm+' (YYYY-MM-DD). Leave blank for no end date:','');if(v===null)return;const t=v.trim();if(t&&!okDate(t)){toast('Enter a valid date (YYYY-MM-DD)');return}list.forEach(w=>{w.until=t;ok(w)})}}
+ else{
+  if(act==='resolve'){const r=prompt('Resolution for '+nm+':','Resolved in bulk');if(r===null)return;list.forEach(i=>{if(i.status==='Resolved'){skip++;return}i.status='Resolved';i.res=r.trim().slice(0,300)||'Resolved in bulk';i.resBy=officer();i.ups=(i.ups||[]).concat([{t:Date.now(),off:officer(),x:'Resolved (bulk): '+i.res}]);ok(i)})}
+  else if(act==='reopen')list.forEach(i=>{if(i.status!=='Resolved'){skip++;return}i.status='Open';i.ups=(i.ups||[]).concat([{t:Date.now(),off:officer(),x:'Reopened (bulk)'}]);ok(i)});
+  else if(act==='upd'){const t=prompt('Update to add to '+nm+':');if(!t||!t.trim())return;list.forEach(i=>{i.ups=(i.ups||[]).concat([{t:Date.now(),off:officer(),x:t.trim().slice(0,400)}]);ok(i)})}}
+ selSet[k].clear();if(done.length)putMany(k,done);else renderAll();
+ toast(done.length+' updated'+(skip?' · '+skip+' skipped (not applicable)':''))}
+
+/* ================= STATISTICS ================= */
+const dk=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+function rpData(){const R=$('#rp_r').value,now=Date.now();let t0;
+ const evs0=[];S.passes.forEach(p=>(p.ev||[]).forEach(e=>evs0.push({...e,p})));
+ if(R==='all'){const ts=[].concat(evs0.map(e=>e.t),S.apps.map(a=>a.t),S.inc.map(i=>i.t),S.passes.map(p=>p.t||now)).filter(Boolean);t0=ts.length?Math.min(...ts):now;const d=new Date(t0);d.setHours(0,0,0,0);t0=d.getTime()}
+ else{const d=new Date(now-(+R-1)*864e5);d.setHours(0,0,0,0);t0=d.getTime()}
+ const span=Math.ceil((now-t0)/864e5)+1,unit=span<=45?'day':span<=200?'week':'month';
+ const key=t=>{const d=new Date(t);if(unit==='month')return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');if(unit==='week'){d.setDate(d.getDate()-((d.getDay()+6)%7));}return dk(d.getTime())};
+ const keys=[];for(let t=t0;t<=now+864e5;t+=864e5){const k=key(t);if(!keys.includes(k)&&t<=now+36e5*24)keys.push(k)}const kk=key(now);if(!keys.includes(kk))keys.push(kk);
+ const mk=()=>Object.fromEntries(keys.map(k=>[k,0]));
+ const B={entries:mk(),exits:mk(),appOk:mk(),appNo:mk(),entNo:mk(),inc:mk(),passes:mk()},hours=Array(24).fill(0);
+ const inR=t=>t>=t0&&t<=now+864e5,off={},O=n=>off[n||'—']=off[n||'—']||{pass:0,ev:0,app:0,ent:0,inc:0};
+ let entries=0,exits=0,appOk=0,appNo=0,entOk=0,entNo=0,inc=0,issued=0,hits=0;const dReasons={},eReasons={},nat={},typ={};
+ evs0.forEach(e=>{if(!inR(e.t))return;if(e.y==='entry'){entries++;B.entries[key(e.t)]++;hours[new Date(e.t).getHours()]++;O(e.off).ev++}else if(e.y==='exit'){exits++;B.exits[key(e.t)]++;O(e.off).ev++}});
+ S.apps.forEach(a=>{if(!inR(a.t))return;const r=(a.reasons||[]).length?a.reasons:['(no reason recorded)'];
+  if(a.kind==='entry'){if(a.res==='denied'){entNo++;B.entNo[key(a.t)]++;r.forEach(x=>{x=String(x).trim().slice(0,90);eReasons[x]=(eReasons[x]||0)+1})}else entOk++;O(a.by).ent++}
+  else{if(a.res==='approved'){appOk++;B.appOk[key(a.t)]++}else{appNo++;B.appNo[key(a.t)]++;r.forEach(x=>{x=String(x).trim().slice(0,90);dReasons[x]=(dReasons[x]||0)+1})}O(a.by).app++}});
+ S.inc.forEach(i=>{if(!inR(i.t))return;inc++;B.inc[key(i.t)]++;O(i.by).inc++});
+ S.passes.forEach(p=>{if(!p.t||!inR(p.t))return;issued++;B.passes[key(p.t)]++;O(p.by).pass++;const n=(p.nat||'Unknown').trim()||'Unknown';nat[n]=(nat[n]||0)+1;typ[p.type||'—']=(typ[p.type||'—']||0)+1});
+ S.watch.forEach(w=>(w.hits||[]).forEach(h=>{if(inR(h.t))hits++}));
+ return{R,t0,now,unit,keys,B,hours,entries,exits,appOk,appNo,entOk,entNo,inc,issued,hits,dReasons,eReasons,nat,typ,off,
+  insideNow:S.passes.filter(inside).length,overNow:S.passes.filter(overstay).length,validNow:S.passes.filter(p=>pstat(p).v==='VALID').length}}
+const kLabel=(k,u)=>{if(u==='hour')return k+':00';if(u==='month'){const[y,m]=k.split('-');return MON[+m-1]+' '+y.slice(2)}const[y,m,d]=k.split('-');return +d+' '+MON[+m-1]};
+function svgBars(keys,u,series){const W=640,H=210,L=34,Bt=26,T=10,iw=W-L-6,ih=H-Bt-T;const mx=Math.max(1,...series.flatMap(s=>keys.map(k=>s.v[k])));const nice=mx<=4?4:Math.ceil(mx/4)*4,step=Math.max(1,keys.length/8|0);
+ let o=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Bar chart">`;
+ for(let i=0;i<=4;i++){const y=T+ih-ih*i/4,v=Math.round(nice*i/4*10)/10;o+=`<line x1="${L}" x2="${W-6}" y1="${y}" y2="${y}" stroke="#2a3441" stroke-width="1"/><text x="${L-5}" y="${y+4}" text-anchor="end">${v}</text>`}
+ const gw=iw/keys.length,bw=Math.max(1.5,Math.min(22,(gw-3)/series.length));
+ keys.forEach((k,i)=>{series.forEach((s,j)=>{const v=s.v[k],h=ih*v/nice,x=L+i*gw+(gw-bw*series.length)/2+j*bw;if(v>0)o+=`<rect x="${x.toFixed(1)}" y="${(T+ih-h).toFixed(1)}" width="${(bw-1).toFixed(1)}" height="${h.toFixed(1)}" rx="1.5" style="fill:${s.c}"><title>${kLabel(k,u)} · ${s.n}: ${v}</title></rect>`});
+  if(i%step===0)o+=`<text x="${(L+i*gw+gw/2).toFixed(1)}" y="${H-8}" text-anchor="middle">${kLabel(k,u)}</text>`});
+ return o+'</svg>'}
+const legend=s=>'<div class="lgd">'+s.map(x=>`<span><i style="background:${x.c}"></i>${x.n}</span>`).join('')+'</div>';
+function hbars(obj,max){const rows=Object.entries(obj).sort((a,b)=>b[1]-a[1]).slice(0,max||8);if(!rows.length)return '<div class="mu">Nothing recorded in this period.</div>';const m=rows[0][1];return '<div class="hb">'+rows.map(([l,n])=>`<div class="l" title="${esc(l)}">${esc(l)}</div><div class="t"><i style="width:${Math.max(3,n/m*100)}%"></i></div><div class="n">${n}</div>`).join('')+'</div>'}
+const kt=(n,l)=>`<div class="kt"><b>${n}</b><span>${l}</span></div>`;
+function rpHtml(d){const C={g:'#138a4b',b:'#3b7de0',r:'#c8202f',a:'#d98a00'},u=d.unit,K=d.keys;
+ const hrs=Object.fromEntries(d.hours.map((v,i)=>[String(i).padStart(2,'0'),v])),hk=Object.keys(hrs);
+ const ap=d.appOk+d.appNo,rate=ap?Math.round(d.appOk/ap*100)+'%':'—';
+ const offs=Object.entries(d.off).sort((a,b)=>(b[1].pass+b[1].ev+b[1].app+b[1].ent+b[1].inc)-(a[1].pass+a[1].ev+a[1].app+a[1].ent+a[1].inc));
+ const s1=[{n:'Entries',c:C.g,v:d.B.entries},{n:'Exits',c:C.b,v:d.B.exits}],s2=[{n:'Approved',c:C.g,v:d.B.appOk},{n:'Denied',c:C.r,v:d.B.appNo},{n:'Entries refused',c:C.a,v:d.B.entNo}];
+ return `<div class="kp">${kt(d.entries,'Entries')}${kt(d.exits,'Exits')}${kt(d.issued,'Passes issued')}${kt(ap,'Applications')}${kt(rate,'Approval rate')}${kt(d.entNo,'Entries refused')}${kt(d.inc,'Incidents filed')}${kt(d.hits,'Watchlist hits')}${kt(d.insideNow,'Inside Avena now')}${kt(d.overNow,'Overstaying now')}${kt(d.validNow,'Valid passes now')}</div>
+<div class="rg2"><div class="cb"><h3>Entries and exits per ${u}</h3>${legend(s1)}${svgBars(K,u,s1)}</div><div class="cb"><h3>Applications and refusals per ${u}</h3>${legend(s2)}${svgBars(K,u,s2)}</div></div>
+<div class="rg2"><div class="cb"><h3>Entries by hour of day</h3>${svgBars(hk,'hour',[{n:'Entries',c:C.g,v:hrs}])}</div><div class="cb"><h3>Why applications were denied</h3>${hbars(d.dReasons)}</div></div>
+<div class="rg2"><div class="cb"><h3>Why entries were refused</h3>${hbars(d.eReasons)}</div><div class="cb"><h3>Visitor nationalities (passes issued)</h3>${hbars(d.nat)}</div></div>
+<div class="rg2"><div class="cb"><h3>Pass types issued</h3>${hbars(d.typ)}</div><div class="cb"><h3>Officer activity</h3><div class="tw"><table><thead><tr><th>Officer</th><th>Passes</th><th>Entries / exits</th><th>Applications</th><th>Entry checks</th><th>Incidents</th></tr></thead><tbody>${offs.length?offs.map(([n,o])=>`<tr><td>${esc(n)}</td><td>${o.pass}</td><td>${o.ev}</td><td>${o.app}</td><td>${o.ent}</td><td>${o.inc}</td></tr>`).join(''):'<tr><td colspan="6" class="mu">No activity.</td></tr>'}</tbody></table></div></div></div>`}
+function renderReport(){const el=$('#rp_body');if(!el)return;if(sealedNow()){el.innerHTML='<div class="wn">🔒 Statistics hidden — records sealed during the Level '+lvl()+' lockdown.</div>';return}
+ el.innerHTML=rpHtml(rpData())}
+$('#rp_r').onchange=renderReport;
+function rpCsv(){if(sealedGuard())return;const d=rpData();const cols=['Period','Entries','Exits','Applications approved','Applications denied','Entries refused','Passes issued','Incidents filed'];
+ dl('bcd-statistics-'+d.R+'-'+today()+'.csv',[cols.map(q).join(',')].concat(d.keys.map(k=>[kLabel(k,d.unit)+' ('+k+')',d.B.entries[k],d.B.exits[k],d.B.appOk[k],d.B.appNo[k],d.B.entNo[k],d.B.passes[k],d.B.inc[k]].map(q).join(','))))}
+function rpPrint(){if(sealedGuard())return;const d=rpData(),rg=$('#rp_r').selectedOptions[0].textContent;
+ $('#sheet').innerHTML=`<div class="rep"><h1>BORDER CONTROL DEPARTMENT — STATISTICS REPORT</h1><p>Government of Avena · ${esc(rg)} (${fmt(dk(d.t0))} to ${fmt(today())}) · Prepared ${when(Date.now())} by ${esc(officer())}</p>${rpHtml(d)}</div>`;setTimeout(()=>window.print(),200)}
 
 /* ---- navigation + click handling ---- */
-const TABS=['verify','scr','entry','pass','watch','inc','dir','log'];
-function tab(n){TABS.forEach(t=>{$('#v_'+t).hidden=t!==n;$('#n_'+t).classList.toggle('on',t===n)});if(n==='dir')renderDir();if(n==='scr'&&!$('#sc_name'))renderScrForm();if(n==='log')renderLog()}
+const TABS=['verify','scr','entry','pass','watch','inc','dir','stats','log'];
+function tab(n){TABS.forEach(t=>{$('#v_'+t).hidden=t!==n;$('#n_'+t).classList.toggle('on',t===n)});if(n==='dir')renderDir();if(n==='scr'&&!$('#sc_name'))renderScrForm();if(n==='log')renderLog();if(n==='stats')renderReport()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b){if(e.target.id==='ov')closeM();return}
  const a=b.dataset.act,u=b.dataset.u;if(b.tagName==='A')e.preventDefault();
  if(a==='tab')tab(b.dataset.v);
@@ -784,6 +922,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
  else if(a==='prevoke')passAct('revoke',u);else if(a==='preinstate')passAct('reinstate',u);else if(a==='pprint')passAct('print',u);
  else if(a==='pinc'){const p=S.passes.find(x=>x.uid===u);iform({subject:p?p.name:'',ref:p?p.num:''})}
  else if(a==='pcsv')passCsv();
+ else if(a==='bapply')bulkApply(b.dataset.k);else if(a==='bclear'){selSet[b.dataset.k].clear();renderAll()}
+ else if(a==='rpcsv')rpCsv();else if(a==='rpprint')rpPrint();
  else if(a==='sceval')evaluate();
  else if(a==='scnew')renderScrForm();
  else if(a==='ckdir'){$('#dir').value=b.dataset.v;ckSeg();$('#ckin').focus()}
@@ -914,7 +1054,7 @@ function openSetup(){$('#s_err').textContent='';$('#q_msg').textContent='';$('#g
 $('#bSet').onclick=openSetup;
 $('#bRefresh').onclick=async()=>{if(!CFG){openSetup();return}chip('Refreshing…','#d98a00');await pull(true);if(PS())await pPull(true);toast('Refreshed')};
 $('#s_x').onclick=()=>{if(CFG){stopQ();$('#setup').classList.remove('on')}};
-$('#s_out').onclick=()=>{CFG=null;db=[];ann=[];LK={on:false};loaded=false;etag=null;clearInterval(pollT);try{localStorage.removeItem('bcd.cfg')}catch(e){}chip('Not connected');$('#g_box').hidden=true;renderAll();showRes('<div class="vd nf" style="border-radius:12px;opacity:.6">READY TO SCAN</div>');$('#s_err').textContent='Signed out. Registry data cleared from this page (BCD data saved on this device is kept).'};
+$('#s_out').onclick=()=>{idbSet('reg',null).catch(()=>{});offAt=0;offUI();CFG=null;db=[];ann=[];LK={on:false};loaded=false;etag=null;clearInterval(pollT);try{localStorage.removeItem('bcd.cfg')}catch(e){}chip('Not connected');$('#g_box').hidden=true;renderAll();showRes('<div class="vd nf" style="border-radius:12px;opacity:.6">READY TO SCAN</div>');$('#s_err').textContent='Signed out. Registry data cleared from this page (BCD data saved on this device is kept).'};
 $('#s_go').onclick=async()=>{
  const same=CFG&&CFG.o===$('#s_o').value.trim()&&CFG.r===$('#s_r').value.trim();
  const off=$('#s_off').value.trim(),o=$('#s_o').value.trim(),r=$('#s_r').value.trim(),t=$('#s_t').value.trim()||(same?CFG.t:''),p=$('#s_p').value||(same?CFG.p:''),e=$('#s_err');
@@ -928,7 +1068,7 @@ $('#s_go').onclick=async()=>{
  const res=await pull(true);
  if(res===true){try{localStorage.setItem('bcd.cfg',JSON.stringify(CFG))}catch(x){}stopQ();$('#setup').classList.remove('on');start();toast('Connected — registry loaded')}
  else{CFG=old;e.textContent={notfound:'Registry file not found. Check the account/repo, or add a token if the repo is private.',token:'GitHub rejected the registry token. If the avena-id repo is public, clear the token box completely (and press Sign out first so no old token is reused). If the repo is now private, use a fine-grained token with Contents → Read-only on avena-id.',pass:'Wrong registry passphrase.',off:'Could not reach GitHub — '+lastErr,bug:'The registry loaded, but the page hit an error: '+lastErr}[res]||'Could not connect.'}};
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&CFG){pull(false);if(PS())pPull()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&CFG){pullC(false);if(PS())pPull()}});
 renderAll();renderScrForm();
 if(location.hash.startsWith('#bcd=')){pendingCode=extractCode(location.hash.slice(5));history.replaceState(null,'',location.pathname+location.search);$('#setup').classList.add('on');$('#q_paste').value='(setup link opened)';$('#q_msg').className='er ok';$('#q_msg').textContent='Enter the setup PIN you were given, then press “Fill in from setup code”.'}
 else if(CFG)start();else{$('#setup').classList.add('on');pchip('saved on this device only')}
