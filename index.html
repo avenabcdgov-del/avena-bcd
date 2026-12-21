@@ -115,6 +115,15 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px;bord
 #accbar{background:#10283f;border-bottom:1px solid var(--bl);padding:8px 20px;font-size:14px;text-align:center}
 #bcbar{display:grid;gap:1px}.bcm{padding:9px 20px;font-size:15px;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;background:#10283f;border-bottom:1px solid var(--bl)}.bcm.warn{background:#7a4a00;border-color:#b86e00}.bcm.crit{background:#7a0c18;border-color:#ff4a5c}
 .adm{margin-top:18px;border-top:1px solid var(--ln);padding-top:14px}.adm h3{margin:0 0 6px;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--mu)}
+#pracbar{background:#d98a00;color:#111;padding:8px 20px;font-size:14px;text-align:center}#pracbar .btn{margin-left:8px}
+body.prac::before{content:'PRACTICE MODE — NOT REAL DATA';position:fixed;left:0;right:0;bottom:0;background:#d98a00;color:#111;text-align:center;font-weight:700;letter-spacing:4px;font-size:11px;z-index:60;padding:2px;pointer-events:none}
+.pracmk{position:absolute;inset:0;display:grid;place-items:center;font-size:62px;font-weight:800;color:#c8202f66;transform:rotate(-18deg);pointer-events:none;letter-spacing:6px;z-index:5;text-align:center}
+.ltr{background:#fff;color:#111;font-family:Georgia,'Times New Roman',serif;padding:28px 34px;border-radius:6px;max-width:680px;margin:0 auto;line-height:1.5;font-size:15px;position:relative;text-align:left}
+.ltr .lth{display:flex;gap:14px;align-items:center;border-bottom:3px double #111;padding-bottom:10px;margin-bottom:14px}.ltr .lth svg{width:62px;height:40px;flex:none}.ltr h1{font-size:17px;letter-spacing:1px;margin:6px 0 12px;color:#111}
+.ltr table.ltm{border-collapse:collapse;margin-bottom:12px;width:auto!important}.ltr .ltm td{border:0!important}.ltr .ltm td{padding:2px 16px 2px 0;font-size:14px;vertical-align:top}.ltr .ltm td:first-child{color:#555}
+.ltr ul{margin:4px 0 10px 20px;padding:0}.ltr p{margin:0 0 10px}.ltr .sm{font-size:12px;color:#444}.ltr .sg{display:flex;justify-content:space-between;align-items:flex-end;margin-top:30px}.ltr .ln{width:230px;border-bottom:1px solid #111;height:34px;margin-bottom:4px}
+.ltr .stamp{border:2px solid #1747a6;color:#1747a6;border-radius:50%;width:96px;height:96px;display:grid;place-items:center;text-align:center;font:700 11px/1.3 Arial,sans-serif;letter-spacing:2px;transform:rotate(-10deg)}
+@media print{.ltr{box-shadow:none;max-width:none;padding:0}}
 #toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0));transform:translate(-50%,30px);background:#1b2634;border:1px solid var(--ln);padding:10px 18px;border-radius:8px;opacity:0;transition:.3s;pointer-events:none;z-index:99}#toast.on{opacity:1;transform:translate(-50%,0)}
 /* visitor pass card: 856x540 design px (85.6x54 mm at 10px/mm) */
 .pcard{position:relative;width:856px;height:540px;border-radius:32px;overflow:hidden;color:#14202e;font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;background:linear-gradient(135deg,#fbfaf5,#e9efe9 55%,#e1e8f3);text-align:left;box-shadow:0 12px 30px #0006}
@@ -164,8 +173,9 @@ body{background:#fff}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="flag" viewBox="0 0 96 64"><rect width="96" height="21.4" fill="#c8202f"/><rect y="21.3" width="96" height="21.5" fill="#138a4b"/><rect y="42.7" width="96" height="21.3" fill="#1747a6"/><rect x="74.6" width="21.4" height="21.4" fill="#fff"/><polygon fill="#000" points="85.3,2.7 87.2,8.1 92.9,8.2 88.3,11.7 90,17.2 85.3,13.9 80.6,17.2 82.3,11.7 77.7,8.2 83.4,8.1"/></symbol></defs></svg>
 
-<header><div class="hw"><svg><use href="#flag"/></svg><div><h1>BORDER CONTROL DEPARTMENT</h1><p>Government of Avena · BCD · Authorized officers only</p></div><span class="sp"></span><span class="chip" id="chip">Not connected</span><button class="pbtn" id="bPanic" title="Press and hold for 2 seconds">🚨 PANIC</button><button class="btn" id="bInst" hidden>⬇ Install app</button><button class="btn" id="bRefresh">↻ Refresh</button><button class="btn" id="bCk">⌖ Checkpoint Mode</button><button class="btn" id="bLock" style="border-color:#c8202f;color:#ff8a8a">🔒 Lockdown</button><button class="btn" id="bAcct" hidden></button><button class="btn" id="bSet">Settings</button></div></header>
+<header><div class="hw"><svg><use href="#flag"/></svg><div><h1>BORDER CONTROL DEPARTMENT</h1><p>Government of Avena · BCD · Authorized officers only</p></div><span class="sp"></span><span class="chip" id="chip">Not connected</span><button class="pbtn" id="bPanic" title="Press and hold for 2 seconds">🚨 PANIC</button><button class="btn" id="bInst" hidden>⬇ Install app</button><button class="btn" id="bRefresh">↻ Refresh</button><button class="btn" id="bCk">⌖ Checkpoint Mode</button><button class="btn" id="bLock" style="border-color:#c8202f;color:#ff8a8a">🔒 Lockdown</button><button class="btn" id="bAcct" hidden></button><button class="btn" id="bPrac">🎓 Practice</button><button class="btn" id="bSet">Settings</button></div></header>
 <div id="offbar" hidden></div>
+<div id="pracbar" hidden>🎓 <b>PRACTICE MODE</b> — you are working with made-up data. Nothing here is real, shared with other officers or counted in live statistics. <button class="btn sm" data-act="pracreset">Reset practice data</button><button class="btn sm pr" data-act="pracexit">Exit practice</button></div>
 <div id="bcbar" hidden></div>
 <div id="accbar" hidden>Officer accounts are not set up — anyone with the passphrase can use this app. <button class="btn sm pr" data-act="acsetup">Set up accounts</button></div>
 <div id="lvbar"><span id="lvt"></span><button class="btn" id="lvrel" hidden>Release</button></div>
@@ -267,6 +277,7 @@ body{background:#fff}
 <div class="fg"><div class="w"><input type="text" id="bc_t" maxlength="240" placeholder="e.g. Heightened checks on the north road until 18:00"></div><div><select id="bc_s"><option value="info">Notice</option><option value="warn">Warning</option><option value="crit">Urgent</option></select></div><div><select id="bc_d"><option value="1">Lasts 1 hour</option><option value="8" selected>Lasts 8 hours</option><option value="24">Lasts 24 hours</option><option value="168">Lasts 7 days</option></select></div></div>
 <div class="row" style="margin-top:8px"><button class="btn gn" data-act="bcsend">Send to all officers</button></div><div id="bc_l" style="margin-top:10px"></div></div>
 <div class="adm"><h3>Session security</h3><div class="row"><span>Auto sign-out after</span><select id="idle_s" style="max-width:170px"><option value="0">Never</option><option value="5">5 minutes idle</option><option value="10">10 minutes idle</option><option value="15">15 minutes idle</option><option value="30">30 minutes idle</option><option value="60">60 minutes idle</option></select><span class="sp"></span><button class="btn dg" data-act="kickall">Sign out everyone else now</button></div><p class="mu" style="margin:8px 0 0">Idle sign-out is skipped while Checkpoint Mode is open. Use “Sign out” on an account row to remove one person.</p></div>
+<div class="adm"><h3>Denial and refusal letters</h3><div class="fg"><div class="w"><div class="lab">Where to send review requests (printed in the letter)</div><input type="text" id="lt_c" maxlength="200"></div><div><div class="lab">Review window (days)</div><input type="number" id="lt_d" min="1" max="365"></div><div><div class="lab">Signing officer’s title</div><input type="text" id="lt_s" maxlength="80"></div></div><div class="row" style="margin-top:8px"><button class="btn" data-act="ltsave">Save letter settings</button></div></div>
 <div class="adm"><h3>Backup and restore</h3><div class="row"><button class="btn" data-act="bkdl">Download encrypted backup</button><button class="btn" data-act="bkup">Restore from backup…</button><input type="file" id="bk_f" accept=".bcdbackup,.json" hidden></div><p class="mu" style="margin:8px 0 0">The backup holds all BCD data (passes, applications, watchlist, incidents, accounts, audit log) encrypted with a passphrase you choose. Restoring merges it in — newer records win and nothing is deleted.</p></div></section>
 </main>
 
@@ -356,13 +367,14 @@ async function seal(o,pw){const salt=crypto.getRandomValues(new Uint8Array(16)),
 const KEYS=['passes','apps','watch','inc','qs','lk','acc','aud','cfg','bc'];
 const selSet={passes:new Set(),watch:new Set(),inc:new Set()},vis={passes:[],watch:[],inc:[]};
 const S={passes:[],apps:[],watch:[],inc:[],qs:[],lk:[],acc:[],aud:[],cfg:[],bc:[]};
+const PKEYS=['passes','apps','watch','inc','lk','aud'];let PRACTICE=false,REAL=null,REALDB=[],REALLOG=[],REALAUD=null,REALLOADED=false;
 let SES=null,SEST=0,pDone=false;try{SES=sessionStorage.getItem('bcd.ses');SEST=+sessionStorage.getItem('bcd.sest')||0}catch(e){}
 KEYS.forEach(k=>{try{S[k]=JSON.parse(localStorage.getItem('bcd.'+k)||'[]')}catch(e){}});
-const saveAll=()=>{try{KEYS.forEach(k=>localStorage.setItem('bcd.'+k,JSON.stringify(S[k])))}catch(e){toast('Browser storage is full')}};
+const saveAll=()=>{try{KEYS.forEach(k=>localStorage.setItem((PRACTICE&&PKEYS.includes(k)?'bcd.pr.':'bcd.')+k,JSON.stringify(S[k])))}catch(e){toast('Browser storage is full')}};
 let CFG=null,db=[],LK={on:false},ann=[],etag=null,loaded=false,pollT=0,busy=false,lkT=0,lastErr='';
 try{CFG=JSON.parse(localStorage.getItem('bcd.cfg')||'null')}catch(e){}
 let LOG=[];try{LOG=JSON.parse(localStorage.getItem('bcd.log')||'[]')}catch(e){}
-const saveLog=()=>{try{localStorage.setItem('bcd.log',JSON.stringify(LOG.slice(-500)))}catch(e){}};
+const saveLog=()=>{if(PRACTICE)return;try{localStorage.setItem('bcd.log',JSON.stringify(LOG.slice(-500)))}catch(e){}};
 const idLvl=()=>LK&&LK.on?(LK.lvl||3):0;
 const bcdDoc=()=>{const d=S.lk.find(x=>x.uid==='lock');return d&&d.on?d:{on:false}};
 const bcdLvl=()=>{const d=bcdDoc();return d.on?(d.lvl||3):0};
@@ -409,11 +421,12 @@ function mergeAll(rem){KEYS.forEach(k=>{const m=new Map(S[k].map(p=>[p.uid,p]));
 async function pPull(force){if(!PS()||pBusy)return;if(!force&&Date.now()<holdUntil)return;pBusy=true;
  try{const g=await pGet(force);pDone=true;if(g.same){pchip(PS().t?'shared · synced':'shared · read-only');accGate();return}let rem={};
   if(!g.none){try{rem=await unseal(JSON.parse(g.txt),PS().p)}catch(e){pchip('wrong BCD passphrase');return}}
+  if(PRACTICE){withReal(()=>{mergeAll(rem);saveAll()});renderAll();pchip('practice mode · live data keeps syncing in the background');return}
   const before=sigAll(rem);mergeAll(rem);saveAll();renderAll();
   if(sigAll(S)!==before){if(PS().t)schedulePush();else pchip('shared, read-only (no write token)')}else pchip(PS().t?'shared · synced':'shared · read-only')}
  catch(e){pchip(e&&e.status==='rate'?'GitHub limit reached — pausing a few minutes':e&&(e.status===401||e.status===403)?'token or repository problem':'offline — will retry')}finally{pBusy=false}}
-function schedulePush(){if(!PS())return;if(!PS().t){pchip('saved on this device only (no write token)');return}clearTimeout(pt);pchip('saving…');pt=setTimeout(()=>pPush(0),1200)}
-async function pPush(n){if(pBusy){pt=setTimeout(()=>pPush(n),700);return}pBusy=true;let retry=false;
+function schedulePush(){if(PRACTICE||!PS())return;if(!PS().t){pchip('saved on this device only (no write token)');return}clearTimeout(pt);pchip('saving…');pt=setTimeout(()=>pPush(0),1200)}
+async function pPush(n){if(PRACTICE)return;if(pBusy){pt=setTimeout(()=>pPush(n),700);return}pBusy=true;let retry=false;
  try{const g=await pGet(true);let rem={};if(!g.none)rem=await unseal(JSON.parse(g.txt),PS().p);
   mergeAll(rem);saveAll();renderAll();
   const body={message:'Update BCD data',content:btoa(JSON.stringify(await seal(S,PS().p)))};if(g.sha)body.sha=g.sha;
@@ -422,7 +435,7 @@ async function pPush(n){if(pBusy){pt=setTimeout(()=>pPush(n),700);return}pBusy=t
  catch(e){if(e&&e.name==='OperationError')pchip('wrong BCD passphrase');else if(e&&e.status==='rate'){pchip('GitHub limit reached — will retry in 10 minutes');setTimeout(schedulePush,10*60e3)}else if(e&&(e.status===401||e.status===403))pchip('token or repository problem');else{pchip('offline — will retry');setTimeout(schedulePush,15000)}}finally{pBusy=false}
  if(retry&&n<3)pPush(n+1)}
 function start(){clearInterval(pollT);if(!CFG)return;chip('Connecting…','#d98a00');pullC(true);if(PS())pPull(true);else pchip('saved on this device only');let tk=0;pollT=setInterval(()=>{tk++;if(!document.hidden&&tk%3===0)pullC(false);if(PS())pPull()},15000)}
-function putItem(k,item){item.upd=Date.now();const i=S[k].findIndex(x=>x.uid===item.uid),old=i>=0?S[k][i]:null;i>=0?S[k][i]=item:S[k].push(item);auditPut(k,old,item);saveAll();renderAll();schedulePush()}
+function putItem(k,item){if(PRACTICE&&(k==='acc'||k==='cfg'||k==='bc'||k==='qs')){toast('Not available in practice mode');return}item.upd=Date.now();const i=S[k].findIndex(x=>x.uid===item.uid),old=i>=0?S[k][i]:null;i>=0?S[k][i]=item:S[k].push(item);auditPut(k,old,item);saveAll();renderAll();schedulePush()}
 
 /* ---- visitor passes ---- */
 const PTYPES=['Tourist','Business','Family visit','Transit','Student','Work','Medical','Diplomatic','Press / media','Other'];
@@ -455,7 +468,7 @@ $('#pq').oninput=renderPasses;$('#psf').onchange=renderPasses;
 function passText(p){return `AVENA VISITOR PASS\nPASS: ${p.num}\nNAME: ${p.name}\nVALID: ${p.from} to ${p.until}\nSEAL: ${pseal(p)}`}
 function passCard(p){const s=pstat(p),f=(l,v,x='')=>v?`<div class="f ${x}"><i>${l}</i><b>${esc(v)}</b></div>`:'';
  const h=p.host?citById(p.host):null;
- return `<div class="pcard"><div class="pat"></div><div class="ph"><svg><use href="#flag"/></svg><div><b>AVENA</b><small>BORDER CONTROL DEPARTMENT</small></div><div class="pt">VISITOR PASS</div></div>
+ return `<div class="pcard">${PRACTICE?'<div class="pracmk">PRACTICE — NOT VALID</div>':''}<div class="pat"></div><div class="ph"><svg><use href="#flag"/></svg><div><b>AVENA</b><small>BORDER CONTROL DEPARTMENT</small></div><div class="pt">VISITOR PASS</div></div>
 <div class="pho">${typeof p.photo==='string'&&p.photo.startsWith('data:image/')?`<img src="${esc(p.photo)}" alt="">`:''}</div><div class="pn">${esc(p.num)}</div>
 <div class="inf"><div class="nm" style="${(p.name||'').length>22?'font-size:27px':''}">${esc(p.name)}</div><div class="gr">${f('Pass type',p.type)}${f('Purpose',p.purpose)}${f('Nationality',p.nat)}${f('Date of birth',fmt(p.dob))}${f('Valid from',fmt(p.from))}${f('Valid until',fmt(p.until))}${f('Entries',p.entries)}${f('Entry point',p.port)}${f('Host citizen',p.host?(p.host+(h?' · '+h.name:'')):'','s2')}${f('Staying at',p.stay,'s2')}</div></div>
 <div class="qr">${qrSvg(passText(p))}</div><div class="qc">SCAN TO VERIFY</div>
@@ -465,7 +478,7 @@ function cardPreview(p){const sc=Math.min(.55,(innerWidth-90)/856);return `<div 
 
 /* ---- modal ---- */
 function openM(h){$('#mb').innerHTML=h;$('#ov').classList.add('on')}
-function closeM(){$('#ov').classList.remove('on');$('#mb').innerHTML=''}
+function closeM(){phStop();$('#ov').classList.remove('on');$('#mb').innerHTML=''}
 const R=(l,v,w)=>`<div class="rr ${w?'w':''}"><i>${l}</i><b>${esc(v)||'—'}</b></div>`;
 function wMatch(w,x){const n=v=>String(v||'').trim().toLowerCase().replace(/\s+/g,' ');
  if(w.idc&&x.idc&&n(w.idc)===n(x.idc))return 'ID code';
@@ -503,12 +516,12 @@ function pform(u,appUid){
   if(!app||app.res!=='approved'||app.kind==='entry'){toast('A visitor pass can only be issued after an approved screening');tab('scr');return}
   if(app.passUid){toast('A pass was already issued for this application');return}
   if(Date.now()-app.t>864e5){toast('This screening is more than 24 hours old — please screen the visitor again');return}
-  p={name:app.name,dob:app.dob,nat:app.nat,doc:app.doc,docc:app.docc,notes:(app.notes||[]).concat(app.minor?['Screening: '+app.minor+' minor concern']:[]).join(' · ')}}
+  p={name:app.name,dob:app.dob,nat:app.nat,doc:app.doc,docc:app.docc,photo:app.photo||'',notes:(app.notes||[]).concat(app.minor?['Screening: '+app.minor+' minor concern']:[]).join(' · ')}}
  editU=u||'';fromApp=app?app.uid:'';pfPhoto=p?p.photo||'':'';
  const v=k=>esc(p?p[k]??'':(k==='group'?'1':''));
  const from=p&&p.from?p.from:today(),until=p&&p.until?p.until:addD(today(),29);
  openM(`<h2 style="margin:0 0 12px;letter-spacing:3px">${u?'EDIT VISITOR PASS':'NEW VISITOR PASS'}</h2>${app?'<div class="an"><b>Screening approved</b> for '+esc(app.name)+(app.minor?' · '+app.minor+' minor concern noted':'')+'</div>':''}
-<div class="row" style="margin-bottom:12px"><div class="thumb" id="pf_th" style="${pfPhoto?`background-image:url(${esc(pfPhoto)})`:''}">${pfPhoto?'':'No photo'}</div><label class="btn sm" style="cursor:pointer">Upload photo<input type="file" id="pf_ph" accept="image/*" hidden></label><label class="btn sm" style="cursor:pointer">Take photo<input type="file" id="pf_ph2" accept="image/*" capture="user" hidden></label></div>
+${phWidget('pf',pfPhoto)}
 <div class="fg"><div><div class="lab">Pass type</div><select id="pf_type">${PTYPES.map(x=>`<option ${p&&p.type===x?'selected':''}>${x}</option>`).join('')}</select></div><div><div class="lab">Entries allowed</div><select id="pf_entries"><option ${p&&p.entries==='Single'?'selected':''}>Single</option><option ${!p||p.entries!=='Single'?'selected':''}>Multiple</option></select></div>
 <div><div class="lab">Valid from</div><input type="date" id="pf_from" value="${esc(from)}"></div><div><div class="lab">Valid until</div><input type="date" id="pf_until" value="${esc(until)}"></div>
 <div><div class="lab">Quick duration</div><select id="pf_dur"><option value="">Choose…</option><option value="1">1 day</option><option value="7">7 days</option><option value="14">14 days</option><option value="30">30 days</option><option value="90">90 days</option><option value="180">180 days</option></select></div><div><div class="lab">Transport</div><select id="pf_trans">${TRANS.map(x=>`<option ${p&&p.trans===x?'selected':''}>${x}</option>`).join('')}</select></div>
@@ -516,8 +529,19 @@ ${FLD.map(([k,l,t,w])=>`<div class="${w||''}"><div class="lab">${l}</div><input 
 <div class="er" id="pf_err" style="margin-top:8px"></div><div class="row"><button class="btn gn" data-act="psave">${u?'Save changes':'Issue pass'}</button><button class="btn" data-act="mclose">Cancel</button></div>`);
  hostHint()}
 function hostHint(){const e=$('#pf_hn');if(!e)return;const id=$('#pf_host').value.trim();if(!id){e.textContent='';return}const c=citById(id);e.textContent=!loaded?'Registry not loaded yet.':c?'✔ '+c.name+' · '+status(c):'⚠ No citizen with this ID'}
-function photoIn(f){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const W=240,H=310,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d'),s=Math.max(W/im.width,H/im.height),w=im.width*s,h=im.height*s;x.fillStyle='#dfe5ea';x.fillRect(0,0,W,H);x.drawImage(im,(W-w)/2,(H-h)*.2,w,h);pfPhoto=cv.toDataURL('image/jpeg',.7);const t=$('#pf_th');if(t){t.style.backgroundImage=`url(${pfPhoto})`;t.textContent=''}};im.onerror=()=>toast('Could not read that image');im.src=r.result};r.readAsDataURL(f)}
-document.addEventListener('change',e=>{if(e.target.id==='pf_ph'||e.target.id==='pf_ph2'){const f=e.target.files[0];e.target.value='';if(f)photoIn(f)}
+function photoIn(f,t){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>phUse(im,t||'pf');im.onerror=()=>toast('Could not read that image');im.src=r.result};r.readAsDataURL(f)}
+let scPhoto='',phStream=null;
+const phWidget=(t,cur)=>`<div class="row" style="margin-bottom:6px;align-items:flex-start"><div class="thumb" id="${t}_th" style="${cur?`background-image:url(${esc(cur)})`:''}">${cur?'':'No photo'}</div><div class="row" style="flex:1"><button class="btn sm" type="button" data-act="phcam" data-t="${t}">📷 Take photo</button><label class="btn sm" style="cursor:pointer">Upload photo<input type="file" id="${t}_ph" accept="image/*" hidden></label><input type="file" id="${t}_ph2" accept="image/*" capture="user" hidden><button class="btn sm" type="button" data-act="phrm" data-t="${t}">Remove</button></div></div><div id="${t}_cam" hidden></div>`;
+function phUse(src,t){const W=240,H=310,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d'),sw=src.videoWidth||src.width,sh=src.videoHeight||src.height,k=Math.max(W/sw,H/sh),w=sw*k,h=sh*k;x.fillStyle='#dfe5ea';x.fillRect(0,0,W,H);x.drawImage(src,(W-w)/2,(H-h)*.2,w,h);setPhoto(t,cv.toDataURL('image/jpeg',.7))}
+function setPhoto(t,url){if(t==='sc')scPhoto=url;else pfPhoto=url;const th=$('#'+t+'_th');if(th){th.style.backgroundImage=url?`url(${url})`:'none';th.textContent=url?'':'No photo'}}
+async function phCam(t){phStop();const box=$('#'+t+'_cam');if(!box)return;
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){$('#'+t+'_ph2').click();return}
+ try{phStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:720},height:{ideal:960}},audio:false})}catch(e){toast('Camera not available — choose a photo instead');$('#'+t+'_ph2').click();return}
+ box.hidden=false;box.innerHTML=`<div style="position:relative;max-width:300px;margin:8px 0"><video id="${t}_v" autoplay playsinline muted style="width:100%;border-radius:8px;background:#000;transform:scaleX(-1)"></video><div style="position:absolute;inset:8% 20%;border:2px dashed #ffffffaa;border-radius:50%;pointer-events:none"></div></div><div class="row"><button class="btn gn sm" type="button" data-act="phsnap" data-t="${t}">Capture</button><button class="btn sm" type="button" data-act="phstop">Cancel</button></div>`;
+ const v=$('#'+t+'_v');v.srcObject=phStream;try{await v.play()}catch(e){}}
+function phStop(){if(phStream){phStream.getTracks().forEach(x=>x.stop());phStream=null}document.querySelectorAll('[id$="_cam"]').forEach(b=>{b.hidden=true;b.innerHTML=''})}
+function phSnap(t){const v=$('#'+t+'_v');if(!v||!v.videoWidth){toast('Camera is still starting — try again');return}phUse(v,t);phStop()}
+document.addEventListener('change',e=>{if(/^(pf|sc)_ph2?$/.test(e.target.id)){const f=e.target.files[0],t=e.target.id.slice(0,2);e.target.value='';if(f)photoIn(f,t)}
  if(e.target.id==='pf_dur'&&e.target.value){const f=$('#pf_from').value;if(okDate(f))$('#pf_until').value=addD(f,+e.target.value-1)}});
 document.addEventListener('input',e=>{if(e.target.id==='pf_host')hostHint();if(e.target.id==='wf_q')wfSearch()});
 function savePass(){if(frozenPass())return;const g=k=>($('#pf_'+k).value||'').trim(),er=$('#pf_err'),p0=editU?S.passes.find(x=>x.uid===editU):null;
@@ -570,7 +594,7 @@ function collect(stage){const p=qPre(stage),ans=[],reasons=[],notes=[];let crit=
 const SEVN={critical:'Critical',minor:'Minor',info:'Officer review'};
 function renderScrForm(){
  if(lvl()>=1){$('#scrform').innerHTML=frozenNote();$('#scrres').innerHTML='';return}
- $('#scrform').innerHTML=`<div class="fg"><div class="w"><div class="lab">Applicant full name</div><input type="text" id="sc_name"></div><div><div class="lab">Date of birth</div><input type="date" id="sc_dob"></div><div><div class="lab">Nationality</div><input type="text" id="sc_nat"></div><div><div class="lab">Home ID / travel document no. (optional)</div><input type="text" id="sc_doc"></div><div><div class="lab">Issued by (country, optional)</div><input type="text" id="sc_docc"></div></div>
+ scPhoto='';$('#scrform').innerHTML=`<div class="fg"><div class="w"><div class="lab">Applicant photo (optional — carries over to the pass)</div>${phWidget('sc','')}</div><div class="w"><div class="lab">Applicant full name</div><input type="text" id="sc_name"></div><div><div class="lab">Date of birth</div><input type="date" id="sc_dob"></div><div><div class="lab">Nationality</div><input type="text" id="sc_nat"></div><div><div class="lab">Home ID / travel document no. (optional)</div><input type="text" id="sc_doc"></div><div><div class="lab">Issued by (country, optional)</div><input type="text" id="sc_docc"></div></div>
 <h2 style="margin:18px 0 10px">Questions</h2>
 ${qBlock('apply')}
 <div class="er" id="sc_err"></div><div class="row"><button class="btn pr" data-act="sceval">Evaluate application</button><button class="btn" data-act="scnew">Clear form</button></div>`;
@@ -594,12 +618,12 @@ function evaluate(){
  if(minor>=MINOR_LIMIT)reasons.push(minor+' minor concerns (limit is '+(MINOR_LIMIT-1)+')');
  const denied=blocked||crit>0||minor>=MINOR_LIMIT;
  if(!denied&&minor===1)notes.push('1 minor concern noted');
- const app={uid:rid(),t:Date.now(),by:officer(),...a,res:denied?'denied':'approved',reasons,notes,ans,crit,minor,cd,passUid:''};
+ const app={uid:rid(),t:Date.now(),by:officer(),...a,photo:scPhoto||undefined,res:denied?'denied':'approved',reasons,notes,ans,crit,minor,cd,passUid:''};
  putItem('apps',app);showDecision(app)}
 function showDecision(app){
  $('#scrres').innerHTML=`<div class="dec ${app.res==='approved'?'ok':'x'}"><h3>${app.res==='approved'?'✔ SCREENING PASSED':'✖ APPLICATION DENIED'}</h3><div><b>${esc(app.name)}</b> · ${esc(app.doc)}</div>
 ${app.reasons.length?'<ul>'+app.reasons.map(r=>`<li>${esc(r)}</li>`).join('')+'</ul>':''}${app.notes.length?'<div class="wn">'+app.notes.map(esc).join('<br>')+'</div>':''}
-<div class="row" style="margin-top:12px">${app.res==='approved'?`<button class="btn gn" data-act="scrpass" data-u="${esc(app.uid)}">Continue to visitor pass →</button>`:`<button class="btn dg" data-act="scrwatch" data-u="${esc(app.uid)}">Add to watchlist</button>`}<button class="btn" data-act="scnew">New screening</button></div>
+<div class="row" style="margin-top:12px">${app.res==='approved'?`<button class="btn gn" data-act="scrpass" data-u="${esc(app.uid)}">Continue to visitor pass →</button>`:`<button class="btn dg" data-act="scrwatch" data-u="${esc(app.uid)}">Add to watchlist</button>`}${app.res==='denied'?`<button class="btn" data-act="letter" data-u="${esc(app.uid)}">Denial letter</button>`:''}<button class="btn" data-act="scnew">New screening</button></div>
 ${app.res==='denied'?'<p class="mu" style="margin:10px 0 0">The visitor is blocked from getting a pass. They cannot re-apply for '+COOLDOWN_DAYS+' days.</p>':'<p class="mu" style="margin:10px 0 0">This approval is valid for 24 hours.</p>'}</div>`;
  $('#scrres').scrollIntoView({behavior:'smooth',block:'nearest'})}
 function renderApps(){if(sealedNow()){$('#appb').innerHTML=sealedRow(7);return}const q=$('#aq').value.toLowerCase(),sf=$('#asf').value;
@@ -608,11 +632,11 @@ function renderApps(){if(sealedNow()){$('#appb').innerHTML=sealedRow(7);return}c
 $('#aq').oninput=renderApps;$('#asf').onchange=renderApps;
 function viewApp(u){if(sealedGuard())return;const a=S.apps.find(x=>x.uid===u);if(!a)return;
  openM(`<h2 style="margin:0 0 10px;letter-spacing:2px">${a.kind==='entry'?'ENTRY CHECK':'APPLICATION'} · ${esc(a.name)}</h2><span class="tag ${a.res==='approved'?'':'x'}">${a.res.toUpperCase()}</span> <span class="mu">${when(a.t)} · ${esc(a.by)}</span>
-<div class="rg" style="margin:12px 0">${R('Date of birth',fmt(a.dob))}${R('Nationality',a.nat)}${R('Travel document no.',a.doc)}${R('Issued by',a.docc)}</div>
+${a.photo?`<img src="${esc(a.photo)}" alt="" style="width:90px;border-radius:6px;margin-top:10px;float:right">`:''}<div class="rg" style="margin:12px 0">${R('Date of birth',fmt(a.dob))}${R('Nationality',a.nat)}${R('Travel document no.',a.doc)}${R('Issued by',a.docc)}</div>
 ${(a.reasons||[]).length?`<div class="an x"><b>Reasons</b><div class="b">${esc(a.reasons.join('\n'))}</div></div>`:''}${(a.notes||[]).length?`<div class="an w"><b>Notes</b><div class="b">${esc(a.notes.join('\n'))}</div></div>`:''}
 <div class="lab" style="margin-top:12px">Answers</div>${(a.ans||[]).map(x=>`<div class="qrow ${x.bad?'bad':''}"><b>${esc(x.q)}</b><div>${esc(x.a)}${x.bad?' <span class="tag x">'+(x.sev==='critical'?'CRITICAL':x.sev==='minor'?'MINOR':'REVIEW')+'</span>':''}</div>${x.note?`<div class="mu">${esc(x.note)}</div>`:''}</div>`).join('')||'<div class="mu">No answers recorded.</div>'}
-<div class="row" style="margin-top:14px">${a.res==='approved'&&!a.passUid?`<button class="btn gn" data-act="scrpass" data-u="${esc(a.uid)}">Continue to visitor pass →</button>`:''}${a.passUid?`<button class="btn" data-act="pview" data-u="${esc(a.passUid)}">View pass</button>`:''}${a.res==='denied'?`<button class="btn dg" data-act="scrwatch" data-u="${esc(a.uid)}">Add to watchlist</button>`:''}<button class="btn" data-act="mclose">Close</button></div>`)}
-function manageQs(){if(!can('qs'))return deny('edit screening questions');if(frozenPass())return;const qs=allQs();
+<div class="row" style="margin-top:14px">${a.res==='approved'&&!a.passUid?`<button class="btn gn" data-act="scrpass" data-u="${esc(a.uid)}">Continue to visitor pass →</button>`:''}${a.passUid?`<button class="btn" data-act="pview" data-u="${esc(a.passUid)}">View pass</button>`:''}${a.res==='denied'?`<button class="btn" data-act="letter" data-u="${esc(a.uid)}">Print notice</button>`:''}${a.res==='denied'?`<button class="btn dg" data-act="scrwatch" data-u="${esc(a.uid)}">Add to watchlist</button>`:''}<button class="btn" data-act="mclose">Close</button></div>`)}
+function manageQs(){if(PRACTICE){toast('Not available in practice mode');return}if(!can('qs'))return deny('edit screening questions');if(frozenPass())return;const qs=allQs();
  openM(`<h2 style="margin:0 0 6px;letter-spacing:2px">SCREENING QUESTIONS</h2><p class="mu">“Bad answer” is the answer that counts against the visitor. Critical = deny on one. Minor = deny at ${MINOR_LIMIT}. Officer review = just shows a note. Untick “Use” to stop asking a question.</p>
 <div id="qm">${qs.map(q=>qRow(q)).join('')}</div><div class="row" style="margin:10px 0"><button class="btn" data-act="qadd">+ Add question</button></div><div class="row"><button class="btn gn" data-act="qsave">Save questions</button><button class="btn" data-act="mclose">Cancel</button></div>`)}
 const qRow=q=>`<div class="qrow" data-qu="${esc(q.uid)}"><input type="text" class="qt" value="${esc(q.text)}" placeholder="Question text"><div class="row" style="margin-top:6px"><label class="mu">Bad answer <select class="qb" style="width:auto"><option ${q.bad==='Yes'?'selected':''}>Yes</option><option ${q.bad==='No'?'selected':''}>No</option></select></label><label class="mu">Severity <select class="qs" style="width:auto"><option value="critical" ${q.sev==='critical'?'selected':''}>Critical</option><option value="minor" ${q.sev==='minor'?'selected':''}>Minor</option><option value="info" ${q.sev==='info'?'selected':''}>Officer review</option></select></label><label class="mu">Asked at <select class="qg" style="width:auto"><option value="apply" ${(q.stage||'apply')==='apply'?'selected':''}>Pass application</option><option value="entry" ${q.stage==='entry'?'selected':''}>Entry check</option></select></label><label><input type="checkbox" class="qo" ${q.on!==false?'checked':''}> Use</label></div></div>`;
@@ -710,10 +734,10 @@ function entryPass(p,ctx){ePass=p.uid;$('#eres').innerHTML='';
  $('#eform').innerHTML=summary+(wa.length?`<div class="an w"><b>Watchlist alert:</b> ${esc(wa[0].reason)}</div>`:'')+'<div class="an"><b>Pass checks passed automatically.</b> Compare the photo with the person, then ask the questions.</div>'+qBlock('entry')+'<div class="er" id="e_err"></div><div class="row"><button class="btn gn" data-act="eeval">Decide entry</button><button class="btn" data-act="enew">Cancel</button></div>'}
 function refuseEntry(p,reasons,ans,summary,crit,minor){
  const q=JSON.parse(JSON.stringify(p));addEv(q,'refused',reasons.join(' | ').slice(0,400));putPass(q);
- putItem('apps',{uid:rid(),kind:'entry',t:Date.now(),by:officer(),name:p.name,dob:p.dob,nat:p.nat,doc:p.num,docc:'',res:'denied',reasons,notes:[],ans,crit,minor,cd:true,passUid:p.uid});
+ const au=rid();putItem('apps',{uid:au,kind:'entry',t:Date.now(),by:officer(),name:p.name,dob:p.dob,nat:p.nat,doc:p.num,docc:'',res:'denied',reasons,notes:[],ans,crit,minor,cd:true,passUid:p.uid});
  lastRefusal='Entry refused for '+p.name+' ('+p.num+'): '+reasons.join('; ');feedback('bad');
  $('#eform').innerHTML='';
- $('#eres').innerHTML=summary+`<div class="dec x"><h3>✖ ENTRY REFUSED</h3><ul>${reasons.map(r=>`<li>${esc(r)}</li>`).join('')}</ul><div class="row" style="margin-top:12px"><button class="btn dg" data-act="einc" data-u="${esc(p.uid)}">File incident report</button><button class="btn" data-act="enew">Next visitor</button></div></div>`}
+ $('#eres').innerHTML=summary+`<div class="dec x"><h3>✖ ENTRY REFUSED</h3><ul>${reasons.map(r=>`<li>${esc(r)}</li>`).join('')}</ul><div class="row" style="margin-top:12px"><button class="btn" data-act="letter" data-u="${esc(au)}">Refusal notice</button><button class="btn dg" data-act="einc" data-u="${esc(p.uid)}">File incident report</button><button class="btn" data-act="enew">Next visitor</button></div></div>`}
 function evalEntry(){if(noEntries())return;const p=S.passes.find(x=>x.uid===ePass);if(!p)return;const er=$('#e_err');er.textContent='';
  const cl=collect('entry');if(cl.missing){er.textContent='Answer every question ('+cl.missing+' left).';return}
  const reasons=cl.reasons.slice();if(cl.minor>=MINOR_LIMIT)reasons.push(cl.minor+' minor concerns (limit is '+(MINOR_LIMIT-1)+')');
@@ -743,7 +767,7 @@ function viewCit(u){if(lvl()>=2){toast('Records sealed');return}const c=db.find(
 <div class="row" style="margin-top:16px"><button class="btn" data-act="copy" data-v="${esc(c.id)}">Copy ID code</button><button class="btn dg" data-act="wfromcit" data-u="${esc(c.uid)}">Add to watchlist</button><button class="btn" data-act="mclose">Close</button></div>`)}
 
 /* ---- rendering ---- */
-function renderAll(){renderLock();renderAnn();renderStats();renderAlerts();renderLog();renderDir();renderPasses();renderApps();renderEntries();renderWatch();renderInc();if(!$('#v_stats').hidden)renderReport();if(!$('#v_audit').hidden)renderAudit();if(!$('#v_acc').hidden)renderAcc();accGate();renderBc();panicCheck()}
+function renderAll(){renderLock();renderAnn();renderStats();renderAlerts();renderLog();renderDir();renderPasses();renderApps();renderEntries();renderWatch();renderInc();if(!$('#v_stats').hidden)renderReport();if(!$('#v_audit').hidden)renderAudit();if(!$('#v_acc').hidden)renderAcc();accGate();renderBc();pracCheck();panicCheck()}
 const LV={1:{bar:'Level 1 · Issuing freeze'},2:{bar:'Level 2 · Records sealed'},3:{bar:'Level 3 · Full lockdown'}};
 const SRCN={bcd:'Border Control Department',id:'National Identification Office'};
 let prevLv=0,lkKey='';
@@ -846,7 +870,7 @@ const IDB=()=>new Promise((ok,no)=>{try{const r=indexedDB.open('bcd-offline',1);
 const idbGet=k=>IDB().then(d=>new Promise((ok,no)=>{const q=d.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)}));
 const idbSet=(k,v)=>IDB().then(d=>new Promise((ok,no)=>{const t=d.transaction('kv','readwrite');v==null?t.objectStore('kv').delete(k):t.objectStore('kv').put(v,k);t.oncomplete=()=>ok();t.onerror=()=>no(t.error)}));
 let offAt=0;
-function applyReg(rem){const dl=rem.deleted||{};db=(rem.citizens||[]).filter(c=>!(dl[c.uid]&&(c.upd||0)<=dl[c.uid]));ann=Array.isArray(rem.ann)?rem.ann:[];LK=rem.lock||{on:false};loaded=true}
+function applyReg(rem){const dl=rem.deleted||{},cz=(rem.citizens||[]).filter(c=>!(dl[c.uid]&&(c.upd||0)<=dl[c.uid]));if(PRACTICE){REALDB=cz;REALLOADED=true}else{db=cz;loaded=true}ann=Array.isArray(rem.ann)?rem.ann:[];LK=rem.lock||{on:false}}
 async function useCache(){try{const c=await idbGet('reg');if(!c||!CFG||c.o!==CFG.o||c.r!==CFG.r)return false;const rem=await unseal(JSON.parse(c.txt),CFG.p);applyReg(rem);offAt=c.t;chip('● Offline · saved '+when(c.t),'#d98a00');offUI();renderAll();return true}catch(e){return false}}
 async function pullC(force){const r=await pull(force);if(r==='off'){if(!loaded)await useCache();else if(offAt){chip('● Offline · saved '+when(offAt),'#d98a00')}}return r}
 function offUI(){const b=$('#offbar');if(!b)return;const off=!navigator.onLine||offAt;b.hidden=!off;if(off)b.textContent=(navigator.onLine?'Could not reach GitHub':'You are offline')+' — working from data saved on this device'+(offAt?' ('+when(offAt)+')':'')+'. Registry and lockdown status may be out of date. Anything you record is kept on this device and syncs when you reconnect.'}
@@ -965,7 +989,7 @@ function panicSend(){const place=($('#pkc_pl').value||'').trim().slice(0,120),ms
  const o=officer()||'An officer';
  putItem('inc',{uid:rid(),t:Date.now(),type:'PANIC ALERT',sev:'High',subject:o,ref:'',place,desc:'Emergency alert raised by '+o+(place?' at '+place:'')+'.'+(msg?' '+msg:''),status:'Open',by:officer(),panic:true,msg,dev:devId(),ups:[]});
  $('#pkc').classList.remove('on');toast(navigator.onLine?'Emergency alert sent to all officers':'Offline — alert saved here and will send when you reconnect')}
-const panicList=()=>{const a=PKACK(),lim=Date.now()-12*36e5;return S.inc.filter(i=>i.panic&&i.status==='Open'&&i.t>lim&&!a.has(i.uid)).sort((x,y)=>y.t-x.t)};
+const panicList=()=>{const a=PKACK(),lim=Date.now()-12*36e5;return (PRACTICE&&REAL?REAL.inc.concat(S.inc):S.inc).filter(i=>i.panic&&i.status==='Open'&&i.t>lim&&!a.has(i.uid)).sort((x,y)=>y.t-x.t)};
 function sirenStart(){if(pkMute)return;try{pac=pac||new (window.AudioContext||window.webkitAudioContext)();pac.resume&&pac.resume()}catch(e){return}
  clearInterval(sirT);let n=0;const beep=()=>{if(pkMute||!pac)return;try{const o=pac.createOscillator(),g=pac.createGain();o.type='square';o.frequency.value=n++%2?660:880;g.gain.value=.12;o.connect(g);g.connect(pac.destination);o.start();o.stop(pac.currentTime+.4)}catch(e){}};beep();sirT=setInterval(beep,600);try{navigator.vibrate&&navigator.vibrate([400,200,400,200,400])}catch(e){}}
 function sirenStop(){clearInterval(sirT);sirT=0;try{navigator.vibrate&&navigator.vibrate(0)}catch(e){}}
@@ -978,9 +1002,9 @@ function panicCheck(){const b=$('#pk');if(!b)return;const l=panicList();
  <div class="row" style="justify-content:center"><button class="btn" data-act="pkack" data-u="${esc(i.uid)}">${mine?'Hide this screen':'Acknowledge — I am responding'}</button><button class="btn gn" data-act="pkclear" data-u="${esc(i.uid)}">All clear (end alert for everyone)</button>${mine?'':`<button class="btn" data-act="pkmute">${pkMute?'Unmute siren':'Mute siren'}</button>`}</div></div>`;
  b.classList.add('on');
  if(!mine){if(!was)sirenStart();document.title='🚨 EMERGENCY — BCD'}else{sirenStop();document.title=title0}}
-function panicAck(u){const a=PKACK();a.add(u);savePK(a);const i=S.inc.find(x=>x.uid===u);
+function panicAck(u){if(PRACTICE&&REAL&&REAL.inc.some(x=>x.uid===u)){withReal(()=>panicAck(u));renderAll();return}const a=PKACK();a.add(u);savePK(a);const i=S.inc.find(x=>x.uid===u);
  if(i&&i.dev!==devId()){const c=JSON.parse(JSON.stringify(i));c.ups=(c.ups||[]).concat([{t:Date.now(),off:officer(),x:'Acknowledged — responding'}]);putItem('inc',c)}else renderAll()}
-function panicClear(u){if(!confirm('End this emergency alert for ALL officers?'))return;const i=S.inc.find(x=>x.uid===u);if(!i)return;const c=JSON.parse(JSON.stringify(i));
+function panicClear(u){if(PRACTICE&&REAL&&REAL.inc.some(x=>x.uid===u)){withReal(()=>panicClear(u));renderAll();return}if(!confirm('End this emergency alert for ALL officers?'))return;const i=S.inc.find(x=>x.uid===u);if(!i)return;const c=JSON.parse(JSON.stringify(i));
  c.status='Resolved';c.res='All clear';c.resBy=officer();c.ups=(c.ups||[]).concat([{t:Date.now(),off:officer(),x:'All clear'}]);putItem('inc',c);toast('Alert ended')}
 
 
@@ -1002,7 +1026,7 @@ let audPrev=null,audSq=0;
 function audInit(){if(audPrev!==null)return;const d=devId(),own=S.aud.filter(x=>x.dev===d).sort((a,b)=>(a.sq||0)-(b.sq||0)),l=own[own.length-1];audPrev=l?l.h:'';audSq=Math.max(l?l.sq||0:0,+(function(){try{return localStorage.getItem('bcd.sq')||0}catch(e){return 0}})())}
 const audHash=e=>cy([e.prev,e.sq,e.t,e.u,e.act,e.d,e.dev].join('|'));
 function audit(act,d,o){try{o=o||{};audInit();const m=me(),e={uid:rid(),t:Date.now(),u:o.u!==undefined?o.u:(m?m.user:''),nm:m?m.name:(o.u||(CFG&&CFG.off)||''),role:m?m.role:'',act:String(act).slice(0,80),d:String(d||'').slice(0,300),dev:devId(),prev:audPrev,sq:++audSq};
- e.h=audHash(e);e.upd=e.t;audPrev=e.h;S.aud.push(e);try{localStorage.setItem('bcd.sq',audSq)}catch(x){}
+ e.h=audHash(e);e.upd=e.t;audPrev=e.h;S.aud.push(e);if(!PRACTICE)try{localStorage.setItem('bcd.sq',audSq)}catch(x){}
  saveAll();schedulePush();if($('#v_audit')&&!$('#v_audit').hidden)renderAudit()}catch(x){}}
 function auditPut(k,old,n){try{
  if(k==='passes'){if(!old){audit('Pass issued',n.num+' · '+n.name+' · '+n.type);return}const oe=(old.ev||[]).length;(n.ev||[]).slice(oe).forEach(e=>audit('Pass: '+(EVN[e.y]||e.y).toLowerCase(),n.num+' · '+n.name+(e.x?' · '+e.x:'')));return}
@@ -1043,7 +1067,7 @@ function accGate(){const g=$('#acct');if(!g)return;
  if(g.dataset.m==='rec'&&g.classList.contains('on'))return;
  if(g.dataset.m!=='login'){g.innerHTML=gateHtml('login');g.dataset.m='login';setTimeout(()=>{const u=$('#ac_u');if(u)u.focus()},50)}
  g.classList.add('on');if(ckOn)ckClose()}
-function accNav(){$('#n_stats').hidden=!can('stats');$('#n_audit').hidden=!can('audit')||!1;$('#n_acc').hidden=!(accOn()&&can('accounts'))}
+function accNav(){$('#n_stats').hidden=!can('stats');$('#n_audit').hidden=!can('audit')||!1;$('#n_acc').hidden=!(accOn()&&can('accounts'))||PRACTICE}
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.closest&&e.target.closest('#acct')){const g=$('#acct');if(g.dataset.m==='login')accLogin();else if(g.dataset.m==='rec')accRecover()}});
 async function accLogin(){const e=$('#ac_e');e.textContent='';if(!window.crypto||!crypto.subtle){e.textContent='Sign-in needs a secure (https) page.';return}
  const u=$('#ac_u').value.trim().toLowerCase(),p=$('#ac_p').value,F=failGet();
@@ -1128,7 +1152,7 @@ function bcSend(){if(!can('accounts'))return deny('send broadcasts');const t=($(
 function bcEnd(u){if(!can('accounts'))return deny('end broadcasts');const b=S.bc.find(x=>x.uid===u);if(!b)return;putItem('bc',{...b,on:false});audit('Broadcast ended',b.text.slice(0,80))}
 setInterval(()=>{if(S.bc.length)renderBc()},60000);
 function renderAdminTools(){const l=bcActive();$('#bc_l').innerHTML=l.length?l.map(b=>`<div class="row" style="margin-top:6px"><span class="tag ${b.sev==='info'?'':b.sev==='warn'?'w':'x'}">${esc(b.sev.toUpperCase())}</span><span>${esc(b.text)} <span class="mu">· ends ${when(b.until)}</span></span><span class="sp"></span><button class="btn sm" data-act="bcend" data-u="${esc(b.uid)}">End now</button></div>`).join(''):'<span class="mu">No active broadcasts.</span>';
- if(document.activeElement!==$('#idle_s'))$('#idle_s').value=String(+cfgDoc().idle||0)}
+ if(document.activeElement!==$('#idle_s'))$('#idle_s').value=String(+cfgDoc().idle||0);const c=ltCfg();[['lt_c',c.lc],['lt_d',c.ld],['lt_s',c.ls]].forEach(([i,v])=>{if(document.activeElement!==$('#'+i))$('#'+i).value=v})}
 /* backup / restore */
 async function bkDownload(){if(!can('accounts'))return deny('make backups');if(!window.crypto||!crypto.subtle){toast('Backups need a secure (https) page');return}
  const pw=prompt('Choose a passphrase for this backup. You will need it to restore. (At least 8 characters)');if(pw===null)return;if(pw.length<8){toast('Passphrase must be at least 8 characters');return}
@@ -1140,9 +1164,57 @@ async function bkRestore(text,pw){const d=await unseal(JSON.parse(text),pw);if(!
 $('#bk_f').onchange=async()=>{const f=$('#bk_f').files[0];$('#bk_f').value='';if(!f)return;if(!can('accounts'))return deny('restore backups');
  try{const txt=await f.text(),pw=prompt('Backup passphrase:');if(pw===null)return;if(await bkRestore(txt,pw))toast('Backup merged')}catch(e){toast('Could not open that backup — wrong passphrase or not a BCD backup file')}};
 
+
+/* ================= DENIAL / REFUSAL LETTERS ================= */
+const LTR_DEF={lc:'the Border Control Department, Government of Avena',ld:14,ls:'Border Control Officer'};
+const ltCfg=()=>{const d=cfgDoc(),o={...LTR_DEF};['lc','ld','ls'].forEach(k=>{if(d[k]!==undefined&&d[k]!==''&&d[k]!==null)o[k]=d[k]});return o};
+const safeReason=r=>/watch ?list|\bban\b/i.test(String(r))?'Security grounds (the details cannot be disclosed)':String(r);
+function letterRef(a){const d=new Date(a.t);return 'BCD-'+(a.kind==='entry'?'R':'D')+'-'+d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'-'+cy(String(a.uid)).toString(36).slice(-4).toUpperCase().padStart(4,'0')}
+function letterHtml(a){const c=ltCfg(),ent=a.kind==='entry',ref=letterRef(a),rs=[...new Set((a.reasons||[]).map(safeReason))];
+ return `<div class="ltr">${PRACTICE?'<div class="pracmk">PRACTICE — NOT VALID</div>':''}<div class="lth"><svg><use href="#flag"/></svg><div><b>GOVERNMENT OF AVENA</b><br>BORDER CONTROL DEPARTMENT</div></div>
+<h1>${ent?'NOTICE OF REFUSAL OF ENTRY':'NOTICE OF DECISION — VISITOR PASS APPLICATION'}</h1>
+<table class="ltm"><tr><td>Reference</td><td><b>${ref}</b></td></tr><tr><td>Date</td><td>${fmt(dk(a.t))}</td></tr><tr><td>Name</td><td>${esc(a.name)}</td></tr>${a.dob?`<tr><td>Date of birth</td><td>${fmt(a.dob)}</td></tr>`:''}${a.nat?`<tr><td>Nationality</td><td>${esc(a.nat)}</td></tr>`:''}${a.doc?`<tr><td>${ent?'Visitor pass no.':'Travel document no.'}</td><td>${esc(a.doc)}</td></tr>`:''}</table>
+<p>${ent?'Following an entry check at the border, you have been <b>refused entry</b> to Avena at this time.':'Your application for a Visitor Pass to Avena has been considered and has <b>not been approved</b>.'}</p>
+<p><b>Grounds for this decision</b></p><ul>${rs.length?rs.map(r=>`<li>${esc(r)}</li>`).join(''):'<li>The requirements for a visitor pass were not met.</li>'}</ul>
+${ent?'':`<p>You may not submit a new application before <b>${fmt(addD(dk(a.t),COOLDOWN_DAYS))}</b>.</p>`}
+<p><b>Your right to a review</b><br>You may ask for this decision to be reviewed within <b>${esc(c.ld)} days</b> of the date above by contacting ${esc(c.lc)} and quoting reference <b>${ref}</b>.</p>
+<p class="sm">This notice is not a visitor pass and does not allow you to enter Avena.</p>
+<div class="sg"><div><div class="ln"></div>${esc(officer())}<br>${esc(c.ls)}</div><div class="stamp">OFFICIAL<br>STAMP</div></div></div>`}
+function letterPreview(u){if(sealedGuard()||frozenPass())return;const a=S.apps.find(x=>x.uid===u);if(!a)return;
+ openM(letterHtml(a)+`<div class="row" style="margin-top:12px"><button class="btn gn" data-act="ltprint" data-u="${esc(u)}">Print / save as PDF</button><button class="btn" data-act="mclose">Close</button></div>`)}
+function ltPrint(u){if(sealedGuard()||frozenPass())return;const a=S.apps.find(x=>x.uid===u);if(!a)return;audit('Notice printed',letterRef(a)+' · '+a.name);$('#sheet').innerHTML=letterHtml(a);closeM();setTimeout(()=>window.print(),200)}
+function ltSave(){if(!can('accounts'))return deny('change letter settings');const d=Math.max(1,Math.min(365,Math.round(+$('#lt_d').value||14)));
+ putItem('cfg',{...cfgDoc(),lc:$('#lt_c').value.trim().slice(0,200),ld:d,ls:$('#lt_s').value.trim().slice(0,80)});audit('Letter settings changed','review window '+d+' days');toast('Letter settings saved')}
+
+/* ================= PRACTICE MODE ================= */
+function pracCit(){const iso=n=>addD(today(),n),c=(i,id,name,exp,cs)=>({uid:'pr-c'+i,id,name,pref:name.split(' ')[0],cit:'Citizen',nat:'Practiceland',dob:'199'+i+'-03-0'+i,role:'Practice citizen',prov:'Northern Province',res:i+' Practice Road',issue:iso(-400),expiry:iso(exp),clr:'None',cs});
+ return[c(1,'PRACTICE-1001','Casey Practice',900,'Active'),c(2,'PRACTICE-1002','Robin Expired',-30,'Active'),c(3,'PRACTICE-1003','Sam Suspended',500,'Suspended'),c(4,'PRACTICE-1004','Jordan Host',1200,'Active')]}
+function pracSeed(){const t=Date.now(),D=864e5,td=today(),ev=(y,x,ago)=>({id:rid(),t:t-ago,y,x,off:'Practice'});
+ const P=(i,name,type,from,until,evs,st)=>({uid:'pr-p'+i,num:'PRACTICE-'+String(i).padStart(3,'0'),name,type,nat:'Practiceland',dob:'1990-04-1'+i,doc:'PT'+(100000+i),docc:'Practiceland',from,until,entries:'Multiple',purpose:'Practice',t:t-3*D,by:'Practice',st:st||'Active',ev:evs,upd:t});
+ return{passes:[P(1,'Pat Inside','Tourist',addD(td,-2),addD(td,12),[ev('issued','Tourist pass',3*D),ev('entry','',D)]),P(2,'Lee Outside','Business',addD(td,-1),addD(td,20),[ev('issued','Business pass',3*D)]),P(3,'Alex Expired','Tourist',addD(td,-20),addD(td,-1),[ev('issued','Tourist pass',3*D),ev('entry','',2*D)]),P(4,'Kim Revoked','Tourist',addD(td,-1),addD(td,25),[ev('issued','Tourist pass',3*D),ev('revoked','Practice revocation',D)],'Revoked')],
+  apps:[{uid:'pr-a1',t:t-2*D,by:'Practice',name:'Taylor Denied',dob:'1988-08-08',nat:'Practiceland',doc:'PT200001',docc:'Practiceland',res:'denied',reasons:['Critical answer: “Have you been refused entry to any country?” — Yes'],notes:[],ans:[],crit:1,minor:0,cd:false,passUid:''},{uid:'pr-a2',t:t-D,by:'Practice',name:'Morgan Approved',dob:'1991-01-21',nat:'Practiceland',doc:'PT200002',docc:'Practiceland',res:'approved',reasons:[],notes:[],ans:[],crit:0,minor:0,cd:false,passUid:''}],
+  watch:[{uid:'pr-w1',name:'Pat Practice-Ban',dob:'1980-06-06',doc:'PT-BAN-001',idc:'',pass:'',lvl:'Ban',reason:'Practice ban — this is a drill',until:'',on:true,by:'Practice',t:t-5*D,hits:[]},{uid:'pr-w2',name:'Alex Practice-Alert',dob:'1979-07-07',doc:'PT-ALERT-001',idc:'',pass:'',lvl:'Alert',reason:'Practice alert — this is a drill',until:'',on:true,by:'Practice',t:t-4*D,hits:[]}],
+  inc:[{uid:'pr-i1',t:t-D,type:'Other',sev:'Low',status:'Open',by:'Practice',subject:'Practice subject',ref:'',desc:'A practice incident to look at.',ups:[]}],lk:[],aud:[]}}
+function withReal(fn){const pr=PRACTICE,P={},pa={prev:audPrev,sq:audSq};PKEYS.forEach(k=>{P[k]=S[k];S[k]=REAL[k]});audPrev=REALAUD.prev;audSq=REALAUD.sq;PRACTICE=false;try{fn()}finally{REALAUD={prev:audPrev,sq:audSq};audPrev=pa.prev;audSq=pa.sq;PKEYS.forEach(k=>{REAL[k]=S[k];S[k]=P[k]});PRACTICE=pr}}
+function pracUI(){document.body.classList.toggle('prac',PRACTICE);$('#pracbar').hidden=!PRACTICE;$('#bPrac').textContent=PRACTICE?'🎓 Exit practice':'🎓 Practice'}
+function pracIntro(){if(lvl()>0){toast('Practice isn’t available during a lockdown');return}
+ openM(`<h2 style="margin:0 0 10px;letter-spacing:3px">PRACTICE MODE</h2><p>Try everything with <b>made-up data</b>: screening, passes, entry checks, the watchlist, incidents, Checkpoint Mode and the panic button.</p><ul class="mu" style="margin:0 0 12px 18px"><li>Nothing you do is saved to the shared database or seen by other officers.</li><li>Printed passes and letters are marked “PRACTICE — NOT VALID”.</li><li>Real emergency alerts still reach you, and a real lockdown ends practice automatically.</li><li>Try the practice names “Pat Practice-Ban” (document PT-BAN-001) and pass PRACTICE-003 (expired).</li></ul><div class="row"><button class="btn gn" data-act="pracgo">Start practice</button><button class="btn" data-act="mclose">Cancel</button></div>`)}
+function pracEnter(boot){if(PRACTICE)return;if(!boot&&lvl()>0){toast('Practice isn’t available during a lockdown');return}
+ if(!boot){audit('Practice mode started','');if(typeof ckOn!=='undefined'&&ckOn)ckClose()}
+ REAL={};PKEYS.forEach(k=>{REAL[k]=S[k]});REALDB=db;REALLOG=LOG;REALAUD={prev:audPrev,sq:audSq};REALLOADED=loaded;
+ PRACTICE=true;try{sessionStorage.setItem('bcd.prac','1')}catch(e){}
+ const seed=pracSeed();PKEYS.forEach(k=>{let v=null;try{v=JSON.parse(localStorage.getItem('bcd.pr.'+k)||'null')}catch(e){}S[k]=Array.isArray(v)?v:seed[k]});
+ db=pracCit();LOG=[];loaded=true;audPrev='';audSq=0;pracUI();if(!boot){closeM();Object.values(selSet).forEach(x=>x.clear());renderAll();toast('Practice mode on — nothing here is real')}}
+function pracExit(msg){if(!PRACTICE)return;PRACTICE=false;PKEYS.forEach(k=>{S[k]=REAL[k]});db=REALDB;LOG=REALLOG;loaded=REALLOADED;audPrev=REALAUD.prev;audSq=REALAUD.sq;REAL=null;
+ try{sessionStorage.removeItem('bcd.prac')}catch(e){}closeM();Object.values(selSet).forEach(x=>x.clear());pracUI();audit('Practice mode ended','');renderAll();if(PS())pPull(true);toast(msg||'Back to live data')}
+function pracReset(){if(!PRACTICE)return;if(!confirm('Reset all practice data back to the starting examples?'))return;const seed=pracSeed();PKEYS.forEach(k=>{S[k]=seed[k]});audPrev='';audSq=0;saveAll();renderAll();toast('Practice data reset')}
+function pracCheck(){if(!PRACTICE)return;const rl=REAL&&(REAL.lk||[]).find(x=>x.uid==='lock');if((rl&&rl.on)||(LK&&LK.on))pracExit('Practice ended — a live lockdown has started')}
+$('#bPrac').onclick=()=>PRACTICE?pracExit():pracIntro();
+try{if(sessionStorage.getItem('bcd.prac')==='1')pracEnter(true)}catch(e){}
+
 /* ---- navigation + click handling ---- */
 const TABS=['verify','scr','entry','pass','watch','inc','dir','stats','audit','acc','log'];
-function tab(n){if((n==='stats'&&!can('stats'))||(n==='audit'&&!can('audit'))||(n==='acc'&&!can('accounts'))){deny('open that page');return}TABS.forEach(t=>{$('#v_'+t).hidden=t!==n;$('#n_'+t).classList.toggle('on',t===n)});if(n==='dir')renderDir();if(n==='scr'&&!$('#sc_name'))renderScrForm();if(n==='log')renderLog();if(n==='stats')renderReport();if(n==='audit')renderAudit();if(n==='acc')renderAcc()}
+function tab(n){phStop();if(PRACTICE&&n==='acc'){toast('Not available in practice mode');return}if((n==='stats'&&!can('stats'))||(n==='audit'&&!can('audit'))||(n==='acc'&&!can('accounts'))){deny('open that page');return}TABS.forEach(t=>{$('#v_'+t).hidden=t!==n;$('#n_'+t).classList.toggle('on',t===n)});if(n==='dir')renderDir();if(n==='scr'&&!$('#sc_name'))renderScrForm();if(n==='log')renderLog();if(n==='stats')renderReport();if(n==='audit')renderAudit();if(n==='acc')renderAcc()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b){if(e.target.id==='ov')closeM();return}
  const a=b.dataset.act,u=b.dataset.u;if(b.tagName==='A')e.preventDefault();
  if(a==='tab')tab(b.dataset.v);
@@ -1159,6 +1231,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
  else if(a==='acsetup')accSetupForm();else if(a==='acsetupgo')accSetupGo();else if(a==='aclogin')accLogin();else if(a==='acrec'){$('#acct').dataset.m='rec';$('#acct').innerHTML=gateHtml('rec')}else if(a==='acback'){$('#acct').dataset.m='';accGate()}else if(a==='acrecgo')accRecover();else if(a==='accretry'){if(PS())pPull(true)}
  else if(a==='acnew')accForm();else if(a==='acedit')accForm(u);else if(a==='acsave')accSave();else if(a==='actog')accToggle(u);else if(a==='acpin')accPinForm(u);else if(a==='acpinsave')accPinSave();
  else if(a==='acme')myAcct();else if(a==='acout')accOut();else if(a==='acpc')pinChange(false);else if(a==='acpcgo')pinChangeGo();
+ else if(a==='phcam')phCam(b.dataset.t);else if(a==='phsnap')phSnap(b.dataset.t);else if(a==='phstop')phStop();else if(a==='phrm'){phStop();setPhoto(b.dataset.t,'')}
+ else if(a==='letter')letterPreview(u);else if(a==='ltprint')ltPrint(u);else if(a==='ltsave')ltSave();
+ else if(a==='pracgo')pracEnter();else if(a==='pracexit')pracExit();else if(a==='pracreset')pracReset();
  else if(a==='bcsend')bcSend();else if(a==='bcend')bcEnd(u);else if(a==='bcx')bcHide(u);else if(a==='kickall')kickAll();else if(a==='ackick')accKick(u);else if(a==='acact'){tab('audit');$('#aud_q').value=u;renderAudit()}
  else if(a==='bkdl')bkDownload();else if(a==='bkup')$('#bk_f').click();
  else if(a==='audver')audVerifyUI();else if(a==='audcsv')audCsv();
