@@ -109,6 +109,10 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px;bord
 #pk h1{font-size:clamp(34px,8vw,72px);letter-spacing:.12em;margin:6px 0;color:#fff}
 #pk .pbx{background:#0008;border:1px solid #fff5;border-radius:12px;padding:16px 22px;margin:14px auto;max-width:560px;font-size:20px}
 #pkc .pcard2{background:var(--pn);border:1px solid #ff4a5c;border-radius:12px;padding:20px;max-width:460px;width:100%;text-align:left}
+#acct{position:fixed;inset:0;z-index:86;background:#070b11;display:none;place-items:center;padding:16px;overflow:auto}#acct.on{display:grid}
+#acct .ac{background:var(--pn);border:1px solid var(--ln);border-radius:14px;padding:26px;max-width:400px;width:100%;text-align:center}
+#acct .ac svg{width:70px;height:46px;border-radius:3px}#acct .ac h1{font-size:20px;letter-spacing:4px;margin:10px 0 2px}#acct .ac input{margin-top:8px;text-align:center}
+#accbar{background:#10283f;border-bottom:1px solid var(--bl);padding:8px 20px;font-size:14px;text-align:center}
 #toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0));transform:translate(-50%,30px);background:#1b2634;border:1px solid var(--ln);padding:10px 18px;border-radius:8px;opacity:0;transition:.3s;pointer-events:none;z-index:99}#toast.on{opacity:1;transform:translate(-50%,0)}
 /* visitor pass card: 856x540 design px (85.6x54 mm at 10px/mm) */
 .pcard{position:relative;width:856px;height:540px;border-radius:32px;overflow:hidden;color:#14202e;font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;background:linear-gradient(135deg,#fbfaf5,#e9efe9 55%,#e1e8f3);text-align:left;box-shadow:0 12px 30px #0006}
@@ -158,8 +162,9 @@ body{background:#fff}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="flag" viewBox="0 0 96 64"><rect width="96" height="21.4" fill="#c8202f"/><rect y="21.3" width="96" height="21.5" fill="#138a4b"/><rect y="42.7" width="96" height="21.3" fill="#1747a6"/><rect x="74.6" width="21.4" height="21.4" fill="#fff"/><polygon fill="#000" points="85.3,2.7 87.2,8.1 92.9,8.2 88.3,11.7 90,17.2 85.3,13.9 80.6,17.2 82.3,11.7 77.7,8.2 83.4,8.1"/></symbol></defs></svg>
 
-<header><div class="hw"><svg><use href="#flag"/></svg><div><h1>BORDER CONTROL DEPARTMENT</h1><p>Government of Avena · BCD · Authorized officers only</p></div><span class="sp"></span><span class="chip" id="chip">Not connected</span><button class="pbtn" id="bPanic" title="Press and hold for 2 seconds">🚨 PANIC</button><button class="btn" id="bInst" hidden>⬇ Install app</button><button class="btn" id="bRefresh">↻ Refresh</button><button class="btn" id="bCk">⌖ Checkpoint Mode</button><button class="btn" id="bLock" style="border-color:#c8202f;color:#ff8a8a">🔒 Lockdown</button><button class="btn" id="bSet">Settings</button></div></header>
+<header><div class="hw"><svg><use href="#flag"/></svg><div><h1>BORDER CONTROL DEPARTMENT</h1><p>Government of Avena · BCD · Authorized officers only</p></div><span class="sp"></span><span class="chip" id="chip">Not connected</span><button class="pbtn" id="bPanic" title="Press and hold for 2 seconds">🚨 PANIC</button><button class="btn" id="bInst" hidden>⬇ Install app</button><button class="btn" id="bRefresh">↻ Refresh</button><button class="btn" id="bCk">⌖ Checkpoint Mode</button><button class="btn" id="bLock" style="border-color:#c8202f;color:#ff8a8a">🔒 Lockdown</button><button class="btn" id="bAcct" hidden></button><button class="btn" id="bSet">Settings</button></div></header>
 <div id="offbar" hidden></div>
+<div id="accbar" hidden>Officer accounts are not set up — anyone with the passphrase can use this app. <button class="btn sm pr" data-act="acsetup">Set up accounts</button></div>
 <div id="lvbar"><span id="lvt"></span><button class="btn" id="lvrel" hidden>Release</button></div>
 <nav>
 <button class="btn on" id="n_verify" data-act="tab" data-v="verify">Verify</button>
@@ -170,6 +175,8 @@ body{background:#fff}
 <button class="btn" id="n_inc" data-act="tab" data-v="inc">Incidents</button>
 <button class="btn" id="n_dir" data-act="tab" data-v="dir">Citizen ID codes</button>
 <button class="btn" id="n_stats" data-act="tab" data-v="stats">Statistics</button>
+<button class="btn" id="n_audit" data-act="tab" data-v="audit" hidden>Audit log</button>
+<button class="btn" id="n_acc" data-act="tab" data-v="acc" hidden>Accounts</button>
 <button class="btn" id="n_log" data-act="tab" data-v="log">Activity log</button></nav>
 
 <!-- VERIFY -->
@@ -244,6 +251,17 @@ body{background:#fff}
 <div id="rp_body"></div></section>
 </main>
 
+<main id="v_audit" hidden>
+<section class="pnl full"><div class="row" style="margin-bottom:12px"><h2 style="margin:0">Audit log</h2><span class="sp"></span><input type="text" id="aud_q" placeholder="Search user, action, detail…" style="max-width:280px"><button class="btn sm" data-act="audver">Check integrity</button><button class="btn sm" data-act="audcsv">Export CSV</button></div>
+<div id="aud_v" class="mu" style="margin-bottom:10px">Every sensitive action is recorded with the signed-in officer. Entries are chained so edits or removals can be detected.</div>
+<div class="tw"><table><thead><tr><th>Time</th><th>User</th><th>Role</th><th>Action</th><th>Detail</th><th>Device</th></tr></thead><tbody id="audb"></tbody></table></div></section>
+</main>
+<main id="v_acc" hidden>
+<section class="pnl full"><div class="row" style="margin-bottom:12px"><h2 style="margin:0">Officer accounts</h2><span class="sp"></span><button class="btn gn" data-act="acnew">+ New account</button></div>
+<p class="mu" style="margin:0 0 12px"><b>Officer</b>: screening, passes, entry checks, incidents, adding to the watchlist. <b>Supervisor</b>: also revoke/reinstate, bulk actions, edit or lift watchlist entries, resolve incidents, lockdowns, screening questions, statistics, exports, audit log. <b>Administrator</b>: also manages accounts.</p>
+<div class="tw"><table><thead><tr><th>Name</th><th>Username</th><th>Role</th><th>Status</th><th></th></tr></thead><tbody id="accb"></tbody></table></div></section>
+</main>
+
 <main id="v_log" hidden>
 <section class="pnl full"><div class="row" style="margin-bottom:10px"><h2 style="margin:0">Visitor pass activity (shared)</h2></div>
 <div class="tw"><table><thead><tr><th>Time</th><th>Pass</th><th>Visitor</th><th>Event</th><th>Detail</th><th>Officer</th></tr></thead><tbody id="plg"></tbody></table></div></section>
@@ -289,7 +307,7 @@ body{background:#fff}
 <div class="row" style="margin:10px 0"><button class="btn" id="ckcambtn" data-act="ckcam">Camera off</button></div>
 <div class="lab">Handheld scanner / type a code</div><div class="idr"><input type="text" id="ckin" placeholder="ID code or VP-… pass number" autocomplete="off"><button class="btn pr" data-act="ckgo">Check</button></div>
 <p class="mu" style="margin:10px 0 0">Scan an ID card or visitor pass. For a visitor arriving with a pass, choose “Start entry check” on the result.</p></div><div id="ckres"></div></div></div>
-<div id="wl"></div><div id="pkc"></div><div id="pk"></div><div id="ov"><div id="mb"></div></div>
+<div id="wl"></div><div id="acct"></div><div id="pkc"></div><div id="pk"></div><div id="ov"><div id="mb"></div></div>
 <div id="sheet"></div><div id="toast"></div>
 
 <script>
@@ -327,9 +345,10 @@ async function unseal(d,pw){return JSON.parse(new TextDecoder().decode(await cry
 async function seal(o,pw){const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},await dkey(pw,salt),new TextEncoder().encode(JSON.stringify(o)));return{s:b64(salt),i:b64(iv),c:b64(ct)}}
 
 /* ---- state ---- */
-const KEYS=['passes','apps','watch','inc','qs','lk'];
+const KEYS=['passes','apps','watch','inc','qs','lk','acc','aud'];
 const selSet={passes:new Set(),watch:new Set(),inc:new Set()},vis={passes:[],watch:[],inc:[]};
-const S={passes:[],apps:[],watch:[],inc:[],qs:[],lk:[]};
+const S={passes:[],apps:[],watch:[],inc:[],qs:[],lk:[],acc:[],aud:[]};
+let SES=null,pDone=false;try{SES=sessionStorage.getItem('bcd.ses')}catch(e){}
 KEYS.forEach(k=>{try{S[k]=JSON.parse(localStorage.getItem('bcd.'+k)||'[]')}catch(e){}});
 const saveAll=()=>{try{KEYS.forEach(k=>localStorage.setItem('bcd.'+k,JSON.stringify(S[k])))}catch(e){toast('Browser storage is full')}};
 let CFG=null,db=[],LK={on:false},ann=[],etag=null,loaded=false,pollT=0,busy=false,lkT=0,lastErr='';
@@ -341,7 +360,7 @@ const bcdDoc=()=>{const d=S.lk.find(x=>x.uid==='lock');return d&&d.on?d:{on:fals
 const bcdLvl=()=>{const d=bcdDoc();return d.on?(d.lvl||3):0};
 const lvl=()=>Math.max(idLvl(),bcdLvl());
 function activeLock(){const a=idLvl(),d=bcdDoc(),b=d.on?(d.lvl||3):0;if(!a&&!b)return null;return b>=a?{src:'bcd',lvl:b,by:d.by,t:d.t||0}:{src:'id',lvl:a,by:LK.by,t:LK.t||0}}
-const officer=()=>(CFG&&CFG.off)||'';
+const officer=()=>{const m=me();return m?m.name:(CFG&&CFG.off)||''};
 const PS=()=>CFG&&CFG.d&&CFG.d.r&&CFG.d.p?CFG.d:null;
 function chip(t,c){const e=$('#chip');e.textContent=t;e.style.background=c||'#5b6573'}
 function pchip(t){$('#pchip').textContent='Database: '+t}
@@ -380,7 +399,7 @@ function mergeAll(rem){KEYS.forEach(k=>{const m=new Map(S[k].map(p=>[p.uid,p]));
   if(k==='passes'){const ids=new Set((w.ev||[]).map(e=>e.id));m.set(r.uid,{...w,ev:(w.ev||[]).concat((o.ev||[]).filter(e=>!ids.has(e.id)))})}else m.set(r.uid,w)}
  S[k]=[...m.values()]})}
 async function pPull(force){if(!PS()||pBusy)return;if(!force&&Date.now()<holdUntil)return;pBusy=true;
- try{const g=await pGet(force);if(g.same){pchip(PS().t?'shared · synced':'shared · read-only');return}let rem={};
+ try{const g=await pGet(force);pDone=true;if(g.same){pchip(PS().t?'shared · synced':'shared · read-only');accGate();return}let rem={};
   if(!g.none){try{rem=await unseal(JSON.parse(g.txt),PS().p)}catch(e){pchip('wrong BCD passphrase');return}}
   const before=sigAll(rem);mergeAll(rem);saveAll();renderAll();
   if(sigAll(S)!==before){if(PS().t)schedulePush();else pchip('shared, read-only (no write token)')}else pchip(PS().t?'shared · synced':'shared · read-only')}
@@ -395,7 +414,7 @@ async function pPush(n){if(pBusy){pt=setTimeout(()=>pPush(n),700);return}pBusy=t
  catch(e){if(e&&e.name==='OperationError')pchip('wrong BCD passphrase');else if(e&&e.status==='rate'){pchip('GitHub limit reached — will retry in 10 minutes');setTimeout(schedulePush,10*60e3)}else if(e&&(e.status===401||e.status===403))pchip('token or repository problem');else{pchip('offline — will retry');setTimeout(schedulePush,15000)}}finally{pBusy=false}
  if(retry&&n<3)pPush(n+1)}
 function start(){clearInterval(pollT);if(!CFG)return;chip('Connecting…','#d98a00');pullC(true);if(PS())pPull(true);else pchip('saved on this device only');let tk=0;pollT=setInterval(()=>{tk++;if(!document.hidden&&tk%3===0)pullC(false);if(PS())pPull()},15000)}
-function putItem(k,item){item.upd=Date.now();const i=S[k].findIndex(x=>x.uid===item.uid);i>=0?S[k][i]=item:S[k].push(item);saveAll();renderAll();schedulePush()}
+function putItem(k,item){item.upd=Date.now();const i=S[k].findIndex(x=>x.uid===item.uid),old=i>=0?S[k][i]:null;i>=0?S[k][i]=item:S[k].push(item);auditPut(k,old,item);saveAll();renderAll();schedulePush()}
 
 /* ---- visitor passes ---- */
 const PTYPES=['Tourist','Business','Family visit','Transit','Student','Work','Medical','Diplomatic','Press / media','Other'];
@@ -456,7 +475,7 @@ ${wh.length?`<div class="an x"><b>⚠ Watchlist ${esc(wh[0].lvl)}:</b> ${esc(wh[
 ${cardPreview(p)}
 <div class="row" style="margin:6px 0 14px"><button class="btn gn" data-act="entrystart" data-u="${esc(p.uid)}">Entry check</button><button class="btn pr" data-act="pexit" data-u="${esc(p.uid)}">Record exit</button><button class="btn" data-act="pextend" data-u="${esc(p.uid)}">Extend</button><button class="btn" data-act="pnote" data-u="${esc(p.uid)}">Add note</button><button class="btn" data-act="pedit" data-u="${esc(p.uid)}">Edit</button><button class="btn" data-act="pinc" data-u="${esc(p.uid)}">Report incident</button><button class="btn dg" data-act="wfrompass" data-u="${esc(p.uid)}">Add to watchlist</button><button class="btn" data-act="pprint" data-u="${esc(p.uid)}">🖨 Print pass</button>${p.st==='Revoked'?`<button class="btn" data-act="preinstate" data-u="${esc(p.uid)}">Reinstate</button>`:`<button class="btn dg" data-act="prevoke" data-u="${esc(p.uid)}">Revoke</button>`}<button class="btn" data-act="mclose">Close</button></div>
 <div class="lab">Activity on this pass</div><div class="tl">${evs(p).reverse().map(e=>`<div><b>${esc(EVN[e.y]||e.y)}</b> <small>${when(e.t)}${e.off?' · '+esc(e.off):''}</small>${e.x?`<br>${esc(e.x)}`:''}</div>`).join('')||'<div class="mu">No activity yet.</div>'}</div>`)}
-function passAct(a,u){const p0=S.passes.find(x=>x.uid===u);if(!p0)return;const p=JSON.parse(JSON.stringify(p0));
+function passAct(a,u){if(a==='revoke'&&!can('revoke'))return deny('revoke passes');if(a==='reinstate'&&!can('reinstate'))return deny('reinstate passes');const p0=S.passes.find(x=>x.uid===u);if(!p0)return;const p=JSON.parse(JSON.stringify(p0));
  if(a==='entry'||a==='exit'){if(lvl()>=3)return;if(a==='entry'&&noEntries())return;const s=pstat(p);
   if(a==='entry'){if(s.v!=='VALID'&&!confirm('This pass is '+s.v+'. Record the entry anyway?'))return;if(inside(p)&&!confirm('This visitor is already recorded as inside Avena. Record another entry?'))return;addEv(p,'entry')}
   else{if(!inside(p)&&!confirm('This visitor is not recorded as inside Avena. Record an exit anyway?'))return;addEv(p,'exit',overstay(p)?'Left after pass expired':'')}
@@ -585,7 +604,7 @@ function viewApp(u){if(sealedGuard())return;const a=S.apps.find(x=>x.uid===u);if
 ${(a.reasons||[]).length?`<div class="an x"><b>Reasons</b><div class="b">${esc(a.reasons.join('\n'))}</div></div>`:''}${(a.notes||[]).length?`<div class="an w"><b>Notes</b><div class="b">${esc(a.notes.join('\n'))}</div></div>`:''}
 <div class="lab" style="margin-top:12px">Answers</div>${(a.ans||[]).map(x=>`<div class="qrow ${x.bad?'bad':''}"><b>${esc(x.q)}</b><div>${esc(x.a)}${x.bad?' <span class="tag x">'+(x.sev==='critical'?'CRITICAL':x.sev==='minor'?'MINOR':'REVIEW')+'</span>':''}</div>${x.note?`<div class="mu">${esc(x.note)}</div>`:''}</div>`).join('')||'<div class="mu">No answers recorded.</div>'}
 <div class="row" style="margin-top:14px">${a.res==='approved'&&!a.passUid?`<button class="btn gn" data-act="scrpass" data-u="${esc(a.uid)}">Continue to visitor pass →</button>`:''}${a.passUid?`<button class="btn" data-act="pview" data-u="${esc(a.passUid)}">View pass</button>`:''}${a.res==='denied'?`<button class="btn dg" data-act="scrwatch" data-u="${esc(a.uid)}">Add to watchlist</button>`:''}<button class="btn" data-act="mclose">Close</button></div>`)}
-function manageQs(){if(frozenPass())return;const qs=allQs();
+function manageQs(){if(!can('qs'))return deny('edit screening questions');if(frozenPass())return;const qs=allQs();
  openM(`<h2 style="margin:0 0 6px;letter-spacing:2px">SCREENING QUESTIONS</h2><p class="mu">“Bad answer” is the answer that counts against the visitor. Critical = deny on one. Minor = deny at ${MINOR_LIMIT}. Officer review = just shows a note. Untick “Use” to stop asking a question.</p>
 <div id="qm">${qs.map(q=>qRow(q)).join('')}</div><div class="row" style="margin:10px 0"><button class="btn" data-act="qadd">+ Add question</button></div><div class="row"><button class="btn gn" data-act="qsave">Save questions</button><button class="btn" data-act="mclose">Cancel</button></div>`)}
 const qRow=q=>`<div class="qrow" data-qu="${esc(q.uid)}"><input type="text" class="qt" value="${esc(q.text)}" placeholder="Question text"><div class="row" style="margin-top:6px"><label class="mu">Bad answer <select class="qb" style="width:auto"><option ${q.bad==='Yes'?'selected':''}>Yes</option><option ${q.bad==='No'?'selected':''}>No</option></select></label><label class="mu">Severity <select class="qs" style="width:auto"><option value="critical" ${q.sev==='critical'?'selected':''}>Critical</option><option value="minor" ${q.sev==='minor'?'selected':''}>Minor</option><option value="info" ${q.sev==='info'?'selected':''}>Officer review</option></select></label><label class="mu">Asked at <select class="qg" style="width:auto"><option value="apply" ${(q.stage||'apply')==='apply'?'selected':''}>Pass application</option><option value="entry" ${q.stage==='entry'?'selected':''}>Entry check</option></select></label><label><input type="checkbox" class="qo" ${q.on!==false?'checked':''}> Use</label></div></div>`;
@@ -618,7 +637,7 @@ function wfSearch(){const q=($('#wf_q').value||'').trim().toLowerCase(),box=$('#
  if(q.length<2){box.innerHTML='';return}
  const r=db.filter(c=>[c.name,c.id,c.pref].join(' ').toLowerCase().includes(q)).slice(0,6);
  box.innerHTML=r.length?r.map(c=>`<div class="row" style="margin:5px 0"><button class="btn sm pr" data-act="wpick" data-u="${esc(c.uid)}">Use</button><span><b>${esc(c.name)}</b> <span class="mono">${esc(c.id)}</span></span></div>`).join(''):'<div class="mu">No citizens found.</div>'}
-function saveWatch(){const g=k=>($('#wf_'+k).value||'').trim(),er=$('#wf_err');if(!g('name')){er.textContent='Enter a name.';return}if(!g('reason')){er.textContent='Enter a reason.';return}
+function saveWatch(){if(editWU&&!can('wedit'))return deny('edit the watchlist');const g=k=>($('#wf_'+k).value||'').trim(),er=$('#wf_err');if(!g('name')){er.textContent='Enter a name.';return}if(!g('reason')){er.textContent='Enter a reason.';return}
  if(!g('idc')&&!g('pass')&&!g('doc')&&!g('dob')){er.textContent='Add an ID code, pass number, travel document or date of birth so only the right person is flagged.';return}
  if(g('dob')&&!okDate(g('dob'))){er.textContent='Invalid date of birth.';return}if(g('until')&&(!okDate(g('until'))||g('until')<today())){er.textContent='“Until” must be today or later.';return}
  const old=editWU?S.watch.find(x=>x.uid===editWU):null;
@@ -648,8 +667,8 @@ function viewInc(u){if(sealedGuard())return;const i=S.inc.find(x=>x.uid===u);if(
 <div class="row" style="margin-top:14px"><button class="btn" data-act="iup" data-u="${esc(i.uid)}">Add update</button>${i.status==='Resolved'?`<button class="btn" data-act="ireopen" data-u="${esc(i.uid)}">Reopen</button>`:`<button class="btn gn" data-act="ires" data-u="${esc(i.uid)}">Resolve</button>`}<button class="btn" data-act="mclose">Close</button></div>`)}
 function incAct(a,u){const i0=S.inc.find(x=>x.uid===u);if(!i0)return;const i=JSON.parse(JSON.stringify(i0));
  if(a==='up'){const t=prompt('Update to add:');if(!t||!t.trim())return;i.ups=(i.ups||[]).concat([{t:Date.now(),off:officer(),x:t.trim().slice(0,400)}])}
- else if(a==='res'){const t=prompt('How was this resolved?');if(t===null)return;i.status='Resolved';i.res=t.trim().slice(0,300);i.resBy=officer()}
- else if(a==='reopen'){i.status='Open'}
+ else if(a==='res'){if(!can('incres'))return deny('resolve incidents');const t=prompt('How was this resolved?');if(t===null)return;i.status='Resolved';i.res=t.trim().slice(0,300);i.resBy=officer()}
+ else if(a==='reopen'){if(!can('incres'))return deny('reopen incidents');i.status='Open'}
  putItem('inc',i);viewInc(u)}
 
 /* ---- entry check (at the border, arriving with a pass) ---- */
@@ -716,7 +735,7 @@ function viewCit(u){if(lvl()>=2){toast('Records sealed');return}const c=db.find(
 <div class="row" style="margin-top:16px"><button class="btn" data-act="copy" data-v="${esc(c.id)}">Copy ID code</button><button class="btn dg" data-act="wfromcit" data-u="${esc(c.uid)}">Add to watchlist</button><button class="btn" data-act="mclose">Close</button></div>`)}
 
 /* ---- rendering ---- */
-function renderAll(){renderLock();renderAnn();renderStats();renderAlerts();renderLog();renderDir();renderPasses();renderApps();renderEntries();renderWatch();renderInc();if(!$('#v_stats').hidden)renderReport();panicCheck()}
+function renderAll(){renderLock();renderAnn();renderStats();renderAlerts();renderLog();renderDir();renderPasses();renderApps();renderEntries();renderWatch();renderInc();if(!$('#v_stats').hidden)renderReport();if(!$('#v_audit').hidden)renderAudit();if(!$('#v_acc').hidden)renderAcc();accGate();panicCheck()}
 const LV={1:{bar:'Level 1 · Issuing freeze'},2:{bar:'Level 2 · Records sealed'},3:{bar:'Level 3 · Full lockdown'}};
 const SRCN={bcd:'Border Control Department',id:'National Identification Office'};
 let prevLv=0,lkKey='';
@@ -809,7 +828,7 @@ const q=v=>{let s=String(v??'');if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.r
 function dl(name,rows){const b=new Blob(['\ufeff'+rows.join('\r\n')],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 $('#bCsv').onclick=()=>{if(!LOG.length){toast('Nothing to export');return}dl('bcd-checks-'+today()+'.csv',[['Time','Crossing','Code','Name','Result','Officer'].map(q).join(',')].concat(LOG.map(x=>[new Date(x.t).toISOString(),x.dir,x.id,x.name,x.v,x.off].map(q).join(','))))};
 $('#bClr').onclick=()=>{if(!confirm('Clear the check log on this device?'))return;LOG=[];saveLog();renderLog()};
-function passCsv(list){list=list||S.passes;if(!list.length){toast('No passes to export');return}
+function passCsv(list){if(!can('csv'))return deny('export data');list=list||S.passes;if(!list.length){toast('No passes to export');return}audit('Exported passes CSV',list.length+' passes');
  const cols=['num','name','type','purpose','nat','dob','doc','docc','from','until','entries','port','trans','reg','host','stay','phone','group','goods','cond','notes','by'];
  dl('bcd-passes-'+today()+'.csv',[cols.concat(['status','inside','entries used']).map(q).join(',')].concat(list.map(p=>cols.map(k=>q(p[k])).concat([q(pstat(p).v),q(inside(p)?'Yes':'No'),q(entriesN(p))]).join(','))))}
 
@@ -843,8 +862,8 @@ function renderBulk(k){const el=$('#bb_'+k);if(!el)return;const st=selSet[k];[..
 document.addEventListener('change',e=>{const c=e.target;if(!c||!c.classList)return;
  if(c.classList.contains('bsel')){const k=c.dataset.k;c.checked?selSet[k].add(c.dataset.u):selSet[k].delete(c.dataset.u);renderBulk(k)}
  else if(c.classList.contains('ball')){const k=c.dataset.k;if(c.checked)vis[k].forEach(u=>selSet[k].add(u));else selSet[k].clear();document.querySelectorAll('.bsel[data-k="'+k+'"]').forEach(x=>x.checked=c.checked);renderBulk(k)}});
-function putMany(k,items){const n=Date.now();items.forEach(x=>{x.upd=n});saveAll();renderAll();schedulePush()}
-function bulkApply(k){if(sealedGuard())return;const act=($('#ba_'+k)||{}).value,list=S[k].filter(x=>selSet[k].has(x.uid));if(!list.length||!act){toast('Nothing selected');return}
+function putMany(k,items){const n=Date.now();audit('Bulk action on '+items.length+' '+(k==='passes'?'passes':k==='watch'?'watchlist entries':'incidents'),(window.__bulkAct||''));items.forEach(x=>{x.upd=n});saveAll();renderAll();schedulePush()}
+function bulkApply(k){if(!can('bulk'))return deny('use bulk actions');if(sealedGuard())return;const act=($('#ba_'+k)||{}).value,list=S[k].filter(x=>selSet[k].has(x.uid));if(!list.length||!act){toast('Nothing selected');return}
  const N=list.length,done=[];let skip=0;const ok=x=>done.push(x);
  const nm=N+' '+(k==='passes'?'pass'+(N===1?'':'es'):k==='watch'?(N===1?'watchlist entry':'watchlist entries'):'incident'+(N===1?'':'s'));
  if(k==='passes'){
@@ -863,7 +882,7 @@ function bulkApply(k){if(sealedGuard())return;const act=($('#ba_'+k)||{}).value,
   if(act==='resolve'){const r=prompt('Resolution for '+nm+':','Resolved in bulk');if(r===null)return;list.forEach(i=>{if(i.status==='Resolved'){skip++;return}i.status='Resolved';i.res=r.trim().slice(0,300)||'Resolved in bulk';i.resBy=officer();i.ups=(i.ups||[]).concat([{t:Date.now(),off:officer(),x:'Resolved (bulk): '+i.res}]);ok(i)})}
   else if(act==='reopen')list.forEach(i=>{if(i.status!=='Resolved'){skip++;return}i.status='Open';i.ups=(i.ups||[]).concat([{t:Date.now(),off:officer(),x:'Reopened (bulk)'}]);ok(i)});
   else if(act==='upd'){const t=prompt('Update to add to '+nm+':');if(!t||!t.trim())return;list.forEach(i=>{i.ups=(i.ups||[]).concat([{t:Date.now(),off:officer(),x:t.trim().slice(0,400)}]);ok(i)})}}
- selSet[k].clear();if(done.length)putMany(k,done);else renderAll();
+ window.__bulkAct=act;selSet[k].clear();if(done.length)putMany(k,done);else renderAll();
  toast(done.length+' updated'+(skip?' · '+skip+' skipped (not applicable)':''))}
 
 /* ================= STATISTICS ================= */
@@ -912,9 +931,9 @@ function rpHtml(d){const C={g:'#138a4b',b:'#3b7de0',r:'#c8202f',a:'#d98a00'},u=d
 function renderReport(){const el=$('#rp_body');if(!el)return;if(sealedNow()){el.innerHTML='<div class="wn">🔒 Statistics hidden — records sealed during the Level '+lvl()+' lockdown.</div>';return}
  el.innerHTML=rpHtml(rpData())}
 $('#rp_r').onchange=renderReport;
-function rpCsv(){if(sealedGuard())return;const d=rpData();const cols=['Period','Entries','Exits','Applications approved','Applications denied','Entries refused','Passes issued','Incidents filed'];
+function rpCsv(){if(!can('csv'))return deny('export data');if(sealedGuard())return;audit('Exported statistics CSV',$('#rp_r').value);const d=rpData();const cols=['Period','Entries','Exits','Applications approved','Applications denied','Entries refused','Passes issued','Incidents filed'];
  dl('bcd-statistics-'+d.R+'-'+today()+'.csv',[cols.map(q).join(',')].concat(d.keys.map(k=>[kLabel(k,d.unit)+' ('+k+')',d.B.entries[k],d.B.exits[k],d.B.appOk[k],d.B.appNo[k],d.B.entNo[k],d.B.passes[k],d.B.inc[k]].map(q).join(','))))}
-function rpPrint(){if(sealedGuard())return;const d=rpData(),rg=$('#rp_r').selectedOptions[0].textContent;
+function rpPrint(){if(!can('stats'))return deny('print reports');if(sealedGuard())return;audit('Printed statistics report',$('#rp_r').value);const d=rpData(),rg=$('#rp_r').selectedOptions[0].textContent;
  $('#sheet').innerHTML=`<div class="rep"><h1>BORDER CONTROL DEPARTMENT — STATISTICS REPORT</h1><p>Government of Avena · ${esc(rg)} (${fmt(dk(d.t0))} to ${fmt(today())}) · Prepared ${when(Date.now())} by ${esc(officer())}</p>${rpHtml(d)}</div>`;setTimeout(()=>window.print(),200)}
 
 
@@ -956,9 +975,131 @@ function panicAck(u){const a=PKACK();a.add(u);savePK(a);const i=S.inc.find(x=>x.
 function panicClear(u){if(!confirm('End this emergency alert for ALL officers?'))return;const i=S.inc.find(x=>x.uid===u);if(!i)return;const c=JSON.parse(JSON.stringify(i));
  c.status='Resolved';c.res='All clear';c.resBy=officer();c.ups=(c.ups||[]).concat([{t:Date.now(),off:officer(),x:'All clear'}]);putItem('inc',c);toast('Alert ended')}
 
+
+/* ================= ACCOUNTS + AUDIT ================= */
+const RANKS={officer:1,supervisor:2,admin:3},ROLEN={officer:'Officer',supervisor:'Supervisor',admin:'Administrator'};
+const NEED={lock:2,revoke:2,reinstate:2,bulk:2,wedit:2,incres:2,qs:2,stats:2,csv:2,audit:2,accounts:3};
+const accOn=()=>S.acc.length>0;
+function me(){return SES?(S.acc.find(a=>a.uid===SES&&a.on!==false)||null):null}
+const can=p=>{if(!accOn())return true;const m=me();return !!m&&RANKS[m.role]>=(NEED[p]||1)};
+const deny=w=>{const m=me();toast((m?ROLEN[m.role]+'s':'This account')+' can’t '+w+'. Ask a supervisor or administrator.');return false};
+const newSalt=()=>Array.from(crypto.getRandomValues(new Uint8Array(8))).map(x=>x.toString(16).padStart(2,'0')).join('');
+async function masterOk(c){try{return (await hh(String(c||'').trim(),'avena-lockdown-v1'))===MASTER}catch(e){return false}}
+const PINRE=/^\d{6,8}$/,USERRE=/^[a-z0-9._-]{3,20}$/;
+const failGet=()=>{try{return JSON.parse(localStorage.getItem('bcd.fail')||'{"n":0,"until":0}')}catch(e){return{n:0,until:0}}};
+const failSet=v=>{try{localStorage.setItem('bcd.fail',JSON.stringify(v))}catch(e){}};
+/* --- audit --- */
+let audPrev=null,audSq=0;
+function audInit(){if(audPrev!==null)return;const d=devId(),own=S.aud.filter(x=>x.dev===d).sort((a,b)=>(a.sq||0)-(b.sq||0)),l=own[own.length-1];audPrev=l?l.h:'';audSq=Math.max(l?l.sq||0:0,+(function(){try{return localStorage.getItem('bcd.sq')||0}catch(e){return 0}})())}
+const audHash=e=>cy([e.prev,e.sq,e.t,e.u,e.act,e.d,e.dev].join('|'));
+function audit(act,d,o){try{o=o||{};audInit();const m=me(),e={uid:rid(),t:Date.now(),u:o.u!==undefined?o.u:(m?m.user:''),nm:m?m.name:(o.u||(CFG&&CFG.off)||''),role:m?m.role:'',act:String(act).slice(0,80),d:String(d||'').slice(0,300),dev:devId(),prev:audPrev,sq:++audSq};
+ e.h=audHash(e);e.upd=e.t;audPrev=e.h;S.aud.push(e);try{localStorage.setItem('bcd.sq',audSq)}catch(x){}
+ saveAll();schedulePush();if($('#v_audit')&&!$('#v_audit').hidden)renderAudit()}catch(x){}}
+function auditPut(k,old,n){try{
+ if(k==='passes'){if(!old){audit('Pass issued',n.num+' · '+n.name+' · '+n.type);return}const oe=(old.ev||[]).length;(n.ev||[]).slice(oe).forEach(e=>audit('Pass: '+(EVN[e.y]||e.y).toLowerCase(),n.num+' · '+n.name+(e.x?' · '+e.x:'')));return}
+ if(k==='apps'){if(!old)audit(n.kind==='entry'?'Entry check':'Pass application',n.name+' → '+String(n.res).toUpperCase()+((n.reasons||[]).length?' · '+n.reasons.join('; '):''));return}
+ if(k==='watch'){if(!old){audit('Watchlist: added',n.name+' · '+n.lvl+' · '+(n.reason||''));return}if((n.hits||[]).length>(old.hits||[]).length){audit('Watchlist: match scanned',n.name+' · '+(((n.hits||[]).slice(-1)[0]||{}).ref||''));return}
+  if(old.on!==false&&n.on===false)audit('Watchlist: lifted',n.name);else if(old.on===false&&n.on!==false)audit('Watchlist: reactivated',n.name);else audit('Watchlist: edited',n.name);return}
+ if(k==='inc'){if(!old){audit(n.panic?'PANIC ALERT sent':'Incident filed',n.type+' · '+(n.subject||'')+(n.place?' · '+n.place:''));return}
+  if(old.status!==n.status){audit(n.status==='Resolved'?(n.panic?'Panic alert ended':'Incident resolved'):'Incident reopened',n.type+' · '+(n.subject||'')+(n.res?' · '+n.res:''));return}
+  if((n.ups||[]).length>(old.ups||[]).length)audit(n.panic?'Panic acknowledged':'Incident update',n.type+' · '+(((n.ups||[]).slice(-1)[0]||{}).x||''));return}
+ if(k==='qs'){audit('Screening question changed',n.text||n.q||'');return}
+ if(k==='lk'){audit(n.on?'BCD lockdown started':'BCD lockdown released',n.on?'Level '+n.lvl+' · by '+(n.by||''):'')}
+ }catch(e){}}
+function audVerify(){const by={};S.aud.forEach(e=>(by[e.dev]=by[e.dev]||[]).push(e));const bad=[];let n=0;
+ Object.values(by).forEach(l=>{l.sort((a,b)=>(a.sq||0)-(b.sq||0));l.forEach((e,i)=>{n++;if(e.h!==audHash(e))bad.push([e,'edited']);else if(i>0&&(e.prev!==l[i-1].h||e.sq!==(l[i-1].sq||0)+1))bad.push([e,'earlier entry missing or changed'])})});return{n,bad}}
+function audVerifyUI(){const r=audVerify(),el=$('#aud_v');el.className=r.bad.length?'wn':'ok';el.innerHTML=r.bad.length?'⚠ '+r.bad.length+' of '+r.n+' entries look altered or have gaps before them:<br>'+r.bad.slice(0,6).map(([e,w])=>when(e.t)+' · '+esc(e.act)+' — '+w).map(x=>esc(x)===x?x:x).join('<br>'):'✔ All '+r.n+' entries are intact.'}
+function renderAudit(){const b=$('#audb');if(!b)return;if(sealedNow()){b.innerHTML=sealedRow(6);return}const q=($('#aud_q').value||'').toLowerCase();
+ const rows=S.aud.slice().sort((a,b)=>b.t-a.t||(b.sq||0)-(a.sq||0)).filter(e=>!q||[e.nm,e.u,e.act,e.d,e.role].join(' ').toLowerCase().includes(q)).slice(0,300);
+ b.innerHTML=rows.length?rows.map(e=>`<tr><td>${when(e.t)}</td><td><b>${esc(e.nm)||'—'}</b>${e.u&&e.u!==e.nm?'<br><span class="mu">'+esc(e.u)+'</span>':''}</td><td>${esc(ROLEN[e.role]||e.role||'—')}</td><td>${esc(e.act)}</td><td style="white-space:normal;max-width:380px">${esc(e.d)||'—'}</td><td class="mono">${esc(String(e.dev).slice(0,4))}</td></tr>`).join(''):'<tr><td colspan="6" class="mu">Nothing recorded yet.</td></tr>'}
+$('#aud_q').oninput=renderAudit;
+function audCsv(){if(!can('csv'))return deny('export data');if(sealedGuard())return;audit('Exported audit log CSV',S.aud.length+' entries');
+ dl('bcd-audit-'+today()+'.csv',[['time','user','name','role','action','detail','device','seq'].map(q).join(',')].concat(S.aud.slice().sort((a,b)=>a.t-b.t).map(e=>[new Date(e.t).toISOString(),e.u,e.nm,e.role,e.act,e.d,e.dev,e.sq].map(q).join(','))))}
+/* --- gate --- */
+function gateHtml(m){const top=`<div class="ac"><svg><use href="#flag"/></svg><h1>BORDER CONTROL DEPARTMENT</h1>`,pn=`<div style="margin-top:18px"><button class="pbtn" title="Press and hold for 2 seconds">🚨 HOLD FOR PANIC ALERT</button></div></div>`;
+ if(m==='wait')return top+`<div class="mu" style="margin:10px 0 14px">Checking officer accounts…<br>If this stays here, connect to the internet once so this device can get the account list.</div><button class="btn" data-act="accretry">Try again</button>`+pn;
+ if(m==='rec')return top+`<div class="mu" style="margin:8px 0">Recovery — needs the lockdown authorization code. Resets a PIN, or creates an administrator if the username doesn’t exist.</div><input type="password" id="ac_code" placeholder="Authorization code" autocomplete="off"><input type="text" id="ac_u" placeholder="Username" autocapitalize="off" autocomplete="off"><input type="password" id="ac_p" inputmode="numeric" placeholder="New PIN (6–8 digits)" maxlength="8" autocomplete="off"><input type="password" id="ac_p2" inputmode="numeric" placeholder="Repeat new PIN" maxlength="8" autocomplete="off"><div class="er" id="ac_e" style="margin:8px 0"></div><div class="row" style="justify-content:center"><button class="btn pr" data-act="acrecgo">Reset and sign in</button><button class="btn" data-act="acback">Back</button></div></div>`;
+ return top+`<div class="mu" style="margin:4px 0 8px;letter-spacing:2px;text-transform:uppercase">Officer sign-in</div><input type="text" id="ac_u" placeholder="Username" autocapitalize="off" autocomplete="username"><input type="password" id="ac_p" inputmode="numeric" placeholder="PIN" maxlength="8" autocomplete="current-password"><div class="er" id="ac_e" style="margin:8px 0"></div><button class="btn pr" data-act="aclogin" style="width:100%">Sign in</button><div style="margin-top:12px"><button class="btn sm" data-act="acrec">Forgot PIN or locked out?</button></div>`+pn}
+function accGate(){const g=$('#acct');if(!g)return;
+ const bar=$('#accbar'),bA=$('#bAcct');
+ if(!CFG){g.classList.remove('on');g.dataset.m='';bar.hidden=true;bA.hidden=true;return}
+ const waiting=!S.acc.length&&PS()&&!pDone;
+ if(waiting){if(g.dataset.m!=='wait'){g.innerHTML=gateHtml('wait');g.dataset.m='wait'}g.classList.add('on');return}
+ if(!accOn()){g.classList.remove('on');g.dataset.m='';bar.hidden=false;bA.hidden=true;accNav();return}
+ bar.hidden=true;
+ if(me()){g.classList.remove('on');g.dataset.m='';const m=me();bA.hidden=false;bA.textContent='👤 '+m.name+' · '+ROLEN[m.role];accNav();
+  [['stats','#v_stats'],['audit','#v_audit'],['accounts','#v_acc']].forEach(([p,v])=>{if(!$(v).hidden&&!can(p))tab('verify')});return}
+ if(SES){SES=null;try{sessionStorage.removeItem('bcd.ses')}catch(e){}}
+ bA.hidden=true;accNav();
+ if(g.dataset.m==='rec'&&g.classList.contains('on'))return;
+ if(g.dataset.m!=='login'){g.innerHTML=gateHtml('login');g.dataset.m='login';setTimeout(()=>{const u=$('#ac_u');if(u)u.focus()},50)}
+ g.classList.add('on');if(ckOn)ckClose()}
+function accNav(){$('#n_stats').hidden=!can('stats');$('#n_audit').hidden=!can('audit')||!1;$('#n_acc').hidden=!(accOn()&&can('accounts'))}
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.closest&&e.target.closest('#acct')){const g=$('#acct');if(g.dataset.m==='login')accLogin();else if(g.dataset.m==='rec')accRecover()}});
+async function accLogin(){const e=$('#ac_e');e.textContent='';if(!window.crypto||!crypto.subtle){e.textContent='Sign-in needs a secure (https) page.';return}
+ const u=$('#ac_u').value.trim().toLowerCase(),p=$('#ac_p').value,F=failGet();
+ if(Date.now()<F.until){e.textContent='Too many wrong attempts. Try again in '+Math.ceil((F.until-Date.now())/60000)+' min.';return}
+ const a=S.acc.find(x=>x.user===u);let ok=false;if(a&&a.on!==false&&PINRE.test(p))ok=(await hh(p,a.salt))===a.ph;
+ if(!ok){F.n++;if(F.n>=5){F.until=Date.now()+5*60e3;F.n=0}failSet(F);audit('Failed sign-in','username “'+u.slice(0,30)+'”',{u:u.slice(0,30)});e.textContent=a&&a.on===false?'This account is disabled. Ask an administrator.':'Wrong username or PIN.';$('#ac_p').value='';return}
+ failSet({n:0,until:0});SES=a.uid;try{sessionStorage.setItem('bcd.ses',a.uid)}catch(x){}
+ audit('Signed in','');const g=$('#acct');g.classList.remove('on');g.dataset.m='';renderAll();toast('Signed in as '+a.name);if(a.must)pinChange(true)}
+async function accRecover(){const e=$('#ac_e');e.textContent='';const u=$('#ac_u').value.trim().toLowerCase(),p=$('#ac_p').value;
+ if(!(await masterOk($('#ac_code').value))){e.textContent='Authorization code not recognised.';return}
+ if(!USERRE.test(u)){e.textContent='Username: 3–20 letters, digits, . _ -';return}
+ if(!PINRE.test(p)){e.textContent='PIN must be 6–8 digits.';return}if(p!==$('#ac_p2').value){e.textContent='The two PINs don’t match.';return}
+ const salt=newSalt(),ph=await hh(p,salt);let a=S.acc.find(x=>x.user===u),made=false;
+ if(a)a={...a,salt,ph,on:true,must:false};else{a={uid:rid(),user:u,name:u,role:'admin',salt,ph,on:true,must:false,t:Date.now(),by:'recovery'};made=true}
+ SES=a.uid;try{sessionStorage.setItem('bcd.ses',a.uid)}catch(x){}putItem('acc',a);audit('Recovery with authorization code',(made?'created administrator ':'reset PIN for ')+u);
+ failSet({n:0,until:0});const g=$('#acct');g.classList.remove('on');g.dataset.m='';renderAll();toast('Signed in as '+a.name)}
+function accOut(){audit('Signed out','');SES=null;try{sessionStorage.removeItem('bcd.ses')}catch(e){}closeM();$('#acct').dataset.m='';renderAll()}
+/* --- first-time setup --- */
+function accSetupForm(){openM(`<h2 style="margin:0 0 8px;letter-spacing:3px">SET UP OFFICER ACCOUNTS</h2><p class="mu" style="margin:0 0 12px">This creates the first administrator. Afterwards every officer must sign in with their own username and PIN on every device. Needs the lockdown authorization code.</p>
+<div class="fg"><div class="w"><div class="lab">Authorization code</div><input type="password" id="ac_code" autocomplete="off"></div><div><div class="lab">Your full name</div><input type="text" id="ac_n" value="${esc(CFG&&CFG.off)}"></div><div><div class="lab">Username</div><input type="text" id="ac_un" autocapitalize="off" placeholder="e.g. jsmith"></div><div><div class="lab">PIN (6–8 digits)</div><input type="password" id="ac_pin" inputmode="numeric" maxlength="8"></div><div><div class="lab">Repeat PIN</div><input type="password" id="ac_pin2" inputmode="numeric" maxlength="8"></div></div>
+<div class="er" id="ac_e" style="margin-top:8px"></div><div class="row"><button class="btn gn" data-act="acsetupgo">Create administrator</button><button class="btn" data-act="mclose">Cancel</button></div>`)}
+async function accSetupGo(){const e=$('#ac_e');e.textContent='';const n=$('#ac_n').value.trim(),u=$('#ac_un').value.trim().toLowerCase(),p=$('#ac_pin').value;
+ if(!window.crypto||!crypto.subtle){e.textContent='Needs a secure (https) page.';return}
+ if(!(await masterOk($('#ac_code').value))){e.textContent='Authorization code not recognised.';return}
+ if(n.length<2){e.textContent='Enter your full name.';return}if(!USERRE.test(u)){e.textContent='Username: 3–20 letters, digits, . _ -';return}
+ if(!PINRE.test(p)){e.textContent='PIN must be 6–8 digits.';return}if(p!==$('#ac_pin2').value){e.textContent='The two PINs don’t match.';return}
+ if(accOn()){e.textContent='Accounts already exist.';return}
+ const salt=newSalt(),a={uid:rid(),user:u,name:n,role:'admin',salt,ph:await hh(p,salt),on:true,must:false,t:Date.now(),by:n};
+ SES=a.uid;try{sessionStorage.setItem('bcd.ses',a.uid)}catch(x){}putItem('acc',a);audit('Officer accounts enabled','first administrator: '+u);closeM();renderAll();toast('Accounts enabled — you are signed in as '+n)}
+/* --- admin: manage accounts --- */
+function renderAcc(){const b=$('#accb');if(!b)return;const rows=S.acc.slice().sort((a,b)=>RANKS[b.role]-RANKS[a.role]||a.name.localeCompare(b.name)),m=me();
+ b.innerHTML=rows.length?rows.map(a=>`<tr><td><b>${esc(a.name)}</b>${m&&m.uid===a.uid?' <span class="mu">(you)</span>':''}</td><td class="mono">${esc(a.user)}</td><td>${ROLEN[a.role]}</td><td><span class="tag ${a.on===false?'x':''}">${a.on===false?'DISABLED':'ACTIVE'}</span>${a.must?' <span class="tag w">MUST CHANGE PIN</span>':''}</td><td><div class="row"><button class="btn sm" data-act="acedit" data-u="${esc(a.uid)}">Edit</button><button class="btn sm" data-act="acpin" data-u="${esc(a.uid)}">Reset PIN</button><button class="btn sm" data-act="actog" data-u="${esc(a.uid)}">${a.on===false?'Enable':'Disable'}</button></div></td></tr>`).join(''):'<tr><td colspan="5" class="mu">No accounts yet.</td></tr>'}
+const adminsLeft=ex=>S.acc.filter(a=>a.role==='admin'&&a.on!==false&&a.uid!==ex).length;
+let editA='';
+function accForm(u){if(!can('accounts'))return deny('manage accounts');const a=u?S.acc.find(x=>x.uid===u):null;editA=u||'';
+ openM(`<h2 style="margin:0 0 12px;letter-spacing:3px">${a?'EDIT ACCOUNT':'NEW ACCOUNT'}</h2><div class="fg"><div><div class="lab">Full name</div><input type="text" id="ac_n" value="${esc(a&&a.name)}"></div><div><div class="lab">Username</div><input type="text" id="ac_un" value="${esc(a&&a.user)}" ${a?'disabled':''} autocapitalize="off" placeholder="e.g. jsmith"></div><div><div class="lab">Role</div><select id="ac_r">${Object.keys(ROLEN).map(r=>`<option value="${r}" ${a&&a.role===r?'selected':''}>${ROLEN[r]}</option>`).join('')}</select></div>${a?'':'<div><div class="lab">Temporary PIN (6–8 digits)</div><input type="text" id="ac_pin" inputmode="numeric" maxlength="8"></div>'}</div>${a?'':'<p class="mu" style="margin:8px 0 0">The officer will be asked to choose their own PIN the first time they sign in.</p>'}<div class="er" id="ac_e" style="margin-top:8px"></div><div class="row"><button class="btn gn" data-act="acsave">Save</button><button class="btn" data-act="mclose">Cancel</button></div>`)}
+async function accSave(){if(!can('accounts'))return deny('manage accounts');const e=$('#ac_e');e.textContent='';const n=$('#ac_n').value.trim(),r=$('#ac_r').value;
+ if(n.length<2){e.textContent='Enter a name.';return}
+ if(editA){const a=S.acc.find(x=>x.uid===editA);if(!a)return;if(a.role==='admin'&&r!=='admin'&&!adminsLeft(a.uid)){e.textContent='There must be at least one active administrator.';return}
+  const old=a.role;putItem('acc',{...a,name:n,role:r});audit('Account changed',a.user+(old!==r?' · role '+ROLEN[old]+' → '+ROLEN[r]:'')+(a.name!==n?' · renamed to '+n:''));closeM();return}
+ const u=$('#ac_un').value.trim().toLowerCase(),p=$('#ac_pin').value;
+ if(!USERRE.test(u)){e.textContent='Username: 3–20 letters, digits, . _ -';return}if(S.acc.some(x=>x.user===u)){e.textContent='That username is taken.';return}
+ if(!PINRE.test(p)){e.textContent='PIN must be 6–8 digits.';return}
+ const salt=newSalt();putItem('acc',{uid:rid(),user:u,name:n,role:r,salt,ph:await hh(p,salt),on:true,must:true,t:Date.now(),by:officer()});audit('Account created',u+' · '+ROLEN[r]);closeM();toast('Account created. Give the officer their username and temporary PIN.')}
+function accToggle(u){if(!can('accounts'))return deny('manage accounts');const a=S.acc.find(x=>x.uid===u);if(!a)return;const m=me();
+ if(a.on!==false){if(m&&m.uid===a.uid){toast('You can’t disable your own account');return}if(a.role==='admin'&&!adminsLeft(a.uid)){toast('There must be at least one active administrator');return}if(!confirm('Disable '+a.name+'? They are signed out immediately.'))return}
+ putItem('acc',{...a,on:a.on===false});audit(a.on===false?'Account enabled':'Account disabled',a.user)}
+let pinA='';
+function accPinForm(u){if(!can('accounts'))return deny('manage accounts');const a=S.acc.find(x=>x.uid===u);if(!a)return;pinA=u;
+ openM(`<h2 style="margin:0 0 8px;letter-spacing:3px">RESET PIN</h2><p class="mu" style="margin:0 0 10px">${esc(a.name)} (${esc(a.user)}) will choose a new PIN at their next sign-in.</p><div class="lab">Temporary PIN (6–8 digits)</div><input type="text" id="ac_pin" inputmode="numeric" maxlength="8"><div class="er" id="ac_e" style="margin-top:8px"></div><div class="row"><button class="btn gn" data-act="acpinsave">Reset PIN</button><button class="btn" data-act="mclose">Cancel</button></div>`)}
+async function accPinSave(){if(!can('accounts'))return;const e=$('#ac_e'),p=$('#ac_pin').value,a=S.acc.find(x=>x.uid===pinA);if(!a)return;if(!PINRE.test(p)){e.textContent='PIN must be 6–8 digits.';return}
+ const salt=newSalt();putItem('acc',{...a,salt,ph:await hh(p,salt),must:true});audit('PIN reset',a.user);closeM();toast('PIN reset. Give the officer the temporary PIN.')}
+/* --- own account --- */
+function myAcct(){const m=me();if(!m)return;openM(`<h2 style="margin:0 0 10px;letter-spacing:3px">MY ACCOUNT</h2><div class="rg" style="margin-bottom:14px">${R('Name',m.name)}${R('Username',m.user)}${R('Role',ROLEN[m.role])}</div><div class="row"><button class="btn" data-act="acpc">Change PIN</button><button class="btn dg" data-act="acout">Sign out</button><button class="btn" data-act="mclose">Close</button></div>`)}
+function pinChange(forced){const m=me();if(!m)return;openM(`<h2 style="margin:0 0 8px;letter-spacing:3px">${forced?'CHOOSE YOUR OWN PIN':'CHANGE PIN'}</h2>${forced?'<p class="mu" style="margin:0 0 10px">Your PIN was set by an administrator. Choose a new one that only you know.</p>':'<div class="lab">Current PIN</div><input type="password" id="pc_o" inputmode="numeric" maxlength="8">'}<div class="lab" style="margin-top:8px">New PIN (6–8 digits)</div><input type="password" id="pc_n" inputmode="numeric" maxlength="8"><div class="lab" style="margin-top:8px">Repeat new PIN</div><input type="password" id="pc_n2" inputmode="numeric" maxlength="8"><div class="er" id="pc_e" style="margin-top:8px"></div><div class="row"><button class="btn gn" data-act="acpcgo" data-f="${forced?1:0}">Save PIN</button>${forced?'':'<button class="btn" data-act="mclose">Cancel</button>'}</div>`);pcForced=!!forced}
+let pcForced=false;
+async function pinChangeGo(){const m=me();if(!m)return;const e=$('#pc_e'),n=$('#pc_n').value;e.textContent='';
+ if(!pcForced&&(await hh($('#pc_o').value,m.salt))!==m.ph){e.textContent='Current PIN is wrong.';return}
+ if(!PINRE.test(n)){e.textContent='PIN must be 6–8 digits.';return}if(n!==$('#pc_n2').value){e.textContent='The two PINs don’t match.';return}
+ const salt=newSalt();putItem('acc',{...m,salt,ph:await hh(n,salt),must:false});audit('PIN changed','');closeM();toast('PIN changed')}
+$('#bAcct').onclick=myAcct;
+
 /* ---- navigation + click handling ---- */
-const TABS=['verify','scr','entry','pass','watch','inc','dir','stats','log'];
-function tab(n){TABS.forEach(t=>{$('#v_'+t).hidden=t!==n;$('#n_'+t).classList.toggle('on',t===n)});if(n==='dir')renderDir();if(n==='scr'&&!$('#sc_name'))renderScrForm();if(n==='log')renderLog();if(n==='stats')renderReport()}
+const TABS=['verify','scr','entry','pass','watch','inc','dir','stats','audit','acc','log'];
+function tab(n){if((n==='stats'&&!can('stats'))||(n==='audit'&&!can('audit'))||(n==='acc'&&!can('accounts'))){deny('open that page');return}TABS.forEach(t=>{$('#v_'+t).hidden=t!==n;$('#n_'+t).classList.toggle('on',t===n)});if(n==='dir')renderDir();if(n==='scr'&&!$('#sc_name'))renderScrForm();if(n==='log')renderLog();if(n==='stats')renderReport();if(n==='audit')renderAudit();if(n==='acc')renderAcc()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b){if(e.target.id==='ov')closeM();return}
  const a=b.dataset.act,u=b.dataset.u;if(b.tagName==='A')e.preventDefault();
  if(a==='tab')tab(b.dataset.v);
@@ -972,6 +1113,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
  else if(a==='prevoke')passAct('revoke',u);else if(a==='preinstate')passAct('reinstate',u);else if(a==='pprint')passAct('print',u);
  else if(a==='pinc'){const p=S.passes.find(x=>x.uid===u);iform({subject:p?p.name:'',ref:p?p.num:''})}
  else if(a==='pcsv')passCsv();
+ else if(a==='acsetup')accSetupForm();else if(a==='acsetupgo')accSetupGo();else if(a==='aclogin')accLogin();else if(a==='acrec'){$('#acct').dataset.m='rec';$('#acct').innerHTML=gateHtml('rec')}else if(a==='acback'){$('#acct').dataset.m='';accGate()}else if(a==='acrecgo')accRecover();else if(a==='accretry'){if(PS())pPull(true)}
+ else if(a==='acnew')accForm();else if(a==='acedit')accForm(u);else if(a==='acsave')accSave();else if(a==='actog')accToggle(u);else if(a==='acpin')accPinForm(u);else if(a==='acpinsave')accPinSave();
+ else if(a==='acme')myAcct();else if(a==='acout')accOut();else if(a==='acpc')pinChange(false);else if(a==='acpcgo')pinChangeGo();
+ else if(a==='audver')audVerifyUI();else if(a==='audcsv')audCsv();
  else if(a==='bapply')bulkApply(b.dataset.k);else if(a==='bclear'){selSet[b.dataset.k].clear();renderAll()}
  else if(a==='rpcsv')rpCsv();else if(a==='rpprint')rpPrint();
  else if(a==='sceval')evaluate();
@@ -997,14 +1142,14 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
  else if(a==='qadd'){const d=document.createElement('div');d.innerHTML=qRow({uid:'n'+rid(),text:'',bad:'Yes',sev:'critical',on:true});$('#qm').appendChild(d.firstElementChild)}
  else if(a==='qsave')saveQs();
  else if(a==='wnew')wform();
- else if(a==='wedit'){const w=S.watch.find(x=>x.uid===u);if(w)wform(w,w.uid)}
+ else if(a==='wedit'){if(!can('wedit'))return deny('edit the watchlist');const w=S.watch.find(x=>x.uid===u);if(w)wform(w,w.uid)}
  else if(a==='wpick'){const c=db.find(x=>x.uid===u);if(c){$('#wf_name').value=c.name||'';$('#wf_dob').value=c.dob||'';$('#wf_idc').value=c.id||'';$('#wf_q').value='';$('#wf_res').innerHTML=''}}
  else if(a==='wfromcit'){const c=db.find(x=>x.uid===u);if(c){closeM();wform({name:c.name,dob:c.dob,idc:c.id});tab('watch')}}
  else if(a==='wfrompass'){const p=S.passes.find(x=>x.uid===u);if(p){closeM();wform({name:p.name,dob:p.dob,pass:p.num,doc:p.doc});tab('watch')}}
  else if(a==='wlack'){$('#wl').classList.remove('on');$('#wl').innerHTML='';if(ckOn)$('#ckin').focus()}
  else if(a==='wlinc'){const L=wlLast;$('#wl').classList.remove('on');$('#wl').innerHTML='';if(L)iform({type:'Suspicious activity',sev:L.hits.some(w=>w.lvl==='Ban')?'High':'Medium',subject:L.subj.name||'',ref:L.subj.ref||'',desc:'Watchlist hit ('+(L.subj.where||'')+'): '+L.hits.map(w=>w.name+' — '+w.reason).join('; ')})}
  else if(a==='wsave')saveWatch();
- else if(a==='wlift'||a==='wreact'){const w=S.watch.find(x=>x.uid===u);if(w){putItem('watch',{...w,on:a==='wreact'});toast(a==='wlift'?'Lifted from the watchlist':'Reactivated')}}
+ else if(a==='wlift'||a==='wreact'){if(!can('wedit'))return deny('change watchlist entries');const w=S.watch.find(x=>x.uid===u);if(w){putItem('watch',{...w,on:a==='wreact'});toast(a==='wlift'?'Lifted from the watchlist':'Reactivated')}}
  else if(a==='inew')iform();
  else if(a==='isave')saveInc();
  else if(a==='iview')viewInc(u);
@@ -1049,7 +1194,7 @@ $('#g_cp').onclick=()=>cp($('#g_code').value,'Setup code copied');$('#g_cl').onc
 /* ---- BCD lockdown (start / release) ---- */
 const MASTER='f69b8ed975b856e68aae360820a43eb0e09b40ee51f9f368e1847086cff387e1';
 const hh=async(t,salt)=>{const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(t),'PBKDF2',false,['deriveBits']),b=await crypto.subtle.deriveBits({name:'PBKDF2',salt:new TextEncoder().encode(salt),iterations:100000,hash:'SHA-256'},k,256);return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')};
-function lkForm(){openM(`<h2 style="margin:0 0 10px;letter-spacing:3px;color:#ff8a8a">INITIATE BCD LOCKDOWN</h2><div class="mu" style="margin-bottom:10px">${PS()?'Applies on every BCD device that shares the BCD database (within about a minute).':'⚠ The BCD database is not connected, so this lockdown only applies on this device.'}</div>
+function lkForm(){if(!can('lock'))return deny('start lockdowns');openM(`<h2 style="margin:0 0 10px;letter-spacing:3px;color:#ff8a8a">INITIATE BCD LOCKDOWN</h2><div class="mu" style="margin-bottom:10px">${PS()?'Applies on every BCD device that shares the BCD database (within about a minute).':'⚠ The BCD database is not connected, so this lockdown only applies on this device.'}</div>
 <div class="fg"><div class="w"><div class="lab">Lockdown level</div><select id="lf_lv"><option value="1">Level 1 — Issuing freeze (no new applications, passes, edits, extensions or printing)</option><option value="2">Level 2 — Records sealed (+ records hidden, new entries suspended)</option><option value="3" selected>Level 3 — Full lockdown (everything suspended)</option></select></div>
 <div class="w"><div class="lab">Authorization code</div><input type="password" id="lf_code" autocomplete="off"></div>
 <div class="w"><div class="lab">Your name (shown on the lockdown screen)</div><input type="text" id="lf_name" value="${esc(officer())}"></div>
@@ -1066,7 +1211,7 @@ async function lkActivate(){const e=$('#lf_e'),n=+$('#lf_lv').value,name=$('#lf_
  const salt=Array.from(crypto.getRandomValues(new Uint8Array(8))).map(x=>x.toString(16)).join(''),rel=await hh(pin,salt);
  closeM();putItem('lk',{uid:'lock',on:true,lvl:n,by:name,salt,rel,t:Date.now()});toast('BCD lockdown activated')}
 let badPin=0,waitPin=0;
-async function releaseBcd(pin,err){const d=bcdDoc();if(!d.on)return true;
+async function releaseBcd(pin,err){const d=bcdDoc();if(!d.on)return true;if(!can('lock')){deny('release lockdowns');return false}
  if(Date.now()<waitPin){err.textContent='Too many attempts — wait a few seconds.';return false}
  let ok=false;try{ok=!!d.rel&&(await hh(pin,d.salt||''))===d.rel}catch(x){err.textContent='Release needs a secure (https) page.';return false}
  if(!ok){badPin++;if(badPin>=3){waitPin=Date.now()+10000;badPin=0}err.textContent='Incorrect release PIN. Only the person who started the lockdown can end it.';return false}
