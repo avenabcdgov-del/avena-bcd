@@ -113,6 +113,8 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px;bord
 #acct .ac{background:var(--pn);border:1px solid var(--ln);border-radius:14px;padding:26px;max-width:400px;width:100%;text-align:center}
 #acct .ac svg{width:70px;height:46px;border-radius:3px}#acct .ac h1{font-size:20px;letter-spacing:4px;margin:10px 0 2px}#acct .ac input{margin-top:8px;text-align:center}
 #accbar{background:#10283f;border-bottom:1px solid var(--bl);padding:8px 20px;font-size:14px;text-align:center}
+#bcbar{display:grid;gap:1px}.bcm{padding:9px 20px;font-size:15px;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;background:#10283f;border-bottom:1px solid var(--bl)}.bcm.warn{background:#7a4a00;border-color:#b86e00}.bcm.crit{background:#7a0c18;border-color:#ff4a5c}
+.adm{margin-top:18px;border-top:1px solid var(--ln);padding-top:14px}.adm h3{margin:0 0 6px;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--mu)}
 #toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0));transform:translate(-50%,30px);background:#1b2634;border:1px solid var(--ln);padding:10px 18px;border-radius:8px;opacity:0;transition:.3s;pointer-events:none;z-index:99}#toast.on{opacity:1;transform:translate(-50%,0)}
 /* visitor pass card: 856x540 design px (85.6x54 mm at 10px/mm) */
 .pcard{position:relative;width:856px;height:540px;border-radius:32px;overflow:hidden;color:#14202e;font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;background:linear-gradient(135deg,#fbfaf5,#e9efe9 55%,#e1e8f3);text-align:left;box-shadow:0 12px 30px #0006}
@@ -164,6 +166,7 @@ body{background:#fff}
 
 <header><div class="hw"><svg><use href="#flag"/></svg><div><h1>BORDER CONTROL DEPARTMENT</h1><p>Government of Avena · BCD · Authorized officers only</p></div><span class="sp"></span><span class="chip" id="chip">Not connected</span><button class="pbtn" id="bPanic" title="Press and hold for 2 seconds">🚨 PANIC</button><button class="btn" id="bInst" hidden>⬇ Install app</button><button class="btn" id="bRefresh">↻ Refresh</button><button class="btn" id="bCk">⌖ Checkpoint Mode</button><button class="btn" id="bLock" style="border-color:#c8202f;color:#ff8a8a">🔒 Lockdown</button><button class="btn" id="bAcct" hidden></button><button class="btn" id="bSet">Settings</button></div></header>
 <div id="offbar" hidden></div>
+<div id="bcbar" hidden></div>
 <div id="accbar" hidden>Officer accounts are not set up — anyone with the passphrase can use this app. <button class="btn sm pr" data-act="acsetup">Set up accounts</button></div>
 <div id="lvbar"><span id="lvt"></span><button class="btn" id="lvrel" hidden>Release</button></div>
 <nav>
@@ -176,7 +179,7 @@ body{background:#fff}
 <button class="btn" id="n_dir" data-act="tab" data-v="dir">Citizen ID codes</button>
 <button class="btn" id="n_stats" data-act="tab" data-v="stats">Statistics</button>
 <button class="btn" id="n_audit" data-act="tab" data-v="audit" hidden>Audit log</button>
-<button class="btn" id="n_acc" data-act="tab" data-v="acc" hidden>Accounts</button>
+<button class="btn" id="n_acc" data-act="tab" data-v="acc" hidden>Admin</button>
 <button class="btn" id="n_log" data-act="tab" data-v="log">Activity log</button></nav>
 
 <!-- VERIFY -->
@@ -259,7 +262,12 @@ body{background:#fff}
 <main id="v_acc" hidden>
 <section class="pnl full"><div class="row" style="margin-bottom:12px"><h2 style="margin:0">Officer accounts</h2><span class="sp"></span><button class="btn gn" data-act="acnew">+ New account</button></div>
 <p class="mu" style="margin:0 0 12px"><b>Officer</b>: screening, passes, entry checks, incidents, adding to the watchlist. <b>Supervisor</b>: also revoke/reinstate, bulk actions, edit or lift watchlist entries, resolve incidents, lockdowns, screening questions, statistics, exports, audit log. <b>Administrator</b>: also manages accounts.</p>
-<div class="tw"><table><thead><tr><th>Name</th><th>Username</th><th>Role</th><th>Status</th><th></th></tr></thead><tbody id="accb"></tbody></table></div></section>
+<div class="tw"><table><thead><tr><th>Name</th><th>Username</th><th>Role</th><th>Status</th><th>Last sign-in</th><th></th></tr></thead><tbody id="accb"></tbody></table></div>
+<div class="adm"><h3>Broadcast message to all officers</h3><p class="mu" style="margin:0 0 8px">Shows as a banner on every signed-in device until it expires or you end it (up to about 15 seconds to arrive).</p>
+<div class="fg"><div class="w"><input type="text" id="bc_t" maxlength="240" placeholder="e.g. Heightened checks on the north road until 18:00"></div><div><select id="bc_s"><option value="info">Notice</option><option value="warn">Warning</option><option value="crit">Urgent</option></select></div><div><select id="bc_d"><option value="1">Lasts 1 hour</option><option value="8" selected>Lasts 8 hours</option><option value="24">Lasts 24 hours</option><option value="168">Lasts 7 days</option></select></div></div>
+<div class="row" style="margin-top:8px"><button class="btn gn" data-act="bcsend">Send to all officers</button></div><div id="bc_l" style="margin-top:10px"></div></div>
+<div class="adm"><h3>Session security</h3><div class="row"><span>Auto sign-out after</span><select id="idle_s" style="max-width:170px"><option value="0">Never</option><option value="5">5 minutes idle</option><option value="10">10 minutes idle</option><option value="15">15 minutes idle</option><option value="30">30 minutes idle</option><option value="60">60 minutes idle</option></select><span class="sp"></span><button class="btn dg" data-act="kickall">Sign out everyone else now</button></div><p class="mu" style="margin:8px 0 0">Idle sign-out is skipped while Checkpoint Mode is open. Use “Sign out” on an account row to remove one person.</p></div>
+<div class="adm"><h3>Backup and restore</h3><div class="row"><button class="btn" data-act="bkdl">Download encrypted backup</button><button class="btn" data-act="bkup">Restore from backup…</button><input type="file" id="bk_f" accept=".bcdbackup,.json" hidden></div><p class="mu" style="margin:8px 0 0">The backup holds all BCD data (passes, applications, watchlist, incidents, accounts, audit log) encrypted with a passphrase you choose. Restoring merges it in — newer records win and nothing is deleted.</p></div></section>
 </main>
 
 <main id="v_log" hidden>
@@ -345,10 +353,10 @@ async function unseal(d,pw){return JSON.parse(new TextDecoder().decode(await cry
 async function seal(o,pw){const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},await dkey(pw,salt),new TextEncoder().encode(JSON.stringify(o)));return{s:b64(salt),i:b64(iv),c:b64(ct)}}
 
 /* ---- state ---- */
-const KEYS=['passes','apps','watch','inc','qs','lk','acc','aud'];
+const KEYS=['passes','apps','watch','inc','qs','lk','acc','aud','cfg','bc'];
 const selSet={passes:new Set(),watch:new Set(),inc:new Set()},vis={passes:[],watch:[],inc:[]};
-const S={passes:[],apps:[],watch:[],inc:[],qs:[],lk:[],acc:[],aud:[]};
-let SES=null,pDone=false;try{SES=sessionStorage.getItem('bcd.ses')}catch(e){}
+const S={passes:[],apps:[],watch:[],inc:[],qs:[],lk:[],acc:[],aud:[],cfg:[],bc:[]};
+let SES=null,SEST=0,pDone=false;try{SES=sessionStorage.getItem('bcd.ses');SEST=+sessionStorage.getItem('bcd.sest')||0}catch(e){}
 KEYS.forEach(k=>{try{S[k]=JSON.parse(localStorage.getItem('bcd.'+k)||'[]')}catch(e){}});
 const saveAll=()=>{try{KEYS.forEach(k=>localStorage.setItem('bcd.'+k,JSON.stringify(S[k])))}catch(e){toast('Browser storage is full')}};
 let CFG=null,db=[],LK={on:false},ann=[],etag=null,loaded=false,pollT=0,busy=false,lkT=0,lastErr='';
@@ -735,7 +743,7 @@ function viewCit(u){if(lvl()>=2){toast('Records sealed');return}const c=db.find(
 <div class="row" style="margin-top:16px"><button class="btn" data-act="copy" data-v="${esc(c.id)}">Copy ID code</button><button class="btn dg" data-act="wfromcit" data-u="${esc(c.uid)}">Add to watchlist</button><button class="btn" data-act="mclose">Close</button></div>`)}
 
 /* ---- rendering ---- */
-function renderAll(){renderLock();renderAnn();renderStats();renderAlerts();renderLog();renderDir();renderPasses();renderApps();renderEntries();renderWatch();renderInc();if(!$('#v_stats').hidden)renderReport();if(!$('#v_audit').hidden)renderAudit();if(!$('#v_acc').hidden)renderAcc();accGate();panicCheck()}
+function renderAll(){renderLock();renderAnn();renderStats();renderAlerts();renderLog();renderDir();renderPasses();renderApps();renderEntries();renderWatch();renderInc();if(!$('#v_stats').hidden)renderReport();if(!$('#v_audit').hidden)renderAudit();if(!$('#v_acc').hidden)renderAcc();accGate();renderBc();panicCheck()}
 const LV={1:{bar:'Level 1 · Issuing freeze'},2:{bar:'Level 2 · Records sealed'},3:{bar:'Level 3 · Full lockdown'}};
 const SRCN={bcd:'Border Control Department',id:'National Identification Office'};
 let prevLv=0,lkKey='';
@@ -980,7 +988,8 @@ function panicClear(u){if(!confirm('End this emergency alert for ALL officers?')
 const RANKS={officer:1,supervisor:2,admin:3},ROLEN={officer:'Officer',supervisor:'Supervisor',admin:'Administrator'};
 const NEED={lock:2,revoke:2,reinstate:2,bulk:2,wedit:2,incres:2,qs:2,stats:2,csv:2,audit:2,accounts:3};
 const accOn=()=>S.acc.length>0;
-function me(){return SES?(S.acc.find(a=>a.uid===SES&&a.on!==false)||null):null}
+function me(){if(!SES)return null;const a=S.acc.find(x=>x.uid===SES&&x.on!==false);return a&&!(a.kick&&a.kick>SEST)?a:null}
+function startSes(a){SES=a.uid;SEST=Math.max(Date.now(),(a.kick||0)+1);lastAct=Date.now();try{sessionStorage.setItem('bcd.ses',a.uid);sessionStorage.setItem('bcd.sest',SEST)}catch(e){}}
 const can=p=>{if(!accOn())return true;const m=me();return !!m&&RANKS[m.role]>=(NEED[p]||1)};
 const deny=w=>{const m=me();toast((m?ROLEN[m.role]+'s':'This account')+' can’t '+w+'. Ask a supervisor or administrator.');return false};
 const newSalt=()=>Array.from(crypto.getRandomValues(new Uint8Array(8))).map(x=>x.toString(16).padStart(2,'0')).join('');
@@ -1041,7 +1050,7 @@ async function accLogin(){const e=$('#ac_e');e.textContent='';if(!window.crypto|
  if(Date.now()<F.until){e.textContent='Too many wrong attempts. Try again in '+Math.ceil((F.until-Date.now())/60000)+' min.';return}
  const a=S.acc.find(x=>x.user===u);let ok=false;if(a&&a.on!==false&&PINRE.test(p))ok=(await hh(p,a.salt))===a.ph;
  if(!ok){F.n++;if(F.n>=5){F.until=Date.now()+5*60e3;F.n=0}failSet(F);audit('Failed sign-in','username “'+u.slice(0,30)+'”',{u:u.slice(0,30)});e.textContent=a&&a.on===false?'This account is disabled. Ask an administrator.':'Wrong username or PIN.';$('#ac_p').value='';return}
- failSet({n:0,until:0});SES=a.uid;try{sessionStorage.setItem('bcd.ses',a.uid)}catch(x){}
+ failSet({n:0,until:0});startSes(a);
  audit('Signed in','');const g=$('#acct');g.classList.remove('on');g.dataset.m='';renderAll();toast('Signed in as '+a.name);if(a.must)pinChange(true)}
 async function accRecover(){const e=$('#ac_e');e.textContent='';const u=$('#ac_u').value.trim().toLowerCase(),p=$('#ac_p').value;
  if(!(await masterOk($('#ac_code').value))){e.textContent='Authorization code not recognised.';return}
@@ -1049,9 +1058,9 @@ async function accRecover(){const e=$('#ac_e');e.textContent='';const u=$('#ac_u
  if(!PINRE.test(p)){e.textContent='PIN must be 6–8 digits.';return}if(p!==$('#ac_p2').value){e.textContent='The two PINs don’t match.';return}
  const salt=newSalt(),ph=await hh(p,salt);let a=S.acc.find(x=>x.user===u),made=false;
  if(a)a={...a,salt,ph,on:true,must:false};else{a={uid:rid(),user:u,name:u,role:'admin',salt,ph,on:true,must:false,t:Date.now(),by:'recovery'};made=true}
- SES=a.uid;try{sessionStorage.setItem('bcd.ses',a.uid)}catch(x){}putItem('acc',a);audit('Recovery with authorization code',(made?'created administrator ':'reset PIN for ')+u);
+ startSes(a);putItem('acc',a);audit('Recovery with authorization code',(made?'created administrator ':'reset PIN for ')+u);
  failSet({n:0,until:0});const g=$('#acct');g.classList.remove('on');g.dataset.m='';renderAll();toast('Signed in as '+a.name)}
-function accOut(){audit('Signed out','');SES=null;try{sessionStorage.removeItem('bcd.ses')}catch(e){}closeM();$('#acct').dataset.m='';renderAll()}
+function accOut(why){audit(why||'Signed out','');SES=null;try{sessionStorage.removeItem('bcd.ses')}catch(e){}closeM();$('#acct').dataset.m='';renderAll()}
 /* --- first-time setup --- */
 function accSetupForm(){openM(`<h2 style="margin:0 0 8px;letter-spacing:3px">SET UP OFFICER ACCOUNTS</h2><p class="mu" style="margin:0 0 12px">This creates the first administrator. Afterwards every officer must sign in with their own username and PIN on every device. Needs the lockdown authorization code.</p>
 <div class="fg"><div class="w"><div class="lab">Authorization code</div><input type="password" id="ac_code" autocomplete="off"></div><div><div class="lab">Your full name</div><input type="text" id="ac_n" value="${esc(CFG&&CFG.off)}"></div><div><div class="lab">Username</div><input type="text" id="ac_un" autocapitalize="off" placeholder="e.g. jsmith"></div><div><div class="lab">PIN (6–8 digits)</div><input type="password" id="ac_pin" inputmode="numeric" maxlength="8"></div><div><div class="lab">Repeat PIN</div><input type="password" id="ac_pin2" inputmode="numeric" maxlength="8"></div></div>
@@ -1063,10 +1072,10 @@ async function accSetupGo(){const e=$('#ac_e');e.textContent='';const n=$('#ac_n
  if(!PINRE.test(p)){e.textContent='PIN must be 6–8 digits.';return}if(p!==$('#ac_pin2').value){e.textContent='The two PINs don’t match.';return}
  if(accOn()){e.textContent='Accounts already exist.';return}
  const salt=newSalt(),a={uid:rid(),user:u,name:n,role:'admin',salt,ph:await hh(p,salt),on:true,must:false,t:Date.now(),by:n};
- SES=a.uid;try{sessionStorage.setItem('bcd.ses',a.uid)}catch(x){}putItem('acc',a);audit('Officer accounts enabled','first administrator: '+u);closeM();renderAll();toast('Accounts enabled — you are signed in as '+n)}
+ startSes(a);putItem('acc',a);audit('Officer accounts enabled','first administrator: '+u);closeM();renderAll();toast('Accounts enabled — you are signed in as '+n)}
 /* --- admin: manage accounts --- */
-function renderAcc(){const b=$('#accb');if(!b)return;const rows=S.acc.slice().sort((a,b)=>RANKS[b.role]-RANKS[a.role]||a.name.localeCompare(b.name)),m=me();
- b.innerHTML=rows.length?rows.map(a=>`<tr><td><b>${esc(a.name)}</b>${m&&m.uid===a.uid?' <span class="mu">(you)</span>':''}</td><td class="mono">${esc(a.user)}</td><td>${ROLEN[a.role]}</td><td><span class="tag ${a.on===false?'x':''}">${a.on===false?'DISABLED':'ACTIVE'}</span>${a.must?' <span class="tag w">MUST CHANGE PIN</span>':''}</td><td><div class="row"><button class="btn sm" data-act="acedit" data-u="${esc(a.uid)}">Edit</button><button class="btn sm" data-act="acpin" data-u="${esc(a.uid)}">Reset PIN</button><button class="btn sm" data-act="actog" data-u="${esc(a.uid)}">${a.on===false?'Enable':'Disable'}</button></div></td></tr>`).join(''):'<tr><td colspan="5" class="mu">No accounts yet.</td></tr>'}
+function renderAcc(){const b=$('#accb');if(!b)return;const LI={};S.aud.forEach(e=>{if(e.act==='Signed in'&&e.u&&e.t>(LI[e.u]||0))LI[e.u]=e.t});const rows=S.acc.slice().sort((a,b)=>RANKS[b.role]-RANKS[a.role]||a.name.localeCompare(b.name)),m=me();
+ b.innerHTML=rows.length?rows.map(a=>`<tr><td><b>${esc(a.name)}</b>${m&&m.uid===a.uid?' <span class="mu">(you)</span>':''}</td><td class="mono">${esc(a.user)}</td><td>${ROLEN[a.role]}</td><td><span class="tag ${a.on===false?'x':''}">${a.on===false?'DISABLED':'ACTIVE'}</span>${a.must?' <span class="tag w">MUST CHANGE PIN</span>':''}</td><td>${LI[a.user]?when(LI[a.user]):'—'}</td><td><div class="row"><button class="btn sm" data-act="acedit" data-u="${esc(a.uid)}">Edit</button><button class="btn sm" data-act="acpin" data-u="${esc(a.uid)}">Reset PIN</button><button class="btn sm" data-act="ackick" data-u="${esc(a.uid)}">Sign out</button><button class="btn sm" data-act="acact" data-u="${esc(a.user)}">Activity</button><button class="btn sm" data-act="actog" data-u="${esc(a.uid)}">${a.on===false?'Enable':'Disable'}</button></div></td></tr>`).join(''):'<tr><td colspan="6" class="mu">No accounts yet.</td></tr>';renderAdminTools()}
 const adminsLeft=ex=>S.acc.filter(a=>a.role==='admin'&&a.on!==false&&a.uid!==ex).length;
 let editA='';
 function accForm(u){if(!can('accounts'))return deny('manage accounts');const a=u?S.acc.find(x=>x.uid===u):null;editA=u||'';
@@ -1097,6 +1106,40 @@ async function pinChangeGo(){const m=me();if(!m)return;const e=$('#pc_e'),n=$('#
  const salt=newSalt();putItem('acc',{...m,salt,ph:await hh(n,salt),must:false});audit('PIN changed','');closeM();toast('PIN changed')}
 $('#bAcct').onclick=myAcct;
 
+
+/* ================= ADMIN TOOLS ================= */
+let lastAct=Date.now();
+['pointerdown','keydown','touchstart'].forEach(t=>document.addEventListener(t,()=>{lastAct=Date.now()},true));
+const cfgDoc=()=>S.cfg.find(x=>x.uid==='cfg')||{uid:'cfg',idle:0};
+setInterval(()=>{const m=me(),n=+cfgDoc().idle||0;if(!accOn()||!m||!n||ckOn)return;if(Date.now()-lastAct>n*6e4){accOut('Auto sign-out (idle '+n+' min)');toast('Signed out — inactive for '+n+' minutes')}},10000);
+$('#idle_s').onchange=()=>{if(!can('accounts'))return deny('change security settings');const v=+$('#idle_s').value;putItem('cfg',{...cfgDoc(),idle:v});audit('Auto sign-out setting changed',v?v+' minutes':'off')};
+function accKick(u){if(!can('accounts'))return deny('sign people out');const a=S.acc.find(x=>x.uid===u);if(!a)return;const m=me();
+ if(m&&m.uid===a.uid){accOut();return}putItem('acc',{...a,kick:Date.now()});audit('Forced sign-out',a.user);toast(a.name+' will be signed out within about 15 seconds')}
+function kickAll(){if(!can('accounts'))return deny('sign people out');const m=me(),others=S.acc.filter(a=>!m||a.uid!==m.uid);if(!others.length){toast('No other accounts');return}
+ if(!confirm('Sign out every other officer on every device?'))return;const t=Date.now();others.forEach(a=>{a.kick=t;a.upd=t});saveAll();renderAll();schedulePush();audit('Forced sign-out of everyone else',others.length+' accounts');toast('Everyone else will be signed out within about 15 seconds')}
+/* broadcasts */
+const bcActive=()=>S.bc.filter(b=>b.on!==false&&(b.until||0)>Date.now()).sort((a,b)=>b.t-a.t);
+const bcHidden=()=>{try{return new Set(JSON.parse(localStorage.getItem('bcd.bcx')||'[]'))}catch(e){return new Set()}};
+function renderBc(){const el=$('#bcbar');if(!el)return;if(!CFG||(accOn()&&!me())){el.hidden=true;return}const h=bcHidden(),l=bcActive().filter(b=>!h.has(b.uid)).slice(0,3);
+ el.hidden=!l.length;el.innerHTML=l.map(b=>`<div class="bcm ${esc(b.sev)}"><span>📢 <b>${esc(b.text)}</b> <span class="mu" style="font-size:13px">— ${esc(b.by||'Admin')}, ${when(b.t)}</span></span><button class="btn sm" data-act="bcx" data-u="${esc(b.uid)}">Dismiss</button></div>`).join('')}
+function bcHide(u){const h=bcHidden();h.add(u);try{localStorage.setItem('bcd.bcx',JSON.stringify([...h].slice(-40)))}catch(e){}renderBc()}
+function bcSend(){if(!can('accounts'))return deny('send broadcasts');const t=($('#bc_t').value||'').trim();if(t.length<3){toast('Write a message first');return}
+ putItem('bc',{uid:rid(),t:Date.now(),by:officer(),text:t.slice(0,240),sev:$('#bc_s').value,until:Date.now()+(+$('#bc_d').value)*36e5,on:true});audit('Broadcast sent',t.slice(0,120));$('#bc_t').value='';toast('Broadcast sent')}
+function bcEnd(u){if(!can('accounts'))return deny('end broadcasts');const b=S.bc.find(x=>x.uid===u);if(!b)return;putItem('bc',{...b,on:false});audit('Broadcast ended',b.text.slice(0,80))}
+setInterval(()=>{if(S.bc.length)renderBc()},60000);
+function renderAdminTools(){const l=bcActive();$('#bc_l').innerHTML=l.length?l.map(b=>`<div class="row" style="margin-top:6px"><span class="tag ${b.sev==='info'?'':b.sev==='warn'?'w':'x'}">${esc(b.sev.toUpperCase())}</span><span>${esc(b.text)} <span class="mu">· ends ${when(b.until)}</span></span><span class="sp"></span><button class="btn sm" data-act="bcend" data-u="${esc(b.uid)}">End now</button></div>`).join(''):'<span class="mu">No active broadcasts.</span>';
+ if(document.activeElement!==$('#idle_s'))$('#idle_s').value=String(+cfgDoc().idle||0)}
+/* backup / restore */
+async function bkDownload(){if(!can('accounts'))return deny('make backups');if(!window.crypto||!crypto.subtle){toast('Backups need a secure (https) page');return}
+ const pw=prompt('Choose a passphrase for this backup. You will need it to restore. (At least 8 characters)');if(pw===null)return;if(pw.length<8){toast('Passphrase must be at least 8 characters');return}
+ const data=await seal({v:1,t:Date.now(),by:officer(),S},pw),blob=new Blob([JSON.stringify(data)],{type:'application/octet-stream'}),a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);a.download='bcd-backup-'+today()+'.bcdbackup';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);audit('Backup downloaded',KEYS.map(k=>k+':'+S[k].length).join(' '))}
+async function bkRestore(text,pw){const d=await unseal(JSON.parse(text),pw);if(!d||!d.S)throw new Error('bad');const n=KEYS.reduce((t,k)=>t+((d.S[k]||[]).length),0);
+ if(!confirm('This backup was made '+when(d.t)+' by '+(d.by||'unknown')+' and holds '+n+' records.\nMerge it into this device now? Newer records win and nothing is deleted.'))return false;
+ mergeAll(d.S);saveAll();audit('Backup restored','from '+when(d.t)+', '+n+' records');renderAll();schedulePush();return true}
+$('#bk_f').onchange=async()=>{const f=$('#bk_f').files[0];$('#bk_f').value='';if(!f)return;if(!can('accounts'))return deny('restore backups');
+ try{const txt=await f.text(),pw=prompt('Backup passphrase:');if(pw===null)return;if(await bkRestore(txt,pw))toast('Backup merged')}catch(e){toast('Could not open that backup — wrong passphrase or not a BCD backup file')}};
+
 /* ---- navigation + click handling ---- */
 const TABS=['verify','scr','entry','pass','watch','inc','dir','stats','audit','acc','log'];
 function tab(n){if((n==='stats'&&!can('stats'))||(n==='audit'&&!can('audit'))||(n==='acc'&&!can('accounts'))){deny('open that page');return}TABS.forEach(t=>{$('#v_'+t).hidden=t!==n;$('#n_'+t).classList.toggle('on',t===n)});if(n==='dir')renderDir();if(n==='scr'&&!$('#sc_name'))renderScrForm();if(n==='log')renderLog();if(n==='stats')renderReport();if(n==='audit')renderAudit();if(n==='acc')renderAcc()}
@@ -1116,6 +1159,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
  else if(a==='acsetup')accSetupForm();else if(a==='acsetupgo')accSetupGo();else if(a==='aclogin')accLogin();else if(a==='acrec'){$('#acct').dataset.m='rec';$('#acct').innerHTML=gateHtml('rec')}else if(a==='acback'){$('#acct').dataset.m='';accGate()}else if(a==='acrecgo')accRecover();else if(a==='accretry'){if(PS())pPull(true)}
  else if(a==='acnew')accForm();else if(a==='acedit')accForm(u);else if(a==='acsave')accSave();else if(a==='actog')accToggle(u);else if(a==='acpin')accPinForm(u);else if(a==='acpinsave')accPinSave();
  else if(a==='acme')myAcct();else if(a==='acout')accOut();else if(a==='acpc')pinChange(false);else if(a==='acpcgo')pinChangeGo();
+ else if(a==='bcsend')bcSend();else if(a==='bcend')bcEnd(u);else if(a==='bcx')bcHide(u);else if(a==='kickall')kickAll();else if(a==='ackick')accKick(u);else if(a==='acact'){tab('audit');$('#aud_q').value=u;renderAudit()}
+ else if(a==='bkdl')bkDownload();else if(a==='bkup')$('#bk_f').click();
  else if(a==='audver')audVerifyUI();else if(a==='audcsv')audCsv();
  else if(a==='bapply')bulkApply(b.dataset.k);else if(a==='bclear'){selSet[b.dataset.k].clear();renderAll()}
  else if(a==='rpcsv')rpCsv();else if(a==='rpprint')rpPrint();
